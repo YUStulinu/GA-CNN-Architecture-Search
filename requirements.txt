@@ -1,0 +1,12 @@
+# PyTorch with CUDA: install it first from the PyTorch index (see README), then:
+#   pip install -r requirements.txt
+torch>=2.4
+medmnist>=3.0
+numpy
+scipy
+pandas
+scikit-learn
+matplotlib
+pytest
+python-docx
+python-pptx

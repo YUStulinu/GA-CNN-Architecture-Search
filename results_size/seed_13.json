@@ -1,0 +1,11352 @@
+{
+ "seed": 13,
+ "args": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "size": 28,
+  "pop": 20,
+  "gens": 15,
+  "pc": 0.8,
+  "pm": null,
+  "k": 3,
+  "elite": 2,
+  "stall": 5,
+  "search_epochs": 3,
+  "fit_fraction": 1.0,
+  "size_penalty": 0.01,
+  "fitness": "logloss",
+  "cv_folds": 0,
+  "ensemble": 5,
+  "tag": "size",
+  "final_epochs": 30,
+  "patience": 5,
+  "quick": false,
+  "force": false
+ },
+ "device": "cuda",
+ "seconds": 1489.8596584796906,
+ "search_seconds": 1248.0038771629333,
+ "history": [
+  {
+   "generation": 0,
+   "best": -0.13560430859975203,
+   "mean": -0.1868775690359018,
+   "diversity": 0.6842105263157895,
+   "evals": 20
+  },
+  {
+   "generation": 1,
+   "best": -0.12332700244845626,
+   "mean": -0.16097756040339567,
+   "diversity": 0.6532894736842105,
+   "evals": 37
+  },
+  {
+   "generation": 2,
+   "best": -0.12332700244845626,
+   "mean": -0.15279694544013392,
+   "diversity": 0.5861842105263158,
+   "evals": 53
+  },
+  {
+   "generation": 3,
+   "best": -0.12332700244845626,
+   "mean": -0.1555440494194215,
+   "diversity": 0.5144736842105263,
+   "evals": 70
+  },
+  {
+   "generation": 4,
+   "best": -0.12332700244845626,
+   "mean": -0.15427296432828166,
+   "diversity": 0.4625,
+   "evals": 83
+  },
+  {
+   "generation": 5,
+   "best": -0.12332700244845626,
+   "mean": -0.154814674444081,
+   "diversity": 0.4450657894736842,
+   "evals": 99
+  },
+  {
+   "generation": 6,
+   "best": -0.12332700244845626,
+   "mean": -0.14237650057009676,
+   "diversity": 0.4407894736842105,
+   "evals": 115
+  }
+ ],
+ "ga_records": [
+  {
+   "eval": 0,
+   "genome": [
+    3,
+    3,
+    2,
+    1,
+    0,
+    2,
+    1,
+    1,
+    0,
+    0,
+    3,
+    2,
+    1,
+    3,
+    2,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.3,
+    "dense": 128,
+    "lr": 0.0001
+   },
+   "fitness": -0.2025238719207847,
+   "val_auc": 0.9932019423021994,
+   "val_logloss": 0.15064886212348938,
+   "params": 153993
+  },
+  {
+   "eval": 1,
+   "genome": [
+    3,
+    3,
+    0,
+    1,
+    3,
+    0,
+    0,
+    3,
+    2,
+    0,
+    2,
+    1,
+    0,
+    4,
+    2,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 128,
+    "lr": 0.0003
+   },
+   "fitness": -0.1369362491812862,
+   "val_auc": 0.996039226887556,
+   "val_logloss": 0.07654969394207001,
+   "params": 1093089
+  },
+  {
+   "eval": 2,
+   "genome": [
+    3,
+    2,
+    2,
+    0,
+    3,
+    2,
+    1,
+    1,
+    0,
+    0,
+    1,
+    2,
+    0,
+    5,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.17394140253451285,
+   "val_auc": 0.9920403694182615,
+   "val_logloss": 0.11882394552230835,
+   "params": 324897
+  },
+  {
+   "eval": 3,
+   "genome": [
+    1,
+    2,
+    1,
+    1,
+    2,
+    0,
+    1,
+    2,
+    2,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.16415070626697192,
+   "val_auc": 0.9947253165762163,
+   "val_logloss": 0.11633681505918503,
+   "params": 60449
+  },
+  {
+   "eval": 4,
+   "genome": [
+    2,
+    2,
+    2,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    3,
+    0,
+    0,
+    0,
+    0,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 32,
+    "lr": 0.003
+   },
+   "fitness": -0.2903690685223858,
+   "val_auc": 0.9931448157669237,
+   "val_logloss": 0.24708588421344757,
+   "params": 21297
+  },
+  {
+   "eval": 5,
+   "genome": [
+    0,
+    2,
+    1,
+    0,
+    1,
+    2,
+    1,
+    1,
+    1,
+    0,
+    3,
+    1,
+    1,
+    4,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.19673541787069687,
+   "val_auc": 0.9912786822812529,
+   "val_logloss": 0.13768406212329865,
+   "params": 803777
+  },
+  {
+   "eval": 6,
+   "genome": [
+    3,
+    2,
+    0,
+    1,
+    3,
+    2,
+    1,
+    3,
+    2,
+    0,
+    3,
+    0,
+    1,
+    3,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.3,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.21690202906799824,
+   "val_auc": 0.9957916785680282,
+   "val_logloss": 0.16115161776542664,
+   "params": 375873
+  },
+  {
+   "eval": 7,
+   "genome": [
+    1,
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    0,
+    2,
+    0,
+    0,
+    1,
+    0,
+    5,
+    0,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 32,
+    "lr": 0.0001
+   },
+   "fitness": -0.2036502296362477,
+   "val_auc": 0.9898695610777875,
+   "val_logloss": 0.15047626197338104,
+   "params": 207681
+  },
+  {
+   "eval": 8,
+   "genome": [
+    2,
+    3,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.144012340302661,
+   "val_auc": 0.9940778825097591,
+   "val_logloss": 0.10182147473096848,
+   "params": 16561
+  },
+  {
+   "eval": 9,
+   "genome": [
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    1,
+    0,
+    0,
+    0,
+    2,
+    2,
+    1,
+    4,
+    2,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 128,
+    "lr": 0.0001
+   },
+   "fitness": -0.16488460674775451,
+   "val_auc": 0.9928782252689707,
+   "val_logloss": 0.10282520204782486,
+   "params": 1606721
+  },
+  {
+   "eval": 10,
+   "genome": [
+    2,
+    2,
+    2,
+    0,
+    1,
+    1,
+    0,
+    3,
+    0,
+    1,
+    1,
+    1,
+    0,
+    3,
+    2,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.3,
+    "dense": 128,
+    "lr": 0.003
+   },
+   "fitness": -0.20321977700813504,
+   "val_auc": 0.9916214414929068,
+   "val_logloss": 0.14109840989112854,
+   "params": 1629809
+  },
+  {
+   "eval": 11,
+   "genome": [
+    1,
+    1,
+    2,
+    1,
+    3,
+    2,
+    1,
+    2,
+    0,
+    0,
+    1,
+    2,
+    0,
+    5,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.16911509725172577,
+   "val_auc": 0.9928782252689708,
+   "val_logloss": 0.1173076182603836,
+   "params": 151617
+  },
+  {
+   "eval": 12,
+   "genome": [
+    3,
+    3,
+    2,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    2,
+    0,
+    2,
+    2,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 128,
+    "lr": 0.0001
+   },
+   "fitness": -0.16690625976154533,
+   "val_auc": 0.9947253165762162,
+   "val_logloss": 0.10772192478179932,
+   "params": 828769
+  },
+  {
+   "eval": 13,
+   "genome": [
+    2,
+    3,
+    1,
+    0,
+    1,
+    1,
+    1,
+    3,
+    2,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.22123427476372198,
+   "val_auc": 0.9941730934018851,
+   "val_logloss": 0.16678382456302643,
+   "params": 278641
+  },
+  {
+   "eval": 14,
+   "genome": [
+    2,
+    3,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    0,
+    2,
+    1,
+    1,
+    2,
+    2,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 128,
+    "lr": 0.003
+   },
+   "fitness": -0.26636660376585414,
+   "val_auc": 0.9947443587546416,
+   "val_logloss": 0.2130281627178192,
+   "params": 215697
+  },
+  {
+   "eval": 15,
+   "genome": [
+    2,
+    1,
+    2,
+    0,
+    3,
+    1,
+    1,
+    1,
+    2,
+    1,
+    0,
+    1,
+    1,
+    5,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.13560430859975203,
+   "val_auc": 0.9947443587546415,
+   "val_logloss": 0.08456104248762131,
+   "params": 127153
+  },
+  {
+   "eval": 16,
+   "genome": [
+    2,
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    3,
+    2,
+    0,
+    1,
+    2,
+    1,
+    1,
+    1,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0001
+   },
+   "fitness": -0.1481932333334982,
+   "val_auc": 0.9945920213272398,
+   "val_logloss": 0.08897619694471359,
+   "params": 835033
+  },
+  {
+   "eval": 17,
+   "genome": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    0,
+    3,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.17149167558566641,
+   "val_auc": 0.9928972674473959,
+   "val_logloss": 0.12146668881177902,
+   "params": 100577
+  },
+  {
+   "eval": 18,
+   "genome": [
+    2,
+    1,
+    0,
+    0,
+    3,
+    0,
+    0,
+    3,
+    1,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 128,
+    "lr": 0.003
+   },
+   "fitness": -0.1890941851346856,
+   "val_auc": 0.9921927068456632,
+   "val_logloss": 0.12674374878406525,
+   "params": 1718081
+  },
+  {
+   "eval": 19,
+   "genome": [
+    3,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    3,
+    2,
+    1,
+    2,
+    0,
+    0,
+    3,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.3,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.17222004346215097,
+   "val_auc": 0.9955250880700752,
+   "val_logloss": 0.12060298025608063,
+   "params": 145113
+  },
+  {
+   "eval": 20,
+   "genome": [
+    2,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.16856637955784198,
+   "val_auc": 0.992078453775112,
+   "val_logloss": 0.1318555772304535,
+   "params": 4689
+  },
+  {
+   "eval": 21,
+   "genome": [
+    1,
+    1,
+    0,
+    1,
+    0,
+    2,
+    1,
+    3,
+    2,
+    0,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.1819054440448038,
+   "val_auc": 0.9925164238788917,
+   "val_logloss": 0.13689416646957397,
+   "params": 31705
+  },
+  {
+   "eval": 22,
+   "genome": [
+    2,
+    2,
+    2,
+    1,
+    3,
+    1,
+    0,
+    2,
+    1,
+    0,
+    1,
+    2,
+    0,
+    5,
+    0,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 32,
+    "lr": 0.0001
+   },
+   "fitness": -0.17514235410203613,
+   "val_auc": 0.9930496048747977,
+   "val_logloss": 0.1202976331114769,
+   "params": 305121
+  },
+  {
+   "eval": 23,
+   "genome": [
+    2,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.17941450259199138,
+   "val_auc": 0.9941540512234599,
+   "val_logloss": 0.13658669590950012,
+   "params": 19177
+  },
+  {
+   "eval": 24,
+   "genome": [
+    0,
+    3,
+    0,
+    1,
+    1,
+    2,
+    0,
+    3,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.17596052131801526,
+   "val_auc": 0.9950109492525945,
+   "val_logloss": 0.11690951138734818,
+   "params": 803713
+  },
+  {
+   "eval": 25,
+   "genome": [
+    3,
+    3,
+    1,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.12332700244845626,
+   "val_auc": 0.9962867752070838,
+   "val_logloss": 0.07545317709445953,
+   "params": 61289
+  },
+  {
+   "eval": 26,
+   "genome": [
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    1,
+    2,
+    2,
+    1,
+    2,
+    0,
+    1,
+    4,
+    2,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 128,
+    "lr": 0.001
+   },
+   "fitness": -0.154200543525959,
+   "val_auc": 0.99550604589165,
+   "val_logloss": 0.09510087221860886,
+   "params": 812769
+  },
+  {
+   "eval": 27,
+   "genome": [
+    3,
+    3,
+    0,
+    0,
+    3,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    2,
+    1,
+    5,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.17160745897898785,
+   "val_auc": 0.9927639721984195,
+   "val_logloss": 0.12068527191877365,
+   "params": 123657
+  },
+  {
+   "eval": 28,
+   "genome": [
+    2,
+    2,
+    2,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.1362564861253924,
+   "val_auc": 0.9944015995429878,
+   "val_logloss": 0.09088572859764099,
+   "params": 34441
+  },
+  {
+   "eval": 29,
+   "genome": [
+    2,
+    2,
+    1,
+    0,
+    2,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    2,
+    0,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 32,
+    "lr": 0.0001
+   },
+   "fitness": -0.1966451574728721,
+   "val_auc": 0.9924021708083404,
+   "val_logloss": 0.1457294374704361,
+   "params": 123473
+  },
+  {
+   "eval": 30,
+   "genome": [
+    1,
+    3,
+    2,
+    1,
+    0,
+    1,
+    1,
+    2,
+    2,
+    1,
+    0,
+    2,
+    0,
+    1,
+    2,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 128,
+    "lr": 0.001
+   },
+   "fitness": -0.14631588922773064,
+   "val_auc": 0.9945348947919642,
+   "val_logloss": 0.09808212518692017,
+   "params": 66585
+  },
+  {
+   "eval": 31,
+   "genome": [
+    3,
+    2,
+    1,
+    0,
+    1,
+    0,
+    1,
+    3,
+    2,
+    1,
+    2,
+    0,
+    1,
+    1,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.14899491024451433,
+   "val_auc": 0.9952965819289726,
+   "val_logloss": 0.09930966049432755,
+   "params": 93009
+  },
+  {
+   "eval": 32,
+   "genome": [
+    1,
+    0,
+    1,
+    1,
+    2,
+    0,
+    1,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0,
+    5,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.14618089122105785,
+   "val_auc": 0.9943254308292869,
+   "val_logloss": 0.09894920885562897,
+   "params": 52865
+  },
+  {
+   "eval": 33,
+   "genome": [
+    2,
+    2,
+    2,
+    0,
+    3,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    5,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.1689967730656382,
+   "val_auc": 0.9939445872607826,
+   "val_logloss": 0.11592744290828705,
+   "params": 202737
+  },
+  {
+   "eval": 34,
+   "genome": [
+    3,
+    1,
+    2,
+    0,
+    3,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    5,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.15213565454909508,
+   "val_auc": 0.9946681900409406,
+   "val_logloss": 0.10020504891872406,
+   "params": 155977
+  },
+  {
+   "eval": 35,
+   "genome": [
+    3,
+    1,
+    2,
+    0,
+    2,
+    1,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    0,
+    5,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.1631691183568083,
+   "val_auc": 0.9942302199371609,
+   "val_logloss": 0.1138317659497261,
+   "params": 85849
+  },
+  {
+   "eval": 36,
+   "genome": [
+    1,
+    2,
+    2,
+    1,
+    0,
+    2,
+    0,
+    1,
+    1,
+    0,
+    1,
+    2,
+    0,
+    2,
+    2,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 128,
+    "lr": 0.0001
+   },
+   "fitness": -0.18669988787000782,
+   "val_auc": 0.9929543939826716,
+   "val_logloss": 0.13337160646915436,
+   "params": 215193
+  },
+  {
+   "eval": 37,
+   "genome": [
+    3,
+    3,
+    1,
+    1,
+    3,
+    0,
+    0,
+    3,
+    1,
+    0,
+    1,
+    1,
+    0,
+    4,
+    2,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 128,
+    "lr": 0.0003
+   },
+   "fitness": -0.1488940703784555,
+   "val_auc": 0.9952584975721221,
+   "val_logloss": 0.09134483337402344,
+   "params": 568753
+  },
+  {
+   "eval": 38,
+   "genome": [
+    3,
+    3,
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.13545270051653974,
+   "val_auc": 0.9962296486718081,
+   "val_logloss": 0.08597831428050995,
+   "params": 88601
+  },
+  {
+   "eval": 39,
+   "genome": [
+    3,
+    1,
+    2,
+    0,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    5,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.13948192360199704,
+   "val_auc": 0.9946681900409406,
+   "val_logloss": 0.09249352663755417,
+   "params": 49985
+  },
+  {
+   "eval": 40,
+   "genome": [
+    2,
+    1,
+    2,
+    0,
+    3,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    5,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.17626911875324106,
+   "val_auc": 0.9931829001237741,
+   "val_logloss": 0.1284129023551941,
+   "params": 61041
+  },
+  {
+   "eval": 41,
+   "genome": [
+    3,
+    2,
+    1,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.15161944994094284,
+   "val_auc": 0.9950871179662953,
+   "val_logloss": 0.10575886815786362,
+   "params": 38553
+  },
+  {
+   "eval": 42,
+   "genome": [
+    3,
+    3,
+    1,
+    0,
+    1,
+    0,
+    1,
+    3,
+    2,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.18301735427356014,
+   "val_auc": 0.9930305626963725,
+   "val_logloss": 0.13163821399211884,
+   "params": 137377
+  },
+  {
+   "eval": 43,
+   "genome": [
+    0,
+    3,
+    1,
+    0,
+    2,
+    0,
+    0,
+    0,
+    2,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.1649593700095489,
+   "val_auc": 0.9924592973436162,
+   "val_logloss": 0.10289788991212845,
+   "params": 1607489
+  },
+  {
+   "eval": 44,
+   "genome": [
+    3,
+    2,
+    0,
+    1,
+    1,
+    0,
+    1,
+    3,
+    2,
+    0,
+    2,
+    0,
+    0,
+    1,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.1335098252814296,
+   "val_auc": 0.9958678472817291,
+   "val_logloss": 0.0810939371585846,
+   "params": 174417
+  },
+  {
+   "eval": 45,
+   "genome": [
+    3,
+    3,
+    1,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    0,
+    2,
+    1,
+    0,
+    1,
+    2,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 128,
+    "lr": 0.0003
+   },
+   "fitness": -0.1440691244042387,
+   "val_auc": 0.9958868894601542,
+   "val_logloss": 0.08481364697217941,
+   "params": 842457
+  },
+  {
+   "eval": 46,
+   "genome": [
+    3,
+    3,
+    1,
+    1,
+    3,
+    0,
+    0,
+    3,
+    2,
+    0,
+    1,
+    1,
+    1,
+    4,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.16442788324795726,
+   "val_auc": 0.9949347805388936,
+   "val_logloss": 0.10979574918746948,
+   "params": 290545
+  },
+  {
+   "eval": 47,
+   "genome": [
+    3,
+    1,
+    1,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.15292261460186485,
+   "val_auc": 0.9958488051033039,
+   "val_logloss": 0.10628362745046616,
+   "params": 46121
+  },
+  {
+   "eval": 48,
+   "genome": [
+    1,
+    3,
+    2,
+    1,
+    3,
+    1,
+    1,
+    2,
+    1,
+    1,
+    0,
+    2,
+    0,
+    1,
+    2,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 128,
+    "lr": 0.0001
+   },
+   "fitness": -0.15806493352836012,
+   "val_auc": 0.9944587260782634,
+   "val_logloss": 0.10100984573364258,
+   "params": 507585
+  },
+  {
+   "eval": 49,
+   "genome": [
+    1,
+    0,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.16255066559244694,
+   "val_auc": 0.9947634009330667,
+   "val_logloss": 0.11200664192438126,
+   "params": 113345
+  },
+  {
+   "eval": 50,
+   "genome": [
+    1,
+    3,
+    2,
+    1,
+    0,
+    0,
+    1,
+    2,
+    2,
+    0,
+    0,
+    2,
+    0,
+    5,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.18247651108761967,
+   "val_auc": 0.9924212129867657,
+   "val_logloss": 0.13934437930583954,
+   "params": 20569
+  },
+  {
+   "eval": 51,
+   "genome": [
+    1,
+    2,
+    2,
+    1,
+    0,
+    1,
+    1,
+    1,
+    2,
+    1,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 128,
+    "lr": 0.001
+   },
+   "fitness": -0.14644138889273234,
+   "val_auc": 0.994782443111492,
+   "val_logloss": 0.09876827150583267,
+   "params": 58521
+  },
+  {
+   "eval": 52,
+   "genome": [
+    2,
+    3,
+    2,
+    1,
+    0,
+    1,
+    1,
+    2,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.17027828829041206,
+   "val_auc": 0.9924021708083405,
+   "val_logloss": 0.12190284579992294,
+   "params": 68793
+  },
+  {
+   "eval": 53,
+   "genome": [
+    3,
+    3,
+    0,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.14516304909062552,
+   "val_auc": 0.9936779967628298,
+   "val_logloss": 0.09838324040174484,
+   "params": 47641
+  },
+  {
+   "eval": 54,
+   "genome": [
+    3,
+    3,
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    1,
+    2,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 128,
+    "lr": 0.0001
+   },
+   "fitness": -0.16249128305330082,
+   "val_auc": 0.9952394553936971,
+   "val_logloss": 0.10870147496461868,
+   "params": 239321
+  },
+  {
+   "eval": 55,
+   "genome": [
+    3,
+    2,
+    0,
+    1,
+    3,
+    0,
+    1,
+    3,
+    2,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.1379788418126904,
+   "val_auc": 0.99550604589165,
+   "val_logloss": 0.08422284573316574,
+   "params": 237465
+  },
+  {
+   "eval": 56,
+   "genome": [
+    2,
+    1,
+    2,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    0,
+    0,
+    5,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.14953155482661246,
+   "val_auc": 0.9925735504141674,
+   "val_logloss": 0.1010696068406105,
+   "params": 70177
+  },
+  {
+   "eval": 57,
+   "genome": [
+    3,
+    3,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.16846741285724814,
+   "val_auc": 0.9936589545844043,
+   "val_logloss": 0.12488026171922684,
+   "params": 22841
+  },
+  {
+   "eval": 58,
+   "genome": [
+    2,
+    1,
+    2,
+    0,
+    3,
+    1,
+    0,
+    0,
+    2,
+    1,
+    1,
+    1,
+    0,
+    5,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.1517587550395556,
+   "val_auc": 0.9945920213272399,
+   "val_logloss": 0.09993412345647812,
+   "params": 152217
+  },
+  {
+   "eval": 59,
+   "genome": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    4,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.16634561846180626,
+   "val_auc": 0.9938684185470817,
+   "val_logloss": 0.11978032439947128,
+   "params": 45345
+  },
+  {
+   "eval": 60,
+   "genome": [
+    3,
+    3,
+    2,
+    1,
+    3,
+    0,
+    0,
+    3,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 128,
+    "lr": 0.001
+   },
+   "fitness": -0.1589660536803195,
+   "val_auc": 0.9941159668666096,
+   "val_logloss": 0.10587620735168457,
+   "params": 203697
+  },
+  {
+   "eval": 61,
+   "genome": [
+    1,
+    3,
+    2,
+    1,
+    3,
+    1,
+    0,
+    3,
+    1,
+    0,
+    0,
+    1,
+    0,
+    5,
+    2,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 128,
+    "lr": 0.0003
+   },
+   "fitness": -0.15401034866863555,
+   "val_auc": 0.9956202989622013,
+   "val_logloss": 0.09167579561471939,
+   "params": 1711809
+  },
+  {
+   "eval": 62,
+   "genome": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    0,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    4,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.16413597454023968,
+   "val_auc": 0.995410834999524,
+   "val_logloss": 0.11561111360788345,
+   "params": 71201
+  },
+  {
+   "eval": 63,
+   "genome": [
+    3,
+    2,
+    2,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.1628056219720004,
+   "val_auc": 0.9924973817004665,
+   "val_logloss": 0.11685937643051147,
+   "params": 39321
+  },
+  {
+   "eval": 64,
+   "genome": [
+    3,
+    3,
+    1,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    1,
+    1,
+    2,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.17985857136707273,
+   "val_auc": 0.9942873464724364,
+   "val_logloss": 0.13419054448604584,
+   "params": 36881
+  },
+  {
+   "eval": 65,
+   "genome": [
+    3,
+    3,
+    1,
+    1,
+    2,
+    0,
+    0,
+    1,
+    2,
+    1,
+    1,
+    1,
+    0,
+    2,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.1702478540552146,
+   "val_auc": 0.9950299914310197,
+   "val_logloss": 0.12137973308563232,
+   "params": 77057
+  },
+  {
+   "eval": 66,
+   "genome": [
+    3,
+    3,
+    1,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.14071983032678084,
+   "val_auc": 0.9951061601447204,
+   "val_logloss": 0.09119553864002228,
+   "params": 89625
+  },
+  {
+   "eval": 67,
+   "genome": [
+    3,
+    3,
+    1,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    0,
+    2,
+    1,
+    0,
+    1,
+    2,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 128,
+    "lr": 0.0003
+   },
+   "fitness": -0.1691103891190428,
+   "val_auc": 0.9943635151861372,
+   "val_logloss": 0.10394679009914398,
+   "params": 3283673
+  },
+  {
+   "eval": 68,
+   "genome": [
+    3,
+    2,
+    1,
+    1,
+    2,
+    0,
+    1,
+    1,
+    2,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.1493767609068093,
+   "val_auc": 0.9948776540036179,
+   "val_logloss": 0.10228940844535828,
+   "params": 51137
+  },
+  {
+   "eval": 69,
+   "genome": [
+    1,
+    3,
+    2,
+    1,
+    0,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    1,
+    1,
+    2,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 128,
+    "lr": 0.0003
+   },
+   "fitness": -0.17900711647635043,
+   "val_auc": 0.9933352375511758,
+   "val_logloss": 0.12564025819301605,
+   "params": 217113
+  },
+  {
+   "eval": 70,
+   "genome": [
+    3,
+    1,
+    2,
+    0,
+    2,
+    0,
+    1,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    5,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.13349554397058466,
+   "val_auc": 0.9965533657050366,
+   "val_logloss": 0.08200110495090485,
+   "params": 141073
+  },
+  {
+   "eval": 71,
+   "genome": [
+    1,
+    2,
+    0,
+    1,
+    3,
+    1,
+    1,
+    0,
+    2,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.1768053849194583,
+   "val_auc": 0.994782443111492,
+   "val_logloss": 0.12278089672327042,
+   "params": 252609
+  },
+  {
+   "eval": 72,
+   "genome": [
+    2,
+    3,
+    1,
+    1,
+    2,
+    1,
+    0,
+    1,
+    2,
+    1,
+    2,
+    1,
+    0,
+    1,
+    2,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 128,
+    "lr": 0.0003
+   },
+   "fitness": -0.2003244602415014,
+   "val_auc": 0.9953537084642483,
+   "val_logloss": 0.14779998362064362,
+   "params": 178833
+  },
+  {
+   "eval": 73,
+   "genome": [
+    3,
+    1,
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    0,
+    5,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.1455008373687697,
+   "val_auc": 0.9952013710368466,
+   "val_logloss": 0.08933695405721664,
+   "params": 413417
+  },
+  {
+   "eval": 74,
+   "genome": [
+    3,
+    3,
+    1,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.16381694209543915,
+   "val_auc": 0.9946491478625155,
+   "val_logloss": 0.11235985159873962,
+   "params": 139865
+  },
+  {
+   "eval": 75,
+   "genome": [
+    3,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    0,
+    5,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.15570577343733835,
+   "val_auc": 0.9950871179662953,
+   "val_logloss": 0.10506805032491684,
+   "params": 115817
+  },
+  {
+   "eval": 76,
+   "genome": [
+    2,
+    2,
+    2,
+    0,
+    3,
+    0,
+    0,
+    3,
+    2,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.21774680521282375,
+   "val_auc": 0.9930496048747977,
+   "val_logloss": 0.15764325857162476,
+   "params": 1024129
+  },
+  {
+   "eval": 77,
+   "genome": [
+    3,
+    2,
+    0,
+    1,
+    3,
+    0,
+    1,
+    3,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.12867404805621296,
+   "val_auc": 0.9960582690659812,
+   "val_logloss": 0.07723887264728546,
+   "params": 139161
+  },
+  {
+   "eval": 78,
+   "genome": [
+    3,
+    2,
+    1,
+    1,
+    3,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.16938143762175145,
+   "val_auc": 0.9953917928210987,
+   "val_logloss": 0.12230633199214935,
+   "params": 50993
+  },
+  {
+   "eval": 79,
+   "genome": [
+    3,
+    3,
+    2,
+    1,
+    2,
+    0,
+    1,
+    3,
+    2,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.1451074579395553,
+   "val_auc": 0.9950490336094449,
+   "val_logloss": 0.09272195398807526,
+   "params": 173201
+  },
+  {
+   "eval": 80,
+   "genome": [
+    3,
+    2,
+    0,
+    1,
+    1,
+    0,
+    1,
+    3,
+    2,
+    0,
+    3,
+    0,
+    0,
+    1,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.17748110794585376,
+   "val_auc": 0.9954298771779491,
+   "val_logloss": 0.12280803173780441,
+   "params": 293297
+  },
+  {
+   "eval": 81,
+   "genome": [
+    3,
+    2,
+    0,
+    1,
+    3,
+    0,
+    1,
+    3,
+    2,
+    0,
+    2,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.13250571077748913,
+   "val_auc": 0.9964581548129107,
+   "val_logloss": 0.07840649783611298,
+   "params": 256993
+  },
+  {
+   "eval": 82,
+   "genome": [
+    3,
+    2,
+    0,
+    1,
+    1,
+    0,
+    1,
+    3,
+    2,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.16430890839526865,
+   "val_auc": 0.9959249738170046,
+   "val_logloss": 0.11460316181182861,
+   "params": 93449
+  },
+  {
+   "eval": 83,
+   "genome": [
+    3,
+    2,
+    0,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    1,
+    1,
+    1,
+    2,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 128,
+    "lr": 0.0001
+   },
+   "fitness": -0.16892661478314863,
+   "val_auc": 0.9939445872607827,
+   "val_logloss": 0.12073901295661926,
+   "params": 65881
+  },
+  {
+   "eval": 84,
+   "genome": [
+    3,
+    3,
+    0,
+    1,
+    3,
+    0,
+    0,
+    3,
+    2,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.1565601552360101,
+   "val_auc": 0.9960773112444063,
+   "val_logloss": 0.10234159976243973,
+   "params": 264153
+  },
+  {
+   "eval": 85,
+   "genome": [
+    3,
+    2,
+    0,
+    1,
+    1,
+    0,
+    1,
+    3,
+    2,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.13678668242386008,
+   "val_auc": 0.9958297629248787,
+   "val_logloss": 0.08771036565303802,
+   "params": 80841
+  },
+  {
+   "eval": 86,
+   "genome": [
+    3,
+    1,
+    0,
+    1,
+    2,
+    0,
+    1,
+    3,
+    1,
+    0,
+    2,
+    0,
+    1,
+    1,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.13088632443984838,
+   "val_auc": 0.9968009140245644,
+   "val_logloss": 0.08118392527103424,
+   "params": 93377
+  },
+  {
+   "eval": 87,
+   "genome": [
+    3,
+    2,
+    0,
+    1,
+    1,
+    1,
+    1,
+    3,
+    0,
+    0,
+    2,
+    1,
+    0,
+    1,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.15364719491415055,
+   "val_auc": 0.9952775397505474,
+   "val_logloss": 0.10123130679130554,
+   "params": 174417
+  },
+  {
+   "eval": 88,
+   "genome": [
+    3,
+    2,
+    0,
+    1,
+    1,
+    0,
+    1,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.18561543406958747,
+   "val_auc": 0.9960963534228315,
+   "val_logloss": 0.13630813360214233,
+   "params": 85257
+  },
+  {
+   "eval": 89,
+   "genome": [
+    3,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    3,
+    2,
+    1,
+    2,
+    0,
+    0,
+    1,
+    2,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 128,
+    "lr": 0.001
+   },
+   "fitness": -0.16696291460882454,
+   "val_auc": 0.995677425497477,
+   "val_logloss": 0.11434350907802582,
+   "params": 182785
+  },
+  {
+   "eval": 90,
+   "genome": [
+    3,
+    3,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    2,
+    0,
+    2,
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.1591032835687582,
+   "val_auc": 0.9956012567837761,
+   "val_logloss": 0.11046618968248367,
+   "params": 73065
+  },
+  {
+   "eval": 91,
+   "genome": [
+    3,
+    2,
+    1,
+    1,
+    3,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.14186444273658186,
+   "val_auc": 0.9956393411406266,
+   "val_logloss": 0.0881275087594986,
+   "params": 236425
+  },
+  {
+   "eval": 92,
+   "genome": [
+    3,
+    2,
+    1,
+    1,
+    3,
+    0,
+    1,
+    3,
+    2,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.0001
+   },
+   "fitness": -0.31001488774836733,
+   "val_auc": 0.9950299914310197,
+   "val_logloss": 0.2562929689884186,
+   "params": 235609
+  },
+  {
+   "eval": 93,
+   "genome": [
+    3,
+    3,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    2,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.17244224091057014,
+   "val_auc": 0.9926687613062936,
+   "val_logloss": 0.13001061975955963,
+   "params": 17505
+  },
+  {
+   "eval": 94,
+   "genome": [
+    3,
+    1,
+    2,
+    0,
+    3,
+    0,
+    1,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.1486533225012051,
+   "val_auc": 0.995144244501571,
+   "val_logloss": 0.09474169462919235,
+   "params": 246129
+  },
+  {
+   "eval": 95,
+   "genome": [
+    3,
+    1,
+    1,
+    0,
+    2,
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    1,
+    1,
+    5,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.13443943652418702,
+   "val_auc": 0.9957345520327525,
+   "val_logloss": 0.08213880658149719,
+   "params": 169849
+  },
+  {
+   "eval": 96,
+   "genome": [
+    3,
+    1,
+    0,
+    1,
+    3,
+    0,
+    1,
+    3,
+    2,
+    0,
+    2,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.12589476443361342,
+   "val_auc": 0.9965152813481862,
+   "val_logloss": 0.07195752114057541,
+   "params": 247585
+  },
+  {
+   "eval": 97,
+   "genome": [
+    3,
+    2,
+    1,
+    1,
+    1,
+    0,
+    0,
+    3,
+    2,
+    0,
+    2,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.15103772298231835,
+   "val_auc": 0.9953727506426735,
+   "val_logloss": 0.09397265315055847,
+   "params": 508753
+  },
+  {
+   "eval": 98,
+   "genome": [
+    3,
+    3,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    2,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.12823147539165003,
+   "val_auc": 0.9950871179662955,
+   "val_logloss": 0.08351137489080429,
+   "params": 29649
+  },
+  {
+   "eval": 99,
+   "genome": [
+    3,
+    2,
+    0,
+    1,
+    3,
+    0,
+    1,
+    3,
+    2,
+    0,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.14724354826516184,
+   "val_auc": 0.9961915643149577,
+   "val_logloss": 0.09334591776132584,
+   "params": 245337
+  },
+  {
+   "eval": 100,
+   "genome": [
+    3,
+    2,
+    0,
+    1,
+    1,
+    0,
+    1,
+    3,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.14852978806845551,
+   "val_auc": 0.9956393411406265,
+   "val_logloss": 0.10168196260929108,
+   "params": 48393
+  },
+  {
+   "eval": 101,
+   "genome": [
+    3,
+    1,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    1,
+    1,
+    5,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.1377695836109827,
+   "val_auc": 0.9948966961820432,
+   "val_logloss": 0.09141866862773895,
+   "params": 43161
+  },
+  {
+   "eval": 102,
+   "genome": [
+    3,
+    2,
+    0,
+    0,
+    3,
+    0,
+    1,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 128,
+    "lr": 0.0001
+   },
+   "fitness": -0.17590237771188894,
+   "val_auc": 0.995239455393697,
+   "val_logloss": 0.12168237566947937,
+   "params": 264241
+  },
+  {
+   "eval": 103,
+   "genome": [
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    0,
+    0,
+    1,
+    1,
+    0,
+    4,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.15163122003726487,
+   "val_auc": 0.9956583833190518,
+   "val_logloss": 0.10294166207313538,
+   "params": 73953
+  },
+  {
+   "eval": 104,
+   "genome": [
+    2,
+    3,
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    1,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.1432661631826773,
+   "val_auc": 0.9952775397505474,
+   "val_logloss": 0.09570124745368958,
+   "params": 57081
+  },
+  {
+   "eval": 105,
+   "genome": [
+    3,
+    3,
+    0,
+    1,
+    3,
+    0,
+    1,
+    3,
+    1,
+    0,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.15330290864920368,
+   "val_auc": 0.9960011425307055,
+   "val_logloss": 0.10007507354021072,
+   "params": 210273
+  },
+  {
+   "eval": 106,
+   "genome": [
+    3,
+    2,
+    0,
+    1,
+    3,
+    0,
+    1,
+    1,
+    2,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.1349238404536192,
+   "val_auc": 0.9954489193563743,
+   "val_logloss": 0.08616483956575394,
+   "params": 75145
+  },
+  {
+   "eval": 107,
+   "genome": [
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    0,
+    3,
+    2,
+    0,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.1579191761969836,
+   "val_auc": 0.9950490336094451,
+   "val_logloss": 0.09583622217178345,
+   "params": 1615457
+  },
+  {
+   "eval": 108,
+   "genome": [
+    3,
+    1,
+    1,
+    0,
+    3,
+    0,
+    1,
+    3,
+    1,
+    0,
+    2,
+    0,
+    1,
+    5,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.13801810281300458,
+   "val_auc": 0.9951823288584214,
+   "val_logloss": 0.08437339961528778,
+   "params": 231457
+  },
+  {
+   "eval": 109,
+   "genome": [
+    3,
+    2,
+    0,
+    1,
+    3,
+    0,
+    1,
+    3,
+    2,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.1475639999344236,
+   "val_auc": 0.9958678472817291,
+   "val_logloss": 0.09385152906179428,
+   "params": 235097
+  },
+  {
+   "eval": 110,
+   "genome": [
+    3,
+    3,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.149070839359927,
+   "val_auc": 0.99550604589165,
+   "val_logloss": 0.09827060252428055,
+   "params": 120233
+  },
+  {
+   "eval": 111,
+   "genome": [
+    3,
+    1,
+    0,
+    0,
+    3,
+    0,
+    1,
+    3,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.13307531650151158,
+   "val_auc": 0.9965152813481863,
+   "val_logloss": 0.08155117928981781,
+   "params": 142041
+  },
+  {
+   "eval": 112,
+   "genome": [
+    3,
+    2,
+    0,
+    0,
+    3,
+    0,
+    1,
+    3,
+    2,
+    0,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.14332724070662045,
+   "val_auc": 0.9957345520327525,
+   "val_logloss": 0.0861394926905632,
+   "params": 523329
+  },
+  {
+   "eval": 113,
+   "genome": [
+    3,
+    1,
+    0,
+    1,
+    3,
+    0,
+    1,
+    3,
+    2,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.13279431772473618,
+   "val_auc": 0.9965724078834618,
+   "val_logloss": 0.07919397205114365,
+   "params": 229105
+  },
+  {
+   "eval": 114,
+   "genome": [
+    3,
+    1,
+    2,
+    0,
+    2,
+    0,
+    1,
+    3,
+    1,
+    0,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.13274370235535768,
+   "val_auc": 0.9957155098543273,
+   "val_logloss": 0.07954837381839752,
+   "params": 208705
+  }
+ ],
+ "random_records": [
+  {
+   "eval": 0,
+   "genome": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 64,
+    "lr": 0.0001
+   },
+   "fitness": -0.1630707110800799,
+   "val_auc": 0.9946110635056651,
+   "val_logloss": 0.10689147561788559,
+   "params": 414881
+  },
+  {
+   "eval": 1,
+   "genome": [
+    3,
+    3,
+    2,
+    0,
+    2,
+    0,
+    1,
+    2,
+    2,
+    1,
+    3,
+    1,
+    1,
+    2,
+    0,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 32,
+    "lr": 0.003
+   },
+   "fitness": -0.19753959875917454,
+   "val_auc": 0.9871846139198324,
+   "val_logloss": 0.1460161954164505,
+   "params": 142017
+  },
+  {
+   "eval": 2,
+   "genome": [
+    3,
+    2,
+    0,
+    1,
+    1,
+    2,
+    0,
+    3,
+    1,
+    1,
+    3,
+    2,
+    1,
+    5,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.14865492341814363,
+   "val_auc": 0.9962677330286585,
+   "val_logloss": 0.09432996064424515,
+   "params": 270705
+  },
+  {
+   "eval": 3,
+   "genome": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    3,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.3,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.16128303801842236,
+   "val_auc": 0.9931829001237742,
+   "val_logloss": 0.10524439811706543,
+   "params": 401665
+  },
+  {
+   "eval": 4,
+   "genome": [
+    1,
+    1,
+    0,
+    0,
+    3,
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    0,
+    5,
+    0,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 32,
+    "lr": 0.0001
+   },
+   "fitness": -0.1517641045275553,
+   "val_auc": 0.994420641721413,
+   "val_logloss": 0.08968158066272736,
+   "params": 1615297
+  },
+  {
+   "eval": 5,
+   "genome": [
+    2,
+    0,
+    2,
+    0,
+    0,
+    0,
+    1,
+    3,
+    1,
+    0,
+    3,
+    2,
+    0,
+    2,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.1436583666862134,
+   "val_auc": 0.9948205274683423,
+   "val_logloss": 0.08453639596700668,
+   "params": 816953
+  },
+  {
+   "eval": 6,
+   "genome": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    3,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 64,
+    "lr": 0.003
+   },
+   "fitness": -0.22644700279284713,
+   "val_auc": 0.9932209844806246,
+   "val_logloss": 0.17040732502937317,
+   "params": 401761
+  },
+  {
+   "eval": 7,
+   "genome": [
+    2,
+    2,
+    2,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.003
+   },
+   "fitness": -0.2793018559782677,
+   "val_auc": 0.9946491478625155,
+   "val_logloss": 0.2324211299419403,
+   "params": 48761
+  },
+  {
+   "eval": 8,
+   "genome": [
+    2,
+    0,
+    2,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.18838621189326848,
+   "val_auc": 0.9946301056840903,
+   "val_logloss": 0.13528597354888916,
+   "params": 204185
+  },
+  {
+   "eval": 9,
+   "genome": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    2,
+    1,
+    2,
+    2,
+    0,
+    5,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.16563946947355146,
+   "val_auc": 0.9924973817004665,
+   "val_logloss": 0.10659018903970718,
+   "params": 803393
+  },
+  {
+   "eval": 10,
+   "genome": [
+    1,
+    0,
+    1,
+    0,
+    3,
+    2,
+    1,
+    3,
+    1,
+    0,
+    3,
+    2,
+    0,
+    2,
+    2,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 128,
+    "lr": 0.003
+   },
+   "fitness": -0.1858889534786772,
+   "val_auc": 0.9948205274683424,
+   "val_logloss": 0.12376336753368378,
+   "params": 1631393
+  },
+  {
+   "eval": 11,
+   "genome": [
+    3,
+    2,
+    0,
+    1,
+    2,
+    0,
+    1,
+    3,
+    2,
+    1,
+    2,
+    2,
+    0,
+    4,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.13020957410807535,
+   "val_auc": 0.9959249738170047,
+   "val_logloss": 0.07678595930337906,
+   "params": 219969
+  },
+  {
+   "eval": 12,
+   "genome": [
+    0,
+    3,
+    1,
+    1,
+    2,
+    2,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    2,
+    0,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 32,
+    "lr": 0.003
+   },
+   "fitness": -0.1589867044320849,
+   "val_auc": 0.9929734361610968,
+   "val_logloss": 0.10293079912662506,
+   "params": 403265
+  },
+  {
+   "eval": 13,
+   "genome": [
+    0,
+    2,
+    1,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    0,
+    0,
+    0,
+    1,
+    4,
+    2,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 128,
+    "lr": 0.0001
+   },
+   "fitness": -0.16256537259950615,
+   "val_auc": 0.993620870227554,
+   "val_logloss": 0.09749705344438553,
+   "params": 3212417
+  },
+  {
+   "eval": 14,
+   "genome": [
+    2,
+    0,
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    1,
+    0,
+    3,
+    0,
+    0,
+    3,
+    0,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.3,
+    "dense": 32,
+    "lr": 0.003
+   },
+   "fitness": -0.16070170327157787,
+   "val_auc": 0.995410834999524,
+   "val_logloss": 0.10714755207300186,
+   "params": 226681
+  },
+  {
+   "eval": 15,
+   "genome": [
+    1,
+    2,
+    1,
+    0,
+    0,
+    2,
+    0,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    4,
+    2,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 128,
+    "lr": 0.0001
+   },
+   "fitness": -0.16339508958956733,
+   "val_auc": 0.9949347805388937,
+   "val_logloss": 0.10427533090114594,
+   "params": 816537
+  },
+  {
+   "eval": 16,
+   "genome": [
+    3,
+    2,
+    2,
+    0,
+    2,
+    0,
+    0,
+    3,
+    1,
+    0,
+    2,
+    1,
+    1,
+    4,
+    1,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 64,
+    "lr": 0.0001
+   },
+   "fitness": -0.15740430613625095,
+   "val_auc": 0.9951632866799962,
+   "val_logloss": 0.10028453916311264,
+   "params": 515201
+  },
+  {
+   "eval": 17,
+   "genome": [
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    3,
+    1,
+    1,
+    2,
+    2,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 128,
+    "lr": 0.003
+   },
+   "fitness": -0.25132796601678553,
+   "val_auc": 0.9934875749785775,
+   "val_logloss": 0.192271426320076,
+   "params": 804737
+  },
+  {
+   "eval": 18,
+   "genome": [
+    3,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    3,
+    2,
+    1,
+    0,
+    1,
+    1,
+    1,
+    2,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 128,
+    "lr": 0.0003
+   },
+   "fitness": -0.15142665953923606,
+   "val_auc": 0.9959059316385794,
+   "val_logloss": 0.10044586658477783,
+   "params": 125337
+  },
+  {
+   "eval": 19,
+   "genome": [
+    3,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    2,
+    1,
+    4,
+    1,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 64,
+    "lr": 0.003
+   },
+   "fitness": -0.2556639200414016,
+   "val_auc": 0.9943635151861373,
+   "val_logloss": 0.20479260385036469,
+   "params": 122217
+  },
+  {
+   "eval": 20,
+   "genome": [
+    1,
+    2,
+    1,
+    0,
+    0,
+    1,
+    1,
+    3,
+    0,
+    1,
+    1,
+    1,
+    1,
+    3,
+    2,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.3,
+    "dense": 128,
+    "lr": 0.001
+   },
+   "fitness": -0.15884640608783487,
+   "val_auc": 0.9952013710368466,
+   "val_logloss": 0.10565990954637527,
+   "params": 208281
+  },
+  {
+   "eval": 21,
+   "genome": [
+    0,
+    1,
+    2,
+    1,
+    1,
+    0,
+    1,
+    0,
+    2,
+    1,
+    3,
+    1,
+    0,
+    1,
+    0,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.003
+   },
+   "fitness": -0.17126342454668808,
+   "val_auc": 0.9934685328001525,
+   "val_logloss": 0.121209517121315,
+   "params": 101249
+  },
+  {
+   "eval": 22,
+   "genome": [
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    1,
+    3,
+    2,
+    0,
+    2,
+    1,
+    0,
+    5,
+    2,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 128,
+    "lr": 0.0001
+   },
+   "fitness": -0.17105774894591153,
+   "val_auc": 0.9931829001237741,
+   "val_logloss": 0.11199499666690826,
+   "params": 805889
+  },
+  {
+   "eval": 23,
+   "genome": [
+    0,
+    1,
+    2,
+    1,
+    1,
+    2,
+    0,
+    0,
+    1,
+    1,
+    3,
+    0,
+    0,
+    1,
+    2,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 128,
+    "lr": 0.0003
+   },
+   "fitness": -0.16186092112626735,
+   "val_auc": 0.9932971531943254,
+   "val_logloss": 0.10581329464912415,
+   "params": 402497
+  },
+  {
+   "eval": 24,
+   "genome": [
+    1,
+    0,
+    2,
+    0,
+    0,
+    2,
+    0,
+    3,
+    2,
+    1,
+    2,
+    1,
+    1,
+    5,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.15444749105307728,
+   "val_auc": 0.9929734361610969,
+   "val_logloss": 0.0983717292547226,
+   "params": 405113
+  },
+  {
+   "eval": 25,
+   "genome": [
+    0,
+    1,
+    0,
+    1,
+    3,
+    2,
+    1,
+    0,
+    2,
+    1,
+    1,
+    0,
+    1,
+    4,
+    2,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 128,
+    "lr": 0.0001
+   },
+   "fitness": -0.21422144393235112,
+   "val_auc": 0.9909359230695991,
+   "val_logloss": 0.15818072855472565,
+   "params": 401857
+  },
+  {
+   "eval": 26,
+   "genome": [
+    3,
+    0,
+    2,
+    1,
+    2,
+    1,
+    1,
+    0,
+    0,
+    1,
+    3,
+    2,
+    1,
+    5,
+    2,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 128,
+    "lr": 0.0001
+   },
+   "fitness": -0.18596963771260142,
+   "val_auc": 0.9922688755593639,
+   "val_logloss": 0.13561514019966125,
+   "params": 108505
+  },
+  {
+   "eval": 27,
+   "genome": [
+    2,
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    3,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.161753297688982,
+   "val_auc": 0.992268875559364,
+   "val_logloss": 0.1055043637752533,
+   "params": 421593
+  },
+  {
+   "eval": 28,
+   "genome": [
+    3,
+    2,
+    2,
+    1,
+    1,
+    0,
+    1,
+    2,
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.13673134981111096,
+   "val_auc": 0.9941921355803104,
+   "val_logloss": 0.09015075862407684,
+   "params": 45505
+  },
+  {
+   "eval": 29,
+   "genome": [
+    1,
+    0,
+    1,
+    0,
+    3,
+    2,
+    0,
+    1,
+    0,
+    1,
+    3,
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.155376107042717,
+   "val_auc": 0.9949157383604684,
+   "val_logloss": 0.09027481824159622,
+   "params": 3236897
+  },
+  {
+   "eval": 30,
+   "genome": [
+    2,
+    1,
+    1,
+    1,
+    3,
+    0,
+    1,
+    0,
+    1,
+    1,
+    3,
+    2,
+    1,
+    3,
+    0,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.3,
+    "dense": 32,
+    "lr": 0.0001
+   },
+   "fitness": -0.28001335654135195,
+   "val_auc": 0.9888793677996762,
+   "val_logloss": 0.23602545261383057,
+   "params": 25049
+  },
+  {
+   "eval": 31,
+   "genome": [
+    2,
+    2,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    5,
+    0,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 32,
+    "lr": 0.003
+   },
+   "fitness": -0.2013915205292926,
+   "val_auc": 0.9921355803103875,
+   "val_logloss": 0.1510402262210846,
+   "params": 108425
+  },
+  {
+   "eval": 32,
+   "genome": [
+    1,
+    3,
+    0,
+    0,
+    2,
+    1,
+    0,
+    2,
+    1,
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.15192532276517692,
+   "val_auc": 0.9944587260782634,
+   "val_logloss": 0.09260594099760056,
+   "params": 854945
+  },
+  {
+   "eval": 33,
+   "genome": [
+    1,
+    1,
+    1,
+    1,
+    3,
+    0,
+    0,
+    2,
+    0,
+    1,
+    2,
+    2,
+    0,
+    4,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.14326917050532317,
+   "val_auc": 0.9953727506426735,
+   "val_logloss": 0.08416932821273804,
+   "params": 812801
+  },
+  {
+   "eval": 34,
+   "genome": [
+    1,
+    2,
+    1,
+    1,
+    2,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    3,
+    0,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.3,
+    "dense": 32,
+    "lr": 0.003
+   },
+   "fitness": -0.14279631824386885,
+   "val_auc": 0.995239455393697,
+   "val_logloss": 0.08955396711826324,
+   "params": 210977
+  },
+  {
+   "eval": 35,
+   "genome": [
+    0,
+    2,
+    1,
+    0,
+    0,
+    1,
+    0,
+    3,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.1713683238694019,
+   "val_auc": 0.9933923640864515,
+   "val_logloss": 0.10930909216403961,
+   "params": 1606657
+  },
+  {
+   "eval": 36,
+   "genome": [
+    3,
+    2,
+    2,
+    1,
+    1,
+    2,
+    0,
+    0,
+    2,
+    1,
+    3,
+    0,
+    0,
+    4,
+    2,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 128,
+    "lr": 0.003
+   },
+   "fitness": -0.38587611986250964,
+   "val_auc": 0.9891078739407788,
+   "val_logloss": 0.3294459283351898,
+   "params": 439561
+  },
+  {
+   "eval": 37,
+   "genome": [
+    1,
+    0,
+    1,
+    1,
+    0,
+    2,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 128,
+    "lr": 0.003
+   },
+   "fitness": -0.17802067794181636,
+   "val_auc": 0.9944968104351138,
+   "val_logloss": 0.12491703778505325,
+   "params": 204345
+  },
+  {
+   "eval": 38,
+   "genome": [
+    0,
+    3,
+    0,
+    0,
+    2,
+    2,
+    1,
+    1,
+    2,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0001
+   },
+   "fitness": -0.18089995911837103,
+   "val_auc": 0.9933352375511759,
+   "val_logloss": 0.11583198606967926,
+   "params": 3212161
+  },
+  {
+   "eval": 39,
+   "genome": [
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    2,
+    1,
+    0,
+    2,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 128,
+    "lr": 0.001
+   },
+   "fitness": -0.16086186621288653,
+   "val_auc": 0.9944777682566885,
+   "val_logloss": 0.11077991127967834,
+   "params": 101905
+  },
+  {
+   "eval": 40,
+   "genome": [
+    3,
+    3,
+    1,
+    1,
+    3,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    2,
+    0,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 32,
+    "lr": 0.0001
+   },
+   "fitness": -0.16748302186658426,
+   "val_auc": 0.9947443587546414,
+   "val_logloss": 0.11539772152900696,
+   "params": 161633
+  },
+  {
+   "eval": 41,
+   "genome": [
+    0,
+    2,
+    1,
+    1,
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 32,
+    "lr": 0.0001
+   },
+   "fitness": -0.18059705627791425,
+   "val_auc": 0.9923450442730648,
+   "val_logloss": 0.12755075097084045,
+   "params": 201665
+  },
+  {
+   "eval": 42,
+   "genome": [
+    3,
+    3,
+    2,
+    1,
+    3,
+    2,
+    0,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0001
+   },
+   "fitness": -0.1711088260901334,
+   "val_auc": 0.9951252023231458,
+   "val_logloss": 0.11605829000473022,
+   "params": 319929
+  },
+  {
+   "eval": 43,
+   "genome": [
+    0,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 64,
+    "lr": 0.003
+   },
+   "fitness": -0.24814038408629438,
+   "val_auc": 0.9940017137960582,
+   "val_logloss": 0.19509407877922058,
+   "params": 201665
+  },
+  {
+   "eval": 44,
+   "genome": [
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    3,
+    2,
+    0,
+    1,
+    1,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.003
+   },
+   "fitness": -0.23400547578670497,
+   "val_auc": 0.994706274397791,
+   "val_logloss": 0.1867731362581253,
+   "params": 52873
+  },
+  {
+   "eval": 45,
+   "genome": [
+    1,
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    2,
+    0,
+    3,
+    2,
+    1,
+    2,
+    2,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 128,
+    "lr": 0.0003
+   },
+   "fitness": -0.1729003121447349,
+   "val_auc": 0.9933923640864516,
+   "val_logloss": 0.11972450464963913,
+   "params": 207769
+  },
+  {
+   "eval": 46,
+   "genome": [
+    1,
+    0,
+    1,
+    1,
+    3,
+    2,
+    0,
+    2,
+    0,
+    1,
+    3,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.0001
+   },
+   "fitness": -0.15892210582090696,
+   "val_auc": 0.9952584975721223,
+   "val_logloss": 0.10261806100606918,
+   "params": 426977
+  },
+  {
+   "eval": 47,
+   "genome": [
+    1,
+    3,
+    2,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    3,
+    2,
+    1,
+    4,
+    0,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 32,
+    "lr": 0.003
+   },
+   "fitness": -0.16436233358762267,
+   "val_auc": 0.9942302199371609,
+   "val_logloss": 0.11614111065864563,
+   "params": 66393
+  },
+  {
+   "eval": 48,
+   "genome": [
+    1,
+    1,
+    1,
+    0,
+    2,
+    1,
+    1,
+    2,
+    0,
+    0,
+    0,
+    1,
+    0,
+    4,
+    1,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 64,
+    "lr": 0.0001
+   },
+   "fitness": -0.17780856299782358,
+   "val_auc": 0.9932209844806246,
+   "val_logloss": 0.12162932753562927,
+   "params": 414881
+  },
+  {
+   "eval": 49,
+   "genome": [
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    2,
+    1,
+    2,
+    1,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 64,
+    "lr": 0.0001
+   },
+   "fitness": -0.17346174851290064,
+   "val_auc": 0.9928972674473959,
+   "val_logloss": 0.11424891650676727,
+   "params": 834225
+  },
+  {
+   "eval": 50,
+   "genome": [
+    2,
+    2,
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    1,
+    5,
+    1,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 64,
+    "lr": 0.0001
+   },
+   "fitness": -0.20510220572011792,
+   "val_auc": 0.9902313624678664,
+   "val_logloss": 0.15459048748016357,
+   "params": 112505
+  },
+  {
+   "eval": 51,
+   "genome": [
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    2,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.18081575653072765,
+   "val_auc": 0.9936779967628296,
+   "val_logloss": 0.12175516039133072,
+   "params": 805489
+  },
+  {
+   "eval": 52,
+   "genome": [
+    2,
+    3,
+    0,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    0,
+    3,
+    1,
+    1,
+    5,
+    0,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 32,
+    "lr": 0.0001
+   },
+   "fitness": -0.21612658728146994,
+   "val_auc": 0.9923260020946396,
+   "val_logloss": 0.16695715487003326,
+   "params": 82593
+  },
+  {
+   "eval": 53,
+   "genome": [
+    2,
+    3,
+    1,
+    0,
+    1,
+    0,
+    1,
+    3,
+    2,
+    1,
+    1,
+    2,
+    0,
+    1,
+    0,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.0001
+   },
+   "fitness": -0.19470168877884755,
+   "val_auc": 0.9914310197086547,
+   "val_logloss": 0.1426108032464981,
+   "params": 161841
+  },
+  {
+   "eval": 54,
+   "genome": [
+    3,
+    3,
+    0,
+    0,
+    2,
+    0,
+    1,
+    0,
+    0,
+    0,
+    2,
+    1,
+    1,
+    4,
+    2,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 128,
+    "lr": 0.001
+   },
+   "fitness": -0.15264902674516803,
+   "val_auc": 0.9955822146053508,
+   "val_logloss": 0.09904913604259491,
+   "params": 229081
+  },
+  {
+   "eval": 55,
+   "genome": [
+    1,
+    3,
+    2,
+    1,
+    3,
+    0,
+    0,
+    2,
+    2,
+    0,
+    3,
+    2,
+    0,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.164659653466844,
+   "val_auc": 0.9948395696467676,
+   "val_logloss": 0.10539968311786652,
+   "params": 843329
+  },
+  {
+   "eval": 56,
+   "genome": [
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    0,
+    3,
+    0,
+    1,
+    0,
+    1,
+    1,
+    5,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.17136497767933676,
+   "val_auc": 0.9912596401028277,
+   "val_logloss": 0.11531942337751389,
+   "params": 402305
+  },
+  {
+   "eval": 57,
+   "genome": [
+    1,
+    2,
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    0,
+    1,
+    2,
+    0,
+    3,
+    2,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.3,
+    "dense": 128,
+    "lr": 0.0001
+   },
+   "fitness": -0.16512330329730604,
+   "val_auc": 0.9948966961820431,
+   "val_logloss": 0.1060236319899559,
+   "params": 812769
+  },
+  {
+   "eval": 58,
+   "genome": [
+    0,
+    3,
+    2,
+    1,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    2,
+    0,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 32,
+    "lr": 0.003
+   },
+   "fitness": -0.21340002304097827,
+   "val_auc": 0.988498524231172,
+   "val_logloss": 0.15732760727405548,
+   "params": 404801
+  },
+  {
+   "eval": 59,
+   "genome": [
+    0,
+    3,
+    2,
+    1,
+    3,
+    2,
+    0,
+    2,
+    1,
+    0,
+    3,
+    1,
+    0,
+    4,
+    1,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 64,
+    "lr": 0.003
+   },
+   "fitness": -0.2046937205022865,
+   "val_auc": 0.9911834713891269,
+   "val_logloss": 0.1456288993358612,
+   "params": 806273
+  },
+  {
+   "eval": 60,
+   "genome": [
+    3,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    2,
+    0,
+    3,
+    2,
+    0,
+    2,
+    0,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 32,
+    "lr": 0.0001
+   },
+   "fitness": -0.14912022203892827,
+   "val_auc": 0.9944777682566885,
+   "val_logloss": 0.08695581555366516,
+   "params": 1646041
+  },
+  {
+   "eval": 61,
+   "genome": [
+    1,
+    3,
+    2,
+    0,
+    0,
+    1,
+    1,
+    3,
+    0,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 128,
+    "lr": 0.0003
+   },
+   "fitness": -0.17061090073948443,
+   "val_auc": 0.9938303341902314,
+   "val_logloss": 0.11724404245615005,
+   "params": 217113
+  },
+  {
+   "eval": 62,
+   "genome": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    0,
+    5,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.16369747644093138,
+   "val_auc": 0.9927639721984194,
+   "val_logloss": 0.11053255200386047,
+   "params": 207249
+  },
+  {
+   "eval": 63,
+   "genome": [
+    3,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    0,
+    2,
+    0,
+    0,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.172123612906742,
+   "val_auc": 0.996324859563934,
+   "val_logloss": 0.12317198514938354,
+   "params": 78553
+  },
+  {
+   "eval": 64,
+   "genome": [
+    2,
+    3,
+    2,
+    0,
+    3,
+    2,
+    1,
+    2,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.003
+   },
+   "fitness": -0.3727713764714589,
+   "val_auc": 0.9946110635056651,
+   "val_logloss": 0.3179175555706024,
+   "params": 305761
+  },
+  {
+   "eval": 65,
+   "genome": [
+    3,
+    2,
+    1,
+    0,
+    1,
+    1,
+    0,
+    3,
+    1,
+    1,
+    3,
+    2,
+    0,
+    2,
+    2,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 128,
+    "lr": 0.001
+   },
+   "fitness": -0.43390118454335563,
+   "val_auc": 0.9955822146053508,
+   "val_logloss": 0.371238112449646,
+   "params": 1846321
+  },
+  {
+   "eval": 66,
+   "genome": [
+    3,
+    2,
+    2,
+    0,
+    3,
+    1,
+    0,
+    2,
+    0,
+    1,
+    1,
+    1,
+    1,
+    3,
+    2,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.3,
+    "dense": 128,
+    "lr": 0.0003
+   },
+   "fitness": -0.16361540103474728,
+   "val_auc": 0.9940017137960584,
+   "val_logloss": 0.11094272136688232,
+   "params": 185041
+  },
+  {
+   "eval": 67,
+   "genome": [
+    0,
+    0,
+    2,
+    1,
+    3,
+    1,
+    1,
+    2,
+    2,
+    0,
+    0,
+    1,
+    0,
+    5,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.1723703608105573,
+   "val_auc": 0.9906693325716462,
+   "val_logloss": 0.12532396614551544,
+   "params": 50657
+  },
+  {
+   "eval": 68,
+   "genome": [
+    1,
+    3,
+    2,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 128,
+    "lr": 0.0003
+   },
+   "fitness": -0.14201473614556087,
+   "val_auc": 0.9952775397505474,
+   "val_logloss": 0.08840878307819366,
+   "params": 229401
+  },
+  {
+   "eval": 69,
+   "genome": [
+    2,
+    0,
+    2,
+    1,
+    3,
+    2,
+    0,
+    1,
+    0,
+    0,
+    0,
+    2,
+    1,
+    2,
+    2,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 128,
+    "lr": 0.001
+   },
+   "fitness": -0.17217866046603697,
+   "val_auc": 0.9941730934018852,
+   "val_logloss": 0.11577757447957993,
+   "params": 436625
+  },
+  {
+   "eval": 70,
+   "genome": [
+    2,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    0,
+    2,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.14603032287274442,
+   "val_auc": 0.9961725221365323,
+   "val_logloss": 0.10144832730293274,
+   "params": 28721
+  },
+  {
+   "eval": 71,
+   "genome": [
+    1,
+    0,
+    2,
+    1,
+    3,
+    0,
+    1,
+    3,
+    2,
+    1,
+    1,
+    1,
+    0,
+    2,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.1545017248887123,
+   "val_auc": 0.9931067314100732,
+   "val_logloss": 0.10136201977729797,
+   "params": 206049
+  },
+  {
+   "eval": 72,
+   "genome": [
+    1,
+    3,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 32,
+    "lr": 0.0001
+   },
+   "fitness": -0.24332724490340668,
+   "val_auc": 0.9868989812434542,
+   "val_logloss": 0.19773907959461212,
+   "params": 36209
+  },
+  {
+   "eval": 73,
+   "genome": [
+    3,
+    3,
+    1,
+    0,
+    3,
+    2,
+    1,
+    3,
+    1,
+    1,
+    0,
+    2,
+    1,
+    3,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.3,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.27035261711368547,
+   "val_auc": 0.9937160811196801,
+   "val_logloss": 0.21510049700737,
+   "params": 335129
+  },
+  {
+   "eval": 74,
+   "genome": [
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    2,
+    1,
+    0,
+    4,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.17666310105562089,
+   "val_auc": 0.9934114062648767,
+   "val_logloss": 0.12859906256198883,
+   "params": 64033
+  },
+  {
+   "eval": 75,
+   "genome": [
+    3,
+    3,
+    0,
+    0,
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    0,
+    5,
+    2,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 128,
+    "lr": 0.0003
+   },
+   "fitness": -0.14988668534020327,
+   "val_auc": 0.9948966961820432,
+   "val_logloss": 0.09068966656923294,
+   "params": 831193
+  },
+  {
+   "eval": 76,
+   "genome": [
+    3,
+    2,
+    1,
+    0,
+    3,
+    0,
+    1,
+    1,
+    2,
+    1,
+    2,
+    0,
+    0,
+    3,
+    1,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.3,
+    "dense": 64,
+    "lr": 0.003
+   },
+   "fitness": -0.20025125152023615,
+   "val_auc": 0.9965724078834619,
+   "val_logloss": 0.14782263338565826,
+   "params": 174929
+  },
+  {
+   "eval": 77,
+   "genome": [
+    2,
+    3,
+    1,
+    0,
+    1,
+    0,
+    1,
+    3,
+    2,
+    1,
+    2,
+    2,
+    0,
+    1,
+    2,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 128,
+    "lr": 0.0001
+   },
+   "fitness": -0.1739664161290557,
+   "val_auc": 0.9927830143768447,
+   "val_logloss": 0.11730977147817612,
+   "params": 463089
+  },
+  {
+   "eval": 78,
+   "genome": [
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    4,
+    0,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 32,
+    "lr": 0.0001
+   },
+   "fitness": -0.2396583170903204,
+   "val_auc": 0.9873369513472341,
+   "val_logloss": 0.19075964391231537,
+   "params": 77601
+  },
+  {
+   "eval": 79,
+   "genome": [
+    2,
+    3,
+    2,
+    1,
+    3,
+    1,
+    1,
+    3,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 128,
+    "lr": 0.003
+   },
+   "fitness": -0.42265955330778426,
+   "val_auc": 0.9932019423021994,
+   "val_logloss": 0.36529844999313354,
+   "params": 544641
+  },
+  {
+   "eval": 80,
+   "genome": [
+    1,
+    0,
+    1,
+    1,
+    2,
+    1,
+    1,
+    0,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.003
+   },
+   "fitness": -0.2680722193037022,
+   "val_auc": 0.9948586118251929,
+   "val_logloss": 0.22051644325256348,
+   "params": 56961
+  },
+  {
+   "eval": 81,
+   "genome": [
+    0,
+    1,
+    1,
+    1,
+    3,
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 32,
+    "lr": 0.0001
+   },
+   "fitness": -0.2139429062942544,
+   "val_auc": 0.9889555365133771,
+   "val_logloss": 0.16390550136566162,
+   "params": 100865
+  },
+  {
+   "eval": 82,
+   "genome": [
+    2,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 64,
+    "lr": 0.0001
+   },
+   "fitness": -0.24714165594611837,
+   "val_auc": 0.9844996667618775,
+   "val_logloss": 0.19970647990703583,
+   "params": 55401
+  },
+  {
+   "eval": 83,
+   "genome": [
+    0,
+    2,
+    2,
+    0,
+    3,
+    1,
+    0,
+    0,
+    1,
+    1,
+    2,
+    1,
+    0,
+    4,
+    0,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 32,
+    "lr": 0.0001
+   },
+   "fitness": -0.1933661661481836,
+   "val_auc": 0.9910882604970009,
+   "val_logloss": 0.13431066274642944,
+   "params": 804545
+  },
+  {
+   "eval": 84,
+   "genome": [
+    1,
+    3,
+    0,
+    0,
+    2,
+    2,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 128,
+    "lr": 0.001
+   },
+   "fitness": -0.16764010337652568,
+   "val_auc": 0.995144244501571,
+   "val_logloss": 0.10243823379278183,
+   "params": 3312737
+  },
+  {
+   "eval": 85,
+   "genome": [
+    0,
+    2,
+    2,
+    0,
+    3,
+    1,
+    0,
+    0,
+    1,
+    0,
+    3,
+    2,
+    0,
+    3,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.3,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.17207383846602287,
+   "val_auc": 0.9918880319908597,
+   "val_logloss": 0.11001253128051758,
+   "params": 1607425
+  },
+  {
+   "eval": 86,
+   "genome": [
+    1,
+    0,
+    2,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    5,
+    2,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 128,
+    "lr": 0.001
+   },
+   "fitness": -0.14387746436785617,
+   "val_auc": 0.9948014852899172,
+   "val_logloss": 0.08782138675451279,
+   "params": 403281
+  },
+  {
+   "eval": 87,
+   "genome": [
+    0,
+    2,
+    0,
+    1,
+    1,
+    2,
+    0,
+    2,
+    0,
+    0,
+    3,
+    2,
+    1,
+    4,
+    0,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 32,
+    "lr": 0.0001
+   },
+   "fitness": -0.20059450560072042,
+   "val_auc": 0.9905360373226698,
+   "val_logloss": 0.1475592404603958,
+   "params": 201153
+  },
+  {
+   "eval": 88,
+   "genome": [
+    0,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    0,
+    1,
+    1,
+    3,
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.15309320075146696,
+   "val_auc": 0.9945348947919641,
+   "val_logloss": 0.10004689544439316,
+   "params": 201665
+  },
+  {
+   "eval": 89,
+   "genome": [
+    0,
+    3,
+    0,
+    1,
+    2,
+    0,
+    1,
+    3,
+    2,
+    0,
+    0,
+    2,
+    0,
+    4,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.1592125611442295,
+   "val_auc": 0.9936018280491288,
+   "val_logloss": 0.10316769778728485,
+   "params": 402241
+  },
+  {
+   "eval": 90,
+   "genome": [
+    3,
+    2,
+    2,
+    1,
+    2,
+    1,
+    0,
+    3,
+    0,
+    1,
+    0,
+    2,
+    0,
+    0,
+    0,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 32,
+    "lr": 0.003
+   },
+   "fitness": -0.35462267015245413,
+   "val_auc": 0.9897933923640865,
+   "val_logloss": 0.3053951561450958,
+   "params": 83705
+  },
+  {
+   "eval": 91,
+   "genome": [
+    3,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.137298187593136,
+   "val_auc": 0.9952775397505476,
+   "val_logloss": 0.08692547678947449,
+   "params": 108961
+  },
+  {
+   "eval": 92,
+   "genome": [
+    0,
+    1,
+    1,
+    1,
+    3,
+    1,
+    1,
+    1,
+    0,
+    1,
+    2,
+    2,
+    1,
+    0,
+    1,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 64,
+    "lr": 0.0001
+   },
+   "fitness": -0.211164069107376,
+   "val_auc": 0.9896981814719603,
+   "val_logloss": 0.15812604129314423,
+   "params": 201281
+  },
+  {
+   "eval": 93,
+   "genome": [
+    0,
+    0,
+    0,
+    1,
+    3,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    2,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 128,
+    "lr": 0.0003
+   },
+   "fitness": -0.1550108085295155,
+   "val_auc": 0.9936589545844045,
+   "val_logloss": 0.10197761654853821,
+   "params": 201057
+  },
+  {
+   "eval": 94,
+   "genome": [
+    1,
+    0,
+    2,
+    0,
+    3,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 128,
+    "lr": 0.0003
+   },
+   "fitness": -0.16573077141891587,
+   "val_auc": 0.9948395696467676,
+   "val_logloss": 0.10365953296422958,
+   "params": 1611105
+  },
+  {
+   "eval": 95,
+   "genome": [
+    3,
+    0,
+    1,
+    1,
+    0,
+    2,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 64,
+    "lr": 0.0001
+   },
+   "fitness": -0.199745236243699,
+   "val_auc": 0.990459868608969,
+   "val_logloss": 0.15206915140151978,
+   "params": 58561
+  },
+  {
+   "eval": 96,
+   "genome": [
+    1,
+    0,
+    2,
+    1,
+    3,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 128,
+    "lr": 0.003
+   },
+   "fitness": -0.25551153003116595,
+   "val_auc": 0.9904408264305438,
+   "val_logloss": 0.19933028519153595,
+   "params": 415073
+  },
+  {
+   "eval": 97,
+   "genome": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    5,
+    2,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 128,
+    "lr": 0.003
+   },
+   "fitness": -0.19899478341975474,
+   "val_auc": 0.9937351232981053,
+   "val_logloss": 0.13994671404361725,
+   "params": 803169
+  },
+  {
+   "eval": 98,
+   "genome": [
+    1,
+    2,
+    2,
+    0,
+    2,
+    0,
+    1,
+    1,
+    2,
+    0,
+    2,
+    0,
+    1,
+    5,
+    2,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 128,
+    "lr": 0.001
+   },
+   "fitness": -0.17830955143560398,
+   "val_auc": 0.9951061601447205,
+   "val_logloss": 0.11920304596424103,
+   "params": 814049
+  },
+  {
+   "eval": 99,
+   "genome": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    0,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.19124370244438554,
+   "val_auc": 0.9954298771779492,
+   "val_logloss": 0.14370565116405487,
+   "params": 56729
+  },
+  {
+   "eval": 100,
+   "genome": [
+    1,
+    0,
+    2,
+    0,
+    3,
+    1,
+    0,
+    3,
+    0,
+    1,
+    3,
+    1,
+    1,
+    2,
+    0,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 32,
+    "lr": 0.0001
+   },
+   "fitness": -0.1527108464314485,
+   "val_auc": 0.9947062743977911,
+   "val_logloss": 0.09061809629201889,
+   "params": 1619105
+  },
+  {
+   "eval": 101,
+   "genome": [
+    2,
+    3,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0,
+    1,
+    1,
+    0,
+    2,
+    1,
+    5,
+    2,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 128,
+    "lr": 0.0001
+   },
+   "fitness": -0.20488071729228333,
+   "val_auc": 0.9896029705798344,
+   "val_logloss": 0.1546410769224167,
+   "params": 105673
+  },
+  {
+   "eval": 102,
+   "genome": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    2,
+    1,
+    3,
+    1,
+    1,
+    1,
+    2,
+    0,
+    0,
+    0,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "fitness": -0.15730526121582036,
+   "val_auc": 0.9931067314100732,
+   "val_logloss": 0.10974765568971634,
+   "params": 56985
+  },
+  {
+   "eval": 103,
+   "genome": [
+    0,
+    0,
+    2,
+    1,
+    3,
+    2,
+    1,
+    1,
+    0,
+    0,
+    3,
+    0,
+    0,
+    4,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.18998373824083714,
+   "val_auc": 0.9905550795010949,
+   "val_logloss": 0.13994495570659637,
+   "params": 100897
+  },
+  {
+   "eval": 104,
+   "genome": [
+    1,
+    1,
+    1,
+    0,
+    3,
+    1,
+    0,
+    2,
+    1,
+    0,
+    3,
+    1,
+    1,
+    4,
+    2,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 128,
+    "lr": 0.0003
+   },
+   "fitness": -0.172249058010485,
+   "val_auc": 0.9952204132152719,
+   "val_logloss": 0.10415411740541458,
+   "params": 6449025
+  },
+  {
+   "eval": 105,
+   "genome": [
+    0,
+    0,
+    2,
+    1,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.2,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "fitness": -0.15588944556216328,
+   "val_auc": 0.9920594115966865,
+   "val_logloss": 0.10884305089712143,
+   "params": 50657
+  },
+  {
+   "eval": 106,
+   "genome": [
+    2,
+    1,
+    2,
+    1,
+    0,
+    1,
+    1,
+    2,
+    1,
+    0,
+    2,
+    0,
+    1,
+    5,
+    0,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 32,
+    "lr": 0.003
+   },
+   "fitness": -0.17154730543291688,
+   "val_auc": 0.994344473007712,
+   "val_logloss": 0.12370876967906952,
+   "params": 60793
+  },
+  {
+   "eval": 107,
+   "genome": [
+    1,
+    2,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    4,
+    1,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 64,
+    "lr": 0.0001
+   },
+   "fitness": -0.17494423496089184,
+   "val_auc": 0.9932781110159001,
+   "val_logloss": 0.11586745083332062,
+   "params": 808497
+  },
+  {
+   "eval": 108,
+   "genome": [
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    2,
+    1,
+    1,
+    1,
+    0,
+    3,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 8,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.3,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.13319662645139754,
+   "val_auc": 0.9958488051033039,
+   "val_logloss": 0.0830305963754654,
+   "params": 103897
+  },
+  {
+   "eval": 109,
+   "genome": [
+    0,
+    2,
+    2,
+    1,
+    3,
+    0,
+    0,
+    3,
+    2,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": true
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.18293808203052486,
+   "val_auc": 0.9937160811196801,
+   "val_logloss": 0.126882866024971,
+   "params": 403201
+  },
+  {
+   "eval": 110,
+   "genome": [
+    1,
+    0,
+    2,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    2,
+    1,
+    0,
+    1,
+    1,
+    2
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "fitness": -0.19775821987105296,
+   "val_auc": 0.9941159668666096,
+   "val_logloss": 0.13869158923625946,
+   "params": 806609
+  },
+  {
+   "eval": 111,
+   "genome": [
+    2,
+    0,
+    2,
+    1,
+    2,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 64,
+    "lr": 0.0001
+   },
+   "fitness": -0.20090453713742196,
+   "val_auc": 0.9906693325716461,
+   "val_logloss": 0.15271113812923431,
+   "params": 65969
+  },
+  {
+   "eval": 112,
+   "genome": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    2,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": false
+     }
+    ],
+    "dropout": 0.0,
+    "dense": 64,
+    "lr": 0.0003
+   },
+   "fitness": -0.17092388488335572,
+   "val_auc": 0.9935827858707036,
+   "val_logloss": 0.1118759885430336,
+   "params": 803137
+  },
+  {
+   "eval": 113,
+   "genome": [
+    0,
+    3,
+    1,
+    1,
+    0,
+    0,
+    0,
+    3,
+    1,
+    0,
+    3,
+    0,
+    0,
+    5,
+    1,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     }
+    ],
+    "dropout": 0.5,
+    "dense": 64,
+    "lr": 0.003
+   },
+   "fitness": -0.17263044105197614,
+   "val_auc": 0.9908026278206226,
+   "val_logloss": 0.11357390135526657,
+   "params": 804737
+  },
+  {
+   "eval": 114,
+   "genome": [
+    2,
+    3,
+    1,
+    0,
+    2,
+    1,
+    0,
+    1,
+    0,
+    1,
+    3,
+    2,
+    0,
+    4,
+    0,
+    3
+   ],
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 32,
+      "kernel": 5,
+      "pool": false
+     },
+     {
+      "filters": 16,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 32,
+    "lr": 0.003
+   },
+   "fitness": -0.17670637439277204,
+   "val_auc": 0.9940969246881843,
+   "val_logloss": 0.12471538037061691,
+   "params": 158161
+  }
+ ],
+ "final": {
+  "ga": {
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "archs": [
+    {
+     "blocks": [
+      {
+       "filters": 64,
+       "kernel": 5,
+       "pool": true
+      },
+      {
+       "filters": 32,
+       "kernel": 3,
+       "pool": false
+      },
+      {
+       "filters": 8,
+       "kernel": 7,
+       "pool": true
+      },
+      {
+       "filters": 16,
+       "kernel": 5,
+       "pool": false
+      }
+     ],
+     "dropout": 0.1,
+     "dense": 32,
+     "lr": 0.0003
+    }
+   ],
+   "description": "conv5x5(64)+pool -> conv3x3(32) -> conv7x7(8)+pool -> conv5x5(16) -> dense(32) dropout=0.1 lr=0.0003",
+   "params": 61289,
+   "val_auc": 0.9972579263067696,
+   "threshold": 0.5800331830978394,
+   "test": {
+    "auc": 0.9597687924611003,
+    "balanced_accuracy": 0.858974358974359,
+    "accuracy": 0.8910256410256411,
+    "f1": 0.918854415274463,
+    "sensitivity": 0.9871794871794872,
+    "specificity": 0.7307692307692307
+   },
+   "test_youden": {
+    "auc": 0.9597687924611003,
+    "balanced_accuracy": 0.8670940170940171,
+    "accuracy": 0.8958333333333334,
+    "f1": 0.9217809867629362,
+    "sensitivity": 0.982051282051282,
+    "specificity": 0.7521367521367521
+   },
+   "test_auc_ci95": [
+    0.9442872746125436,
+    0.9735327507531455
+   ]
+  },
+  "random": {
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "archs": [
+    {
+     "blocks": [
+      {
+       "filters": 32,
+       "kernel": 3,
+       "pool": true
+      },
+      {
+       "filters": 32,
+       "kernel": 3,
+       "pool": true
+      },
+      {
+       "filters": 64,
+       "kernel": 7,
+       "pool": true
+      },
+      {
+       "filters": 32,
+       "kernel": 7,
+       "pool": false
+      }
+     ],
+     "dropout": 0.4,
+     "dense": 32,
+     "lr": 0.001
+    }
+   ],
+   "description": "conv3x3(32)+pool -> conv3x3(32)+pool -> conv7x7(64)+pool -> conv7x7(32) -> dense(32) dropout=0.4 lr=0.001",
+   "params": 219969,
+   "val_auc": 0.997391221555746,
+   "threshold": 0.5876317024230957,
+   "test": {
+    "auc": 0.9663488932719702,
+    "balanced_accuracy": 0.8585470085470086,
+    "accuracy": 0.8894230769230769,
+    "f1": 0.9173652694610779,
+    "sensitivity": 0.982051282051282,
+    "specificity": 0.7350427350427351
+   },
+   "test_youden": {
+    "auc": 0.9663488932719702,
+    "balanced_accuracy": 0.8666666666666667,
+    "accuracy": 0.8942307692307693,
+    "f1": 0.9202898550724637,
+    "sensitivity": 0.9769230769230769,
+    "specificity": 0.7564102564102564
+   },
+   "test_auc_ci95": [
+    0.9534442375227984,
+    0.9776834925480982
+   ]
+  },
+  "handmade": {
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 3,
+      "pool": true
+     }
+    ],
+    "dropout": 0.3,
+    "dense": 64,
+    "lr": 0.001
+   },
+   "archs": [
+    {
+     "blocks": [
+      {
+       "filters": 32,
+       "kernel": 3,
+       "pool": true
+      },
+      {
+       "filters": 64,
+       "kernel": 3,
+       "pool": true
+      }
+     ],
+     "dropout": 0.3,
+     "dense": 64,
+     "lr": 0.001
+    }
+   ],
+   "description": "conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001",
+   "params": 219841,
+   "val_auc": 0.9973150528420451,
+   "threshold": 0.6713636517524719,
+   "test": {
+    "auc": 0.9527613412228796,
+    "balanced_accuracy": 0.8457264957264957,
+    "accuracy": 0.8798076923076923,
+    "f1": 0.9108204518430439,
+    "sensitivity": 0.982051282051282,
+    "specificity": 0.7094017094017094
+   },
+   "test_youden": {
+    "auc": 0.9527613412228796,
+    "balanced_accuracy": 0.8538461538461538,
+    "accuracy": 0.8846153846153846,
+    "f1": 0.9136690647482014,
+    "sensitivity": 0.9769230769230769,
+    "specificity": 0.7307692307692307
+   },
+   "test_auc_ci95": [
+    0.9350180787331307,
+    0.9680398015702839
+   ]
+  },
+  "ga_ens": {
+   "arch": {
+    "blocks": [
+     {
+      "filters": 64,
+      "kernel": 5,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": false
+     },
+     {
+      "filters": 8,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 16,
+      "kernel": 5,
+      "pool": false
+     }
+    ],
+    "dropout": 0.1,
+    "dense": 32,
+    "lr": 0.0003
+   },
+   "archs": [
+    {
+     "blocks": [
+      {
+       "filters": 64,
+       "kernel": 5,
+       "pool": true
+      },
+      {
+       "filters": 32,
+       "kernel": 3,
+       "pool": false
+      },
+      {
+       "filters": 8,
+       "kernel": 7,
+       "pool": true
+      },
+      {
+       "filters": 16,
+       "kernel": 5,
+       "pool": false
+      }
+     ],
+     "dropout": 0.1,
+     "dense": 32,
+     "lr": 0.0003
+    },
+    {
+     "blocks": [
+      {
+       "filters": 16,
+       "kernel": 3,
+       "pool": true
+      },
+      {
+       "filters": 64,
+       "kernel": 3,
+       "pool": true
+      },
+      {
+       "filters": 64,
+       "kernel": 7,
+       "pool": false
+      },
+      {
+       "filters": 32,
+       "kernel": 3,
+       "pool": true
+      }
+     ],
+     "dropout": 0.1,
+     "dense": 64,
+     "lr": 0.0003
+    },
+    {
+     "blocks": [
+      {
+       "filters": 64,
+       "kernel": 3,
+       "pool": true
+      },
+      {
+       "filters": 16,
+       "kernel": 3,
+       "pool": true
+      },
+      {
+       "filters": 16,
+       "kernel": 7,
+       "pool": true
+      },
+      {
+       "filters": 16,
+       "kernel": 3,
+       "pool": false
+      }
+     ],
+     "dropout": 0.1,
+     "dense": 32,
+     "lr": 0.001
+    },
+    {
+     "blocks": [
+      {
+       "filters": 32,
+       "kernel": 3,
+       "pool": true
+      },
+      {
+       "filters": 64,
+       "kernel": 3,
+       "pool": true
+      },
+      {
+       "filters": 64,
+       "kernel": 5,
+       "pool": false
+      },
+      {
+       "filters": 8,
+       "kernel": 5,
+       "pool": true
+      }
+     ],
+     "dropout": 0.1,
+     "dense": 64,
+     "lr": 0.0003
+    },
+    {
+     "blocks": [
+      {
+       "filters": 16,
+       "kernel": 3,
+       "pool": true
+      },
+      {
+       "filters": 32,
+       "kernel": 3,
+       "pool": true
+      },
+      {
+       "filters": 64,
+       "kernel": 5,
+       "pool": false
+      },
+      {
+       "filters": 32,
+       "kernel": 3,
+       "pool": true
+      }
+     ],
+     "dropout": 0.1,
+     "dense": 64,
+     "lr": 0.001
+    }
+   ],
+   "description": "conv5x5(64)+pool -> conv3x3(32) -> conv7x7(8)+pool -> conv5x5(16) -> dense(32) dropout=0.1 lr=0.0003 | conv3x3(16)+pool -> conv3x3(64)+pool -> conv7x7(64) -> conv3x3(32)+pool -> dense(64) dropout=0.1 lr=0.0003 | conv3x3(64)+pool -> conv3x3(16)+pool -> conv7x7(16)+pool -> conv3x3(16) -> dense(32) dropout=0.1 lr=0.001 | conv3x3(32)+pool -> conv3x3(64)+pool -> conv5x5(64) -> conv5x5(8)+pool -> dense(64) dropout=0.1 lr=0.0003 | conv3x3(16)+pool -> conv3x3(32)+pool -> conv5x5(64) -> conv3x3(32)+pool -> dense(64) dropout=0.1 lr=0.001",
+   "params": 571061,
+   "val_auc": 0.9978482338379511,
+   "threshold": 0.438213974237442,
+   "test": {
+    "auc": 0.96856234933158,
+    "balanced_accuracy": 0.8777777777777778,
+    "accuracy": 0.9038461538461539,
+    "f1": 0.927360774818402,
+    "sensitivity": 0.982051282051282,
+    "specificity": 0.7735042735042735
+   },
+   "test_youden": {
+    "auc": 0.96856234933158,
+    "balanced_accuracy": 0.8717948717948718,
+    "accuracy": 0.9006410256410257,
+    "f1": 0.9254807692307693,
+    "sensitivity": 0.9871794871794872,
+    "specificity": 0.7564102564102564
+   },
+   "test_auc_ci95": [
+    0.9560811991523581,
+    0.9794379091668566
+   ]
+  },
+  "random_ens": {
+   "arch": {
+    "blocks": [
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 3,
+      "pool": true
+     },
+     {
+      "filters": 64,
+      "kernel": 7,
+      "pool": true
+     },
+     {
+      "filters": 32,
+      "kernel": 7,
+      "pool": false
+     }
+    ],
+    "dropout": 0.4,
+    "dense": 32,
+    "lr": 0.001
+   },
+   "archs": [
+    {
+     "blocks": [
+      {
+       "filters": 32,
+       "kernel": 3,
+       "pool": true
+      },
+      {
+       "filters": 32,
+       "kernel": 3,
+       "pool": true
+      },
+      {
+       "filters": 64,
+       "kernel": 7,
+       "pool": true
+      },
+      {
+       "filters": 32,
+       "kernel": 7,
+       "pool": false
+      }
+     ],
+     "dropout": 0.4,
+     "dense": 32,
+     "lr": 0.001
+    },
+    {
+     "blocks": [
+      {
+       "filters": 16,
+       "kernel": 3,
+       "pool": true
+      },
+      {
+       "filters": 8,
+       "kernel": 5,
+       "pool": false
+      }
+     ],
+     "dropout": 0.3,
+     "dense": 64,
+     "lr": 0.001
+    },
+    {
+     "blocks": [
+      {
+       "filters": 32,
+       "kernel": 7,
+       "pool": true
+      },
+      {
+       "filters": 16,
+       "kernel": 3,
+       "pool": true
+      },
+      {
+       "filters": 32,
+       "kernel": 7,
+       "pool": false
+      },
+      {
+       "filters": 16,
+       "kernel": 3,
+       "pool": true
+      }
+     ],
+     "dropout": 0.0,
+     "dense": 64,
+     "lr": 0.0003
+    },
+    {
+     "blocks": [
+      {
+       "filters": 16,
+       "kernel": 7,
+       "pool": false
+      },
+      {
+       "filters": 8,
+       "kernel": 3,
+       "pool": false
+      },
+      {
+       "filters": 16,
+       "kernel": 5,
+       "pool": true
+      },
+      {
+       "filters": 8,
+       "kernel": 5,
+       "pool": false
+      }
+     ],
+     "dropout": 0.0,
+     "dense": 64,
+     "lr": 0.0003
+    },
+    {
+     "blocks": [
+      {
+       "filters": 64,
+       "kernel": 7,
+       "pool": true
+      },
+      {
+       "filters": 8,
+       "kernel": 7,
+       "pool": false
+      }
+     ],
+     "dropout": 0.0,
+     "dense": 128,
+     "lr": 0.0003
+    }
+   ],
+   "description": "conv3x3(32)+pool -> conv3x3(32)+pool -> conv7x7(64)+pool -> conv7x7(32) -> dense(32) dropout=0.4 lr=0.001 | conv3x3(16)+pool -> conv5x5(8) -> dense(64) dropout=0.3 lr=0.001 | conv7x7(32)+pool -> conv3x3(16)+pool -> conv7x7(32) -> conv3x3(16)+pool -> dense(64) dropout=0.0 lr=0.0003 | conv7x7(16) -> conv3x3(8) -> conv5x5(16)+pool -> conv5x5(8) -> dense(64) dropout=0.0 lr=0.0003 | conv7x7(64)+pool -> conv7x7(8) -> dense(128) dropout=0.0 lr=0.0003",
+   "params": 707733,
+   "val_auc": 0.9972388841283443,
+   "threshold": 0.4151665270328522,
+   "test": {
+    "auc": 0.9646504492658339,
+    "balanced_accuracy": 0.8670940170940171,
+    "accuracy": 0.8958333333333334,
+    "f1": 0.9217809867629362,
+    "sensitivity": 0.982051282051282,
+    "specificity": 0.7521367521367521
+   },
+   "test_youden": {
+    "auc": 0.9646504492658339,
+    "balanced_accuracy": 0.8568376068376069,
+    "accuracy": 0.8894230769230769,
+    "f1": 0.9177592371871275,
+    "sensitivity": 0.9871794871794872,
+    "specificity": 0.7264957264957265
+   },
+   "test_auc_ci95": [
+    0.9508657739068961,
+    0.9763229433838883
+   ]
+  }
+ }
+}

@@ -1,0 +1,65 @@
+results: 30 runs
+results_logloss: 30 runs
+results_cv: 30 runs
+results_size: 30 runs
+results_size64: 30 runs
+
+== Exp. 1: AUC (30 runs)
+  ga         mean=0.9601 sd=0.0061 +/-0.0023  runs for +/-0.005/0.002/0.001: [9, 39, 148]  stable from n=18
+  random     mean=0.9618 sd=0.0060 +/-0.0023  runs for +/-0.005/0.002/0.001: [9, 38, 143]  stable from n=19
+  handmade   mean=0.9569 sd=0.0036 +/-0.0013  runs for +/-0.005/0.002/0.001: [5, 15, 52]  stable from n=17
+  ga_ens     mean=0.9634 sd=0.0040 +/-0.0015  runs for +/-0.005/0.002/0.001: [5, 18, 63]  stable from n=11
+  random_ens mean=0.9643 sd=0.0040 +/-0.0015  runs for +/-0.005/0.002/0.001: [6, 19, 65]  stable from n=5
+  GA vs random search (search fitness, MW): p=0.0039 r=+0.43  80% power at n=25 (observed), 28 (formula)
+  GA vs random search (test AUC, MW): p=0.3403 r=-0.14  80% power at n=None (observed), 251 (formula)
+  GA vs hand-made (test AUC, Wilcoxon): p=0.0175 r=+0.49  80% power at n=None (observed), 37 (formula)
+  GA ensemble vs hand-made (test AUC, Wilcoxon): p=0.0000 r=+0.96  80% power at n=7 (observed), 4 (formula)
+  GA ensemble vs GA (test AUC, Wilcoxon): p=0.0016 r=+0.64  80% power at n=21 (observed), 22 (formula)
+
+== Exp. 2: log-loss (30 runs)
+  ga         mean=0.9587 sd=0.0087 +/-0.0032  runs for +/-0.005/0.002/0.001: [15, 76, 293]  stable from n=16
+  random     mean=0.9592 sd=0.0070 +/-0.0026  runs for +/-0.005/0.002/0.001: [10, 50, 190]  stable from n=10
+  handmade   mean=0.9569 sd=0.0036 +/-0.0013  runs for +/-0.005/0.002/0.001: [5, 15, 52]  stable from n=17
+  ga_ens     mean=0.9630 sd=0.0045 +/-0.0017  runs for +/-0.005/0.002/0.001: [6, 22, 80]  stable from n=14
+  random_ens mean=0.9629 sd=0.0039 +/-0.0014  runs for +/-0.005/0.002/0.001: [5, 17, 61]  stable from n=9
+  GA vs random search (search fitness, MW): p=0.0002 r=+0.56  80% power at n=14 (observed), 17 (formula)
+  GA vs random search (test AUC, MW): p=0.7958 r=+0.04  80% power at n=None (observed), 3271 (formula)
+  GA vs hand-made (test AUC, Wilcoxon): p=0.1642 r=+0.29  80% power at n=None (observed), 176 (formula)
+  GA ensemble vs hand-made (test AUC, Wilcoxon): p=0.0000 r=+0.89  80% power at n=10 (observed), 6 (formula)
+  GA ensemble vs GA (test AUC, Wilcoxon): p=0.0020 r=+0.63  80% power at n=23 (observed), 22 (formula)
+
+== Exp. 3: log-loss + CV (30 runs)
+  ga         mean=0.9600 sd=0.0051 +/-0.0019  runs for +/-0.005/0.002/0.001: [7, 28, 103]  stable from n=17
+  random     mean=0.9581 sd=0.0070 +/-0.0026  runs for +/-0.005/0.002/0.001: [11, 50, 191]  stable from n=10
+  handmade   mean=0.9569 sd=0.0036 +/-0.0013  runs for +/-0.005/0.002/0.001: [5, 15, 52]  stable from n=17
+  ga_ens     mean=0.9619 sd=0.0039 +/-0.0015  runs for +/-0.005/0.002/0.001: [5, 18, 61]  stable from n=7
+  random_ens mean=0.9613 sd=0.0037 +/-0.0014  runs for +/-0.005/0.002/0.001: [5, 16, 55]  stable from n=3
+  GA vs random search (search fitness, MW): p=0.0002 r=+0.56  80% power at n=15 (observed), 17 (formula)
+  GA vs random search (test AUC, MW): p=0.1932 r=+0.20  80% power at n=None (observed), 136 (formula)
+  GA vs hand-made (test AUC, Wilcoxon): p=0.0310 r=+0.45  80% power at n=None (observed), 42 (formula)
+  GA ensemble vs hand-made (test AUC, Wilcoxon): p=0.0000 r=+0.85  80% power at n=10 (observed), 9 (formula)
+  GA ensemble vs GA (test AUC, Wilcoxon): p=0.0208 r=+0.48  80% power at n=None (observed), 39 (formula)
+
+== Exp. 4: log-loss + size (30 runs)
+  ga         mean=0.9607 sd=0.0045 +/-0.0017  runs for +/-0.005/0.002/0.001: [6, 22, 80]  stable from n=3
+  random     mean=0.9584 sd=0.0062 +/-0.0023  runs for +/-0.005/0.002/0.001: [9, 40, 152]  stable from n=20
+  handmade   mean=0.9569 sd=0.0036 +/-0.0013  runs for +/-0.005/0.002/0.001: [5, 15, 52]  stable from n=17
+  ga_ens     mean=0.9652 sd=0.0035 +/-0.0013  runs for +/-0.005/0.002/0.001: [5, 15, 51]  stable from n=3
+  random_ens mean=0.9640 sd=0.0029 +/-0.0011  runs for +/-0.005/0.002/0.001: [4, 11, 35]  stable from n=5
+  GA vs random search (search fitness, MW): p=0.0004 r=+0.53  80% power at n=15 (observed), 19 (formula)
+  GA vs random search (test AUC, MW): p=0.1087 r=+0.24  80% power at n=None (observed), 90 (formula)
+  GA vs hand-made (test AUC, Wilcoxon): p=0.0007 r=+0.68  80% power at n=19 (observed), 17 (formula)
+  GA ensemble vs hand-made (test AUC, Wilcoxon): p=0.0000 r=+0.98  80% power at n=7 (observed), 4 (formula)
+  GA ensemble vs GA (test AUC, Wilcoxon): p=0.0001 r=+0.83  80% power at n=12 (observed), 9 (formula)
+
+== Exp. 5: log-loss + size, 64x64 (30 runs)
+  ga         mean=0.9584 sd=0.0065 +/-0.0024  runs for +/-0.005/0.002/0.001: [10, 44, 166]  stable from n=22
+  random     mean=0.9543 sd=0.0097 +/-0.0036  runs for +/-0.005/0.002/0.001: [17, 93, 362]  stable from n=16
+  handmade   mean=0.9562 sd=0.0038 +/-0.0014  runs for +/-0.005/0.002/0.001: [5, 17, 57]  stable from n=3
+  ga_ens     mean=0.9617 sd=0.0030 +/-0.0011  runs for +/-0.005/0.002/0.001: [4, 11, 37]  stable from n=3
+  random_ens mean=0.9608 sd=0.0052 +/-0.0020  runs for +/-0.005/0.002/0.001: [7, 29, 108]  stable from n=9
+  GA vs random search (search fitness, MW): p=0.0006 r=+0.52  80% power at n=15 (observed), 20 (formula)
+  GA vs random search (test AUC, MW): p=0.0537 r=+0.29  80% power at n=None (observed), 62 (formula)
+  GA vs hand-made (test AUC, Wilcoxon): p=0.1772 r=+0.29  80% power at n=None (observed), 107 (formula)
+  GA ensemble vs hand-made (test AUC, Wilcoxon): p=0.0000 r=+0.89  80% power at n=10 (observed), 7 (formula)
+  GA ensemble vs GA (test AUC, Wilcoxon): p=0.0040 r=+0.59  80% power at n=26 (observed), 25 (formula)

@@ -1,0 +1,678 @@
+﻿device: cuda
+[seed 0] genetic algorithm
+  gen  0  best=-0.0827  mean=-0.1490  div=0.68  evals=20
+  gen  1  best=-0.0827  mean=-0.1251  div=0.60  evals=34
+  gen  2  best=-0.0827  mean=-0.1268  div=0.50  evals=47
+  gen  3  best=-0.0827  mean=-0.1412  div=0.40  evals=64
+  gen  4  best=-0.0790  mean=-0.1223  div=0.39  evals=78
+  gen  5  best=-0.0776  mean=-0.1086  div=0.25  evals=91
+  gen  6  best=-0.0772  mean=-0.1157  div=0.26  evals=104
+  gen  7  best=-0.0758  mean=-0.1011  div=0.28  evals=118
+  gen  8  best=-0.0758  mean=-0.0966  div=0.31  evals=131
+  gen  9  best=-0.0758  mean=-0.0929  div=0.21  evals=143
+  gen 10  best=-0.0747  mean=-0.1032  div=0.24  evals=157
+  gen 11  best=-0.0747  mean=-0.0948  div=0.28  evals=172
+  gen 12  best=-0.0747  mean=-0.1015  div=0.27  evals=185
+  gen 13  best=-0.0747  mean=-0.0980  div=0.29  evals=197
+  gen 14  best=-0.0696  mean=-0.0943  div=0.21  evals=211
+  gen 15  best=-0.0696  mean=-0.0894  div=0.18  evals=224
+[seed 0] random search with the same budget (224 trainings)
+  random search: best=-0.0770  evals=224
+[seed 0] ga       test AUC=0.9649  conv3x3(32)+pool -> conv3x3(64) -> conv5x5(64) -> conv7x7(64) -> dense(64) dropout=0.0 lr=0.0003
+[seed 0] random   test AUC=0.9529  conv7x7(8)+pool -> conv5x5(8) -> conv7x7(64)+pool -> conv5x5(8) -> dense(64) dropout=0.2 lr=0.003
+[seed 0] handmade test AUC=0.9565  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 1] genetic algorithm
+  gen  0  best=-0.0796  mean=-0.1205  div=0.66  evals=20
+  gen  1  best=-0.0738  mean=-0.1018  div=0.57  evals=34
+  gen  2  best=-0.0738  mean=-0.0893  div=0.51  evals=50
+  gen  3  best=-0.0738  mean=-0.0891  div=0.41  evals=64
+  gen  4  best=-0.0738  mean=-0.0924  div=0.31  evals=78
+  gen  5  best=-0.0738  mean=-0.0923  div=0.28  evals=93
+  gen  6  best=-0.0738  mean=-0.0911  div=0.24  evals=104
+[seed 1] random search with the same budget (104 trainings)
+  random search: best=-0.0718  evals=104
+[seed 1] ga       test AUC=0.9575  conv5x5(8)+pool -> conv5x5(64)+pool -> conv5x5(32)+pool -> dense(32) dropout=0.5 lr=0.001
+[seed 1] random   test AUC=0.9665  conv3x3(16)+pool -> conv7x7(64)+pool -> conv3x3(8) -> conv5x5(8)+pool -> dense(64) dropout=0.0 lr=0.001
+[seed 1] handmade test AUC=0.9595  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 2] genetic algorithm
+  gen  0  best=-0.0704  mean=-0.1222  div=0.68  evals=20
+  gen  1  best=-0.0675  mean=-0.0943  div=0.61  evals=36
+  gen  2  best=-0.0675  mean=-0.0903  div=0.57  evals=50
+  gen  3  best=-0.0675  mean=-0.0913  div=0.51  evals=66
+  gen  4  best=-0.0675  mean=-0.0863  div=0.47  evals=81
+  gen  5  best=-0.0675  mean=-0.0819  div=0.40  evals=98
+  gen  6  best=-0.0648  mean=-0.0843  div=0.37  evals=113
+  gen  7  best=-0.0642  mean=-0.0797  div=0.34  evals=126
+  gen  8  best=-0.0642  mean=-0.0851  div=0.39  evals=142
+  gen  9  best=-0.0642  mean=-0.0820  div=0.34  evals=155
+  gen 10  best=-0.0639  mean=-0.0832  div=0.30  evals=170
+  gen 11  best=-0.0615  mean=-0.0797  div=0.27  evals=184
+  gen 12  best=-0.0615  mean=-0.0787  div=0.21  evals=196
+  gen 13  best=-0.0615  mean=-0.0744  div=0.21  evals=210
+  gen 14  best=-0.0615  mean=-0.0711  div=0.19  evals=221
+  gen 15  best=-0.0615  mean=-0.0782  div=0.17  evals=231
+[seed 2] random search with the same budget (231 trainings)
+  random search: best=-0.0671  evals=231
+[seed 2] ga       test AUC=0.9579  conv3x3(8) -> conv5x5(32)+pool -> conv7x7(8)+pool -> conv5x5(64) -> dense(128) dropout=0.1 lr=0.0003
+[seed 2] random   test AUC=0.9695  conv3x3(16)+pool -> conv5x5(32)+pool -> conv5x5(64)+pool -> dense(64) dropout=0.0 lr=0.003
+[seed 2] handmade test AUC=0.9623  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 3] genetic algorithm
+  gen  0  best=-0.0704  mean=-0.1165  div=0.68  evals=20
+  gen  1  best=-0.0704  mean=-0.1037  div=0.65  evals=38
+  gen  2  best=-0.0704  mean=-0.0991  div=0.56  evals=51
+  gen  3  best=-0.0704  mean=-0.1152  div=0.54  evals=67
+  gen  4  best=-0.0704  mean=-0.1031  div=0.49  evals=84
+  gen  5  best=-0.0704  mean=-0.0884  div=0.48  evals=100
+[seed 3] random search with the same budget (100 trainings)
+  random search: best=-0.0796  evals=100
+[seed 3] ga       test AUC=0.9620  conv5x5(64)+pool -> conv3x3(64)+pool -> conv3x3(16) -> dense(64) dropout=0.1 lr=0.003
+[seed 3] random   test AUC=0.9631  conv3x3(64)+pool -> conv3x3(16) -> conv5x5(8) -> conv7x7(8)+pool -> dense(128) dropout=0.4 lr=0.001
+[seed 3] handmade test AUC=0.9570  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 4] genetic algorithm
+  gen  0  best=-0.0689  mean=-0.0997  div=0.65  evals=20
+  gen  1  best=-0.0689  mean=-0.0913  div=0.56  evals=36
+  gen  2  best=-0.0689  mean=-0.0859  div=0.43  evals=47
+  gen  3  best=-0.0674  mean=-0.0834  div=0.35  evals=62
+  gen  4  best=-0.0674  mean=-0.0856  div=0.30  evals=74
+  gen  5  best=-0.0674  mean=-0.0768  div=0.29  evals=83
+  gen  6  best=-0.0674  mean=-0.0858  div=0.29  evals=95
+  gen  7  best=-0.0674  mean=-0.0783  div=0.30  evals=105
+  gen  8  best=-0.0674  mean=-0.0963  div=0.38  evals=121
+[seed 4] random search with the same budget (121 trainings)
+  random search: best=-0.0739  evals=121
+[seed 4] ga       test AUC=0.9553  conv3x3(8)+pool -> conv3x3(16)+pool -> conv7x7(64) -> dense(128) dropout=0.1 lr=0.001
+[seed 4] random   test AUC=0.9550  conv5x5(8)+pool -> conv7x7(64) -> dense(64) dropout=0.1 lr=0.001
+[seed 4] handmade test AUC=0.9580  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 5] genetic algorithm
+  gen  0  best=-0.0775  mean=-0.1414  div=0.67  evals=20
+  gen  1  best=-0.0775  mean=-0.1382  div=0.65  evals=35
+  gen  2  best=-0.0775  mean=-0.1104  div=0.58  evals=51
+  gen  3  best=-0.0769  mean=-0.1051  div=0.54  evals=64
+  gen  4  best=-0.0769  mean=-0.0952  div=0.49  evals=79
+  gen  5  best=-0.0769  mean=-0.0892  div=0.47  evals=91
+  gen  6  best=-0.0769  mean=-0.0936  div=0.45  evals=105
+  gen  7  best=-0.0769  mean=-0.0980  div=0.47  evals=122
+  gen  8  best=-0.0760  mean=-0.0913  div=0.34  evals=134
+  gen  9  best=-0.0760  mean=-0.0827  div=0.21  evals=141
+  gen 10  best=-0.0760  mean=-0.0824  div=0.25  evals=146
+  gen 11  best=-0.0739  mean=-0.0842  div=0.22  evals=154
+  gen 12  best=-0.0739  mean=-0.0834  div=0.20  evals=159
+  gen 13  best=-0.0739  mean=-0.0840  div=0.21  evals=165
+  gen 14  best=-0.0739  mean=-0.0792  div=0.19  evals=169
+  gen 15  best=-0.0739  mean=-0.0822  div=0.19  evals=176
+[seed 5] random search with the same budget (176 trainings)
+  random search: best=-0.0716  evals=176
+[seed 5] ga       test AUC=0.9545  conv5x5(32)+pool -> conv3x3(32) -> dense(128) dropout=0.0 lr=0.0003
+[seed 5] random   test AUC=0.9588  conv5x5(32)+pool -> conv3x3(16) -> conv7x7(32) -> dense(64) dropout=0.4 lr=0.0003
+[seed 5] handmade test AUC=0.9560  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 6] genetic algorithm
+  gen  0  best=-0.0980  mean=-0.1503  div=0.67  evals=20
+  gen  1  best=-0.0862  mean=-0.1409  div=0.60  evals=34
+  gen  2  best=-0.0847  mean=-0.1075  div=0.53  evals=50
+  gen  3  best=-0.0769  mean=-0.1026  div=0.44  evals=66
+  gen  4  best=-0.0769  mean=-0.0963  div=0.36  evals=81
+  gen  5  best=-0.0769  mean=-0.0972  div=0.29  evals=95
+  gen  6  best=-0.0706  mean=-0.1041  div=0.29  evals=107
+  gen  7  best=-0.0706  mean=-0.0919  div=0.33  evals=120
+  gen  8  best=-0.0706  mean=-0.0931  div=0.32  evals=134
+  gen  9  best=-0.0706  mean=-0.0948  div=0.31  evals=148
+  gen 10  best=-0.0706  mean=-0.1018  div=0.32  evals=161
+  gen 11  best=-0.0637  mean=-0.0912  div=0.27  evals=172
+  gen 12  best=-0.0637  mean=-0.0838  div=0.25  evals=180
+  gen 13  best=-0.0637  mean=-0.0814  div=0.29  evals=193
+  gen 14  best=-0.0637  mean=-0.0839  div=0.22  evals=205
+  gen 15  best=-0.0637  mean=-0.0817  div=0.20  evals=218
+[seed 6] random search with the same budget (218 trainings)
+  random search: best=-0.0787  evals=218
+[seed 6] ga       test AUC=0.9673  conv3x3(32) -> conv3x3(64)+pool -> conv7x7(64) -> conv5x5(16) -> dense(64) dropout=0.0 lr=0.0003
+[seed 6] random   test AUC=0.9544  conv7x7(8) -> conv5x5(16) -> conv3x3(64)+pool -> conv3x3(8) -> dense(64) dropout=0.0 lr=0.003
+[seed 6] handmade test AUC=0.9616  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 7] genetic algorithm
+  gen  0  best=-0.0761  mean=-0.1134  div=0.67  evals=20
+  gen  1  best=-0.0727  mean=-0.0990  div=0.63  evals=34
+  gen  2  best=-0.0727  mean=-0.0980  div=0.57  evals=51
+  gen  3  best=-0.0727  mean=-0.0870  div=0.53  evals=65
+  gen  4  best=-0.0680  mean=-0.0840  div=0.46  evals=80
+  gen  5  best=-0.0680  mean=-0.0794  div=0.39  evals=95
+  gen  6  best=-0.0667  mean=-0.0811  div=0.39  evals=108
+  gen  7  best=-0.0667  mean=-0.0760  div=0.32  evals=120
+  gen  8  best=-0.0667  mean=-0.0775  div=0.34  evals=132
+  gen  9  best=-0.0667  mean=-0.0772  div=0.39  evals=142
+  gen 10  best=-0.0667  mean=-0.0786  div=0.31  evals=153
+  gen 11  best=-0.0667  mean=-0.0788  div=0.25  evals=162
+[seed 7] random search with the same budget (162 trainings)
+  random search: best=-0.0718  evals=162
+[seed 7] ga       test AUC=0.9427  conv5x5(64)+pool -> conv3x3(16)+pool -> conv5x5(64)+pool -> dense(128) dropout=0.0 lr=0.001
+[seed 7] random   test AUC=0.9710  conv3x3(8)+pool -> conv5x5(32)+pool -> conv5x5(64) -> conv7x7(64) -> dense(64) dropout=0.5 lr=0.001
+[seed 7] handmade test AUC=0.9543  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 8] genetic algorithm
+  gen  0  best=-0.1123  mean=-0.1520  div=0.67  evals=20
+  gen  1  best=-0.1123  mean=-0.1570  div=0.59  evals=33
+  gen  2  best=-0.1123  mean=-0.1431  div=0.56  evals=46
+  gen  3  best=-0.1071  mean=-0.1408  div=0.54  evals=61
+  gen  4  best=-0.1050  mean=-0.1319  div=0.51  evals=76
+  gen  5  best=-0.1050  mean=-0.1505  div=0.48  evals=92
+  gen  6  best=-0.0972  mean=-0.1321  div=0.44  evals=106
+  gen  7  best=-0.0972  mean=-0.1186  div=0.39  evals=119
+  gen  8  best=-0.0953  mean=-0.1142  div=0.30  evals=128
+  gen  9  best=-0.0953  mean=-0.1112  div=0.28  evals=136
+  gen 10  best=-0.0953  mean=-0.1149  div=0.29  evals=145
+  gen 11  best=-0.0953  mean=-0.1191  div=0.32  evals=156
+  gen 12  best=-0.0953  mean=-0.1126  div=0.28  evals=162
+  gen 13  best=-0.0882  mean=-0.1161  div=0.30  evals=174
+  gen 14  best=-0.0882  mean=-0.1198  div=0.31  evals=187
+  gen 15  best=-0.0882  mean=-0.1227  div=0.29  evals=197
+[seed 8] random search with the same budget (197 trainings)
+  random search: best=-0.0986  evals=197
+[seed 8] ga       test AUC=0.9520  conv3x3(16)+pool -> conv3x3(16)+pool -> conv3x3(64) -> conv3x3(64)+pool -> dense(32) dropout=0.4 lr=0.0003
+[seed 8] random   test AUC=0.9545  conv5x5(32) -> conv3x3(32)+pool -> conv5x5(32) -> conv7x7(64) -> dense(32) dropout=0.1 lr=0.0001
+[seed 8] handmade test AUC=0.9601  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 9] genetic algorithm
+  gen  0  best=-0.0724  mean=-0.1201  div=0.66  evals=20
+  gen  1  best=-0.0669  mean=-0.0903  div=0.56  evals=36
+  gen  2  best=-0.0669  mean=-0.0818  div=0.44  evals=51
+  gen  3  best=-0.0669  mean=-0.0817  div=0.42  evals=67
+  gen  4  best=-0.0669  mean=-0.0833  div=0.29  evals=78
+  gen  5  best=-0.0669  mean=-0.0757  div=0.24  evals=90
+  gen  6  best=-0.0669  mean=-0.0729  div=0.16  evals=101
+[seed 9] random search with the same budget (101 trainings)
+  random search: best=-0.0759  evals=101
+[seed 9] ga       test AUC=0.9618  conv3x3(8)+pool -> conv5x5(32)+pool -> conv3x3(32) -> conv5x5(32) -> dense(32) dropout=0.3 lr=0.001
+[seed 9] random   test AUC=0.9498  conv3x3(64)+pool -> conv3x3(64) -> conv5x5(8) -> conv5x5(32) -> dense(32) dropout=0.4 lr=0.001
+[seed 9] handmade test AUC=0.9578  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+
+Test AUC over seeds (mean +/- std):
+  ga       0.9576 +/- 0.0071  (n=10)
+  random   0.9595 +/- 0.0075  (n=10)
+  handmade 0.9583 +/- 0.0025  (n=10)
+  ga_vs_random_search_fitness_mannwhitney: {'U': 79.0, 'p': 0.031209012771740218}
+  ga_vs_random_test_auc_mannwhitney: {'U': 47.0, 'p': 0.8501067391385259}
+  ga_vs_handmade_test_auc_wilcoxon: {'W': 26.0, 'p': 0.921875}
+device: cuda, image size: 28
+[seed 0] recomputing final models (ensembles, tuned threshold)
+[seed 0] ga         test AUC=0.9649  bal.acc@Youden=0.843  conv3x3(32)+pool -> conv3x3(64) -> conv5x5(64) -> conv7x7(64) -> dense(64) dropout=0.0 lr=0.0003
+[seed 0] random     test AUC=0.9529  bal.acc@Youden=0.815  conv7x7(8)+pool -> conv5x5(8) -> conv7x7(64)+pool -> conv5x5(8) -> dense(64) dropout=0.2 lr=0.003
+[seed 0] handmade   test AUC=0.9565  bal.acc@Youden=0.876  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 0] ga_ens     test AUC=0.9670  bal.acc@Youden=0.872  conv3x3(32)+pool -> conv3x3(64) -> conv5x5(64) -> conv7x7(64) -> dense(64) dropout=0.0 lr=0.0003 (+4 more)
+[seed 0] random_ens test AUC=0.9607  bal.acc@Youden=0.863  conv7x7(8)+pool -> conv5x5(8) -> conv7x7(64)+pool -> conv5x5(8) -> dense(64) dropout=0.2 lr=0.003 (+4 more)
+[seed 1] recomputing final models (ensembles, tuned threshold)
+[seed 1] ga         test AUC=0.9575  bal.acc@Youden=0.824  conv5x5(8)+pool -> conv5x5(64)+pool -> conv5x5(32)+pool -> dense(32) dropout=0.5 lr=0.001
+[seed 1] random     test AUC=0.9665  bal.acc@Youden=0.856  conv3x3(16)+pool -> conv7x7(64)+pool -> conv3x3(8) -> conv5x5(8)+pool -> dense(64) dropout=0.0 lr=0.001
+[seed 1] handmade   test AUC=0.9595  bal.acc@Youden=0.861  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 1] ga_ens     test AUC=0.9646  bal.acc@Youden=0.882  conv5x5(8)+pool -> conv5x5(64)+pool -> conv5x5(32)+pool -> dense(32) dropout=0.5 lr=0.001 (+4 more)
+[seed 1] random_ens test AUC=0.9679  bal.acc@Youden=0.881  conv3x3(16)+pool -> conv7x7(64)+pool -> conv3x3(8) -> conv5x5(8)+pool -> dense(64) dropout=0.0 lr=0.001 (+4 more)
+[seed 2] recomputing final models (ensembles, tuned threshold)
+[seed 2] ga         test AUC=0.9579  bal.acc@Youden=0.889  conv3x3(8) -> conv5x5(32)+pool -> conv7x7(8)+pool -> conv5x5(64) -> dense(128) dropout=0.1 lr=0.0003
+[seed 2] random     test AUC=0.9695  bal.acc@Youden=0.852  conv3x3(16)+pool -> conv5x5(32)+pool -> conv5x5(64)+pool -> dense(64) dropout=0.0 lr=0.003
+[seed 2] handmade   test AUC=0.9623  bal.acc@Youden=0.879  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 2] ga_ens     test AUC=0.9663  bal.acc@Youden=0.891  conv3x3(8) -> conv5x5(32)+pool -> conv7x7(8)+pool -> conv5x5(64) -> dense(128) dropout=0.1 lr=0.0003 (+4 more)
+[seed 2] random_ens test AUC=0.9678  bal.acc@Youden=0.876  conv3x3(16)+pool -> conv5x5(32)+pool -> conv5x5(64)+pool -> dense(64) dropout=0.0 lr=0.003 (+4 more)
+[seed 3] recomputing final models (ensembles, tuned threshold)
+[seed 3] ga         test AUC=0.9620  bal.acc@Youden=0.889  conv5x5(64)+pool -> conv3x3(64)+pool -> conv3x3(16) -> dense(64) dropout=0.1 lr=0.003
+[seed 3] random     test AUC=0.9631  bal.acc@Youden=0.860  conv3x3(64)+pool -> conv3x3(16) -> conv5x5(8) -> conv7x7(8)+pool -> dense(128) dropout=0.4 lr=0.001
+[seed 3] handmade   test AUC=0.9570  bal.acc@Youden=0.827  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 3] ga_ens     test AUC=0.9622  bal.acc@Youden=0.799  conv5x5(64)+pool -> conv3x3(64)+pool -> conv3x3(16) -> dense(64) dropout=0.1 lr=0.003 (+4 more)
+[seed 3] random_ens test AUC=0.9647  bal.acc@Youden=0.875  conv3x3(64)+pool -> conv3x3(16) -> conv5x5(8) -> conv7x7(8)+pool -> dense(128) dropout=0.4 lr=0.001 (+4 more)
+[seed 4] recomputing final models (ensembles, tuned threshold)
+[seed 4] ga         test AUC=0.9553  bal.acc@Youden=0.843  conv3x3(8)+pool -> conv3x3(16)+pool -> conv7x7(64) -> dense(128) dropout=0.1 lr=0.001
+[seed 4] random     test AUC=0.9550  bal.acc@Youden=0.824  conv5x5(8)+pool -> conv7x7(64) -> dense(64) dropout=0.1 lr=0.001
+[seed 4] handmade   test AUC=0.9580  bal.acc@Youden=0.869  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 4] ga_ens     test AUC=0.9627  bal.acc@Youden=0.834  conv3x3(8)+pool -> conv3x3(16)+pool -> conv7x7(64) -> dense(128) dropout=0.1 lr=0.001 (+4 more)
+[seed 4] random_ens test AUC=0.9630  bal.acc@Youden=0.877  conv5x5(8)+pool -> conv7x7(64) -> dense(64) dropout=0.1 lr=0.001 (+4 more)
+[seed 5] recomputing final models (ensembles, tuned threshold)
+[seed 5] ga         test AUC=0.9545  bal.acc@Youden=0.868  conv5x5(32)+pool -> conv3x3(32) -> dense(128) dropout=0.0 lr=0.0003
+[seed 5] random     test AUC=0.9588  bal.acc@Youden=0.846  conv5x5(32)+pool -> conv3x3(16) -> conv7x7(32) -> dense(64) dropout=0.4 lr=0.0003
+[seed 5] handmade   test AUC=0.9560  bal.acc@Youden=0.861  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 5] ga_ens     test AUC=0.9568  bal.acc@Youden=0.878  conv5x5(32)+pool -> conv3x3(32) -> dense(128) dropout=0.0 lr=0.0003 (+4 more)
+[seed 5] random_ens test AUC=0.9628  bal.acc@Youden=0.865  conv5x5(32)+pool -> conv3x3(16) -> conv7x7(32) -> dense(64) dropout=0.4 lr=0.0003 (+4 more)
+[seed 6] recomputing final models (ensembles, tuned threshold)
+[seed 6] ga         test AUC=0.9673  bal.acc@Youden=0.797  conv3x3(32) -> conv3x3(64)+pool -> conv7x7(64) -> conv5x5(16) -> dense(64) dropout=0.0 lr=0.0003
+[seed 6] random     test AUC=0.9544  bal.acc@Youden=0.835  conv7x7(8) -> conv5x5(16) -> conv3x3(64)+pool -> conv3x3(8) -> dense(64) dropout=0.0 lr=0.003
+[seed 6] handmade   test AUC=0.9616  bal.acc@Youden=0.856  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 6] ga_ens     test AUC=0.9632  bal.acc@Youden=0.832  conv3x3(32) -> conv3x3(64)+pool -> conv7x7(64) -> conv5x5(16) -> dense(64) dropout=0.0 lr=0.0003 (+4 more)
+[seed 6] random_ens test AUC=0.9648  bal.acc@Youden=0.847  conv7x7(8) -> conv5x5(16) -> conv3x3(64)+pool -> conv3x3(8) -> dense(64) dropout=0.0 lr=0.003 (+4 more)
+[seed 7] recomputing final models (ensembles, tuned threshold)
+[seed 7] ga         test AUC=0.9427  bal.acc@Youden=0.863  conv5x5(64)+pool -> conv3x3(16)+pool -> conv5x5(64)+pool -> dense(128) dropout=0.0 lr=0.001
+[seed 7] random     test AUC=0.9710  bal.acc@Youden=0.884  conv3x3(8)+pool -> conv5x5(32)+pool -> conv5x5(64) -> conv7x7(64) -> dense(64) dropout=0.5 lr=0.001
+[seed 7] handmade   test AUC=0.9543  bal.acc@Youden=0.827  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 7] ga_ens     test AUC=0.9624  bal.acc@Youden=0.863  conv5x5(64)+pool -> conv3x3(16)+pool -> conv5x5(64)+pool -> dense(128) dropout=0.0 lr=0.001 (+4 more)
+[seed 7] random_ens test AUC=0.9606  bal.acc@Youden=0.878  conv3x3(8)+pool -> conv5x5(32)+pool -> conv5x5(64) -> conv7x7(64) -> dense(64) dropout=0.5 lr=0.001 (+4 more)
+[seed 8] recomputing final models (ensembles, tuned threshold)
+[seed 8] ga         test AUC=0.9520  bal.acc@Youden=0.857  conv3x3(16)+pool -> conv3x3(16)+pool -> conv3x3(64) -> conv3x3(64)+pool -> dense(32) dropout=0.4 lr=0.0003
+[seed 8] random     test AUC=0.9545  bal.acc@Youden=0.866  conv5x5(32) -> conv3x3(32)+pool -> conv5x5(32) -> conv7x7(64) -> dense(32) dropout=0.1 lr=0.0001
+[seed 8] handmade   test AUC=0.9601  bal.acc@Youden=0.800  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 8] ga_ens     test AUC=0.9521  bal.acc@Youden=0.872  conv3x3(16)+pool -> conv3x3(16)+pool -> conv3x3(64) -> conv3x3(64)+pool -> dense(32) dropout=0.4 lr=0.0003 (+4 more)
+[seed 8] random_ens test AUC=0.9616  bal.acc@Youden=0.865  conv5x5(32) -> conv3x3(32)+pool -> conv5x5(32) -> conv7x7(64) -> dense(32) dropout=0.1 lr=0.0001 (+4 more)
+[seed 9] recomputing final models (ensembles, tuned threshold)
+[seed 9] ga         test AUC=0.9618  bal.acc@Youden=0.883  conv3x3(8)+pool -> conv5x5(32)+pool -> conv3x3(32) -> conv5x5(32) -> dense(32) dropout=0.3 lr=0.001
+[seed 9] random     test AUC=0.9498  bal.acc@Youden=0.811  conv3x3(64)+pool -> conv3x3(64) -> conv5x5(8) -> conv5x5(32) -> dense(32) dropout=0.4 lr=0.001
+[seed 9] handmade   test AUC=0.9578  bal.acc@Youden=0.862  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 9] ga_ens     test AUC=0.9613  bal.acc@Youden=0.861  conv3x3(8)+pool -> conv5x5(32)+pool -> conv3x3(32) -> conv5x5(32) -> dense(32) dropout=0.3 lr=0.001 (+4 more)
+[seed 9] random_ens test AUC=0.9588  bal.acc@Youden=0.857  conv3x3(64)+pool -> conv3x3(64) -> conv5x5(8) -> conv5x5(32) -> dense(32) dropout=0.4 lr=0.001 (+4 more)
+[seed 10] genetic algorithm
+  gen  0  best=-0.0870  mean=-0.1247  div=0.68  evals=20
+  gen  1  best=-0.0830  mean=-0.0988  div=0.64  evals=34
+  gen  2  best=-0.0748  mean=-0.0977  div=0.57  evals=48
+  gen  3  best=-0.0667  mean=-0.0879  div=0.53  evals=61
+  gen  4  best=-0.0667  mean=-0.0908  div=0.55  evals=77
+  gen  5  best=-0.0667  mean=-0.0849  div=0.50  evals=92
+  gen  6  best=-0.0667  mean=-0.0836  div=0.41  evals=106
+  gen  7  best=-0.0642  mean=-0.0773  div=0.30  evals=115
+  gen  8  best=-0.0642  mean=-0.0776  div=0.25  evals=130
+  gen  9  best=-0.0642  mean=-0.0734  div=0.23  evals=143
+  gen 10  best=-0.0628  mean=-0.0737  div=0.25  evals=155
+  gen 11  best=-0.0628  mean=-0.0830  div=0.24  evals=167
+  gen 12  best=-0.0628  mean=-0.0732  div=0.24  evals=176
+  gen 13  best=-0.0628  mean=-0.0730  div=0.19  evals=184
+  gen 14  best=-0.0628  mean=-0.0707  div=0.21  evals=196
+  gen 15  best=-0.0628  mean=-0.0733  div=0.20  evals=205
+[seed 10] random search with the same budget (205 trainings)
+  random search: best=-0.0682  evals=205
+[seed 10] ga         test AUC=0.9591  bal.acc@Youden=0.858  conv3x3(16) -> conv7x7(32)+pool -> conv7x7(64)+pool -> conv7x7(32)+pool -> dense(128) dropout=0.0 lr=0.0003
+[seed 10] random     test AUC=0.9555  bal.acc@Youden=0.839  conv3x3(8) -> conv3x3(32)+pool -> conv5x5(32)+pool -> dense(64) dropout=0.1 lr=0.001
+[seed 10] handmade   test AUC=0.9528  bal.acc@Youden=0.813  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 10] ga_ens     test AUC=0.9622  bal.acc@Youden=0.868  conv3x3(16) -> conv7x7(32)+pool -> conv7x7(64)+pool -> conv7x7(32)+pool -> dense(128) dropout=0.0 lr=0.0003 (+4 more)
+[seed 10] random_ens test AUC=0.9616  bal.acc@Youden=0.859  conv3x3(8) -> conv3x3(32)+pool -> conv5x5(32)+pool -> dense(64) dropout=0.1 lr=0.001 (+4 more)
+[seed 11] genetic algorithm
+  gen  0  best=-0.0789  mean=-0.1340  div=0.67  evals=20
+  gen  1  best=-0.0789  mean=-0.1280  div=0.65  evals=38
+  gen  2  best=-0.0723  mean=-0.0950  div=0.58  evals=50
+  gen  3  best=-0.0723  mean=-0.0919  div=0.52  evals=65
+  gen  4  best=-0.0718  mean=-0.0976  div=0.48  evals=79
+  gen  5  best=-0.0718  mean=-0.0970  div=0.40  evals=92
+  gen  6  best=-0.0718  mean=-0.0950  div=0.43  evals=107
+  gen  7  best=-0.0718  mean=-0.0890  div=0.39  evals=122
+  gen  8  best=-0.0696  mean=-0.0896  div=0.33  evals=137
+  gen  9  best=-0.0696  mean=-0.0784  div=0.23  evals=147
+  gen 10  best=-0.0696  mean=-0.0793  div=0.22  evals=156
+  gen 11  best=-0.0696  mean=-0.0778  div=0.16  evals=163
+  gen 12  best=-0.0696  mean=-0.0842  div=0.18  evals=172
+  gen 13  best=-0.0696  mean=-0.0814  div=0.20  evals=180
+[seed 11] random search with the same budget (180 trainings)
+  random search: best=-0.0756  evals=180
+[seed 11] ga         test AUC=0.9562  bal.acc@Youden=0.834  conv5x5(8) -> conv3x3(64)+pool -> conv3x3(32) -> dense(64) dropout=0.1 lr=0.001
+[seed 11] random     test AUC=0.9594  bal.acc@Youden=0.815  conv5x5(64)+pool -> conv3x3(32) -> conv3x3(16) -> conv3x3(8) -> dense(64) dropout=0.2 lr=0.001
+[seed 11] handmade   test AUC=0.9631  bal.acc@Youden=0.876  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 11] ga_ens     test AUC=0.9601  bal.acc@Youden=0.876  conv5x5(8) -> conv3x3(64)+pool -> conv3x3(32) -> dense(64) dropout=0.1 lr=0.001 (+4 more)
+[seed 11] random_ens test AUC=0.9599  bal.acc@Youden=0.851  conv5x5(64)+pool -> conv3x3(32) -> conv3x3(16) -> conv3x3(8) -> dense(64) dropout=0.2 lr=0.001 (+4 more)
+[seed 12] genetic algorithm
+  gen  0  best=-0.1048  mean=-0.1468  div=0.66  evals=20
+  gen  1  best=-0.0927  mean=-0.1225  div=0.61  evals=35
+  gen  2  best=-0.0885  mean=-0.1118  div=0.53  evals=52
+  gen  3  best=-0.0709  mean=-0.1144  div=0.53  evals=67
+  gen  4  best=-0.0709  mean=-0.1206  div=0.52  evals=84
+  gen  5  best=-0.0686  mean=-0.1063  div=0.49  evals=99
+  gen  6  best=-0.0686  mean=-0.1044  div=0.42  evals=112
+  gen  7  best=-0.0686  mean=-0.0965  div=0.39  evals=126
+  gen  8  best=-0.0686  mean=-0.1020  div=0.40  evals=141
+  gen  9  best=-0.0661  mean=-0.0988  div=0.36  evals=157
+  gen 10  best=-0.0661  mean=-0.0893  div=0.26  evals=172
+  gen 11  best=-0.0661  mean=-0.0797  div=0.26  evals=187
+  gen 12  best=-0.0661  mean=-0.0825  div=0.22  evals=198
+  gen 13  best=-0.0661  mean=-0.0849  div=0.25  evals=211
+  gen 14  best=-0.0661  mean=-0.0763  div=0.22  evals=222
+[seed 12] random search with the same budget (222 trainings)
+  random search: best=-0.0702  evals=222
+[seed 12] ga         test AUC=0.9589  bal.acc@Youden=0.850  conv7x7(64) -> conv3x3(32)+pool -> conv7x7(64)+pool -> conv7x7(32)+pool -> dense(64) dropout=0.0 lr=0.0003
+[seed 12] random     test AUC=0.9601  bal.acc@Youden=0.803  conv7x7(8) -> conv3x3(32)+pool -> conv5x5(32)+pool -> conv3x3(64) -> dense(32) dropout=0.2 lr=0.001
+[seed 12] handmade   test AUC=0.9576  bal.acc@Youden=0.877  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 12] ga_ens     test AUC=0.9642  bal.acc@Youden=0.857  conv7x7(64) -> conv3x3(32)+pool -> conv7x7(64)+pool -> conv7x7(32)+pool -> dense(64) dropout=0.0 lr=0.0003 (+4 more)
+[seed 12] random_ens test AUC=0.9678  bal.acc@Youden=0.863  conv7x7(8) -> conv3x3(32)+pool -> conv5x5(32)+pool -> conv3x3(64) -> dense(32) dropout=0.2 lr=0.001 (+4 more)
+[seed 13] genetic algorithm
+  gen  0  best=-0.0765  mean=-0.1326  div=0.68  evals=20
+  gen  1  best=-0.0755  mean=-0.1150  div=0.64  evals=37
+  gen  2  best=-0.0703  mean=-0.1104  div=0.58  evals=53
+  gen  3  best=-0.0703  mean=-0.1076  div=0.53  evals=71
+  gen  4  best=-0.0703  mean=-0.1034  div=0.45  evals=86
+  gen  5  best=-0.0703  mean=-0.0987  div=0.34  evals=102
+  gen  6  best=-0.0703  mean=-0.0920  div=0.35  evals=117
+  gen  7  best=-0.0703  mean=-0.0956  div=0.37  evals=133
+[seed 13] random search with the same budget (133 trainings)
+  random search: best=-0.0768  evals=133
+[seed 13] ga         test AUC=0.9510  bal.acc@Youden=0.865  conv3x3(16)+pool -> conv3x3(32)+pool -> conv7x7(64) -> conv5x5(16) -> dense(64) dropout=0.5 lr=0.0003
+[seed 13] random     test AUC=0.9663  bal.acc@Youden=0.867  conv3x3(32)+pool -> conv3x3(32)+pool -> conv7x7(64)+pool -> conv7x7(32) -> dense(32) dropout=0.4 lr=0.001
+[seed 13] handmade   test AUC=0.9528  bal.acc@Youden=0.854  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 13] ga_ens     test AUC=0.9635  bal.acc@Youden=0.875  conv3x3(16)+pool -> conv3x3(32)+pool -> conv7x7(64) -> conv5x5(16) -> dense(64) dropout=0.5 lr=0.0003 (+4 more)
+[seed 13] random_ens test AUC=0.9605  bal.acc@Youden=0.870  conv3x3(32)+pool -> conv3x3(32)+pool -> conv7x7(64)+pool -> conv7x7(32) -> dense(32) dropout=0.4 lr=0.001 (+4 more)
+[seed 14] genetic algorithm
+  gen  0  best=-0.0896  mean=-0.1299  div=0.66  evals=20
+  gen  1  best=-0.0746  mean=-0.1108  div=0.59  evals=35
+  gen  2  best=-0.0722  mean=-0.1013  div=0.54  evals=52
+  gen  3  best=-0.0722  mean=-0.1023  div=0.44  evals=68
+  gen  4  best=-0.0676  mean=-0.0893  div=0.33  evals=84
+  gen  5  best=-0.0676  mean=-0.0801  div=0.30  evals=97
+  gen  6  best=-0.0638  mean=-0.0763  div=0.28  evals=112
+  gen  7  best=-0.0638  mean=-0.0767  div=0.30  evals=128
+  gen  8  best=-0.0638  mean=-0.0761  div=0.27  evals=140
+  gen  9  best=-0.0638  mean=-0.0794  div=0.20  evals=149
+  gen 10  best=-0.0620  mean=-0.0804  div=0.19  evals=159
+  gen 11  best=-0.0619  mean=-0.0762  div=0.19  evals=171
+  gen 12  best=-0.0619  mean=-0.0791  div=0.21  evals=183
+  gen 13  best=-0.0619  mean=-0.0694  div=0.17  evals=194
+  gen 14  best=-0.0619  mean=-0.0772  div=0.21  evals=203
+  gen 15  best=-0.0619  mean=-0.0775  div=0.20  evals=214
+[seed 14] random search with the same budget (214 trainings)
+  random search: best=-0.0708  evals=214
+[seed 14] ga         test AUC=0.9599  bal.acc@Youden=0.859  conv3x3(8) -> conv3x3(64) -> conv7x7(16)+pool -> conv3x3(32) -> dense(64) dropout=0.0 lr=0.001
+[seed 14] random     test AUC=0.9490  bal.acc@Youden=0.885  conv3x3(8)+pool -> conv7x7(32) -> conv7x7(32) -> conv5x5(8)+pool -> dense(128) dropout=0.1 lr=0.0003
+[seed 14] handmade   test AUC=0.9562  bal.acc@Youden=0.849  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 14] ga_ens     test AUC=0.9612  bal.acc@Youden=0.852  conv3x3(8) -> conv3x3(64) -> conv7x7(16)+pool -> conv3x3(32) -> dense(64) dropout=0.0 lr=0.001 (+4 more)
+[seed 14] random_ens test AUC=0.9607  bal.acc@Youden=0.874  conv3x3(8)+pool -> conv7x7(32) -> conv7x7(32) -> conv5x5(8)+pool -> dense(128) dropout=0.1 lr=0.0003 (+4 more)
+[seed 15] genetic algorithm
+  gen  0  best=-0.0825  mean=-0.1173  div=0.68  evals=20
+  gen  1  best=-0.0790  mean=-0.0979  div=0.60  evals=36
+  gen  2  best=-0.0786  mean=-0.0981  div=0.48  evals=52
+  gen  3  best=-0.0786  mean=-0.0926  div=0.41  evals=66
+  gen  4  best=-0.0721  mean=-0.0865  div=0.38  evals=79
+  gen  5  best=-0.0721  mean=-0.0986  div=0.33  evals=95
+  gen  6  best=-0.0721  mean=-0.0945  div=0.26  evals=110
+  gen  7  best=-0.0708  mean=-0.0793  div=0.19  evals=119
+  gen  8  best=-0.0660  mean=-0.0846  div=0.20  evals=129
+  gen  9  best=-0.0624  mean=-0.0812  div=0.19  evals=141
+  gen 10  best=-0.0624  mean=-0.0846  div=0.27  evals=151
+  gen 11  best=-0.0624  mean=-0.0878  div=0.26  evals=163
+  gen 12  best=-0.0624  mean=-0.0903  div=0.27  evals=179
+  gen 13  best=-0.0624  mean=-0.0810  div=0.26  evals=193
+  gen 14  best=-0.0624  mean=-0.0938  div=0.23  evals=203
+[seed 15] random search with the same budget (203 trainings)
+  random search: best=-0.0642  evals=203
+[seed 15] ga         test AUC=0.9779  bal.acc@Youden=0.875  conv3x3(8)+pool -> conv3x3(64) -> conv7x7(64)+pool -> conv5x5(8) -> dense(128) dropout=0.5 lr=0.001
+[seed 15] random     test AUC=0.9730  bal.acc@Youden=0.875  conv3x3(16)+pool -> conv3x3(64)+pool -> conv3x3(64) -> conv7x7(16) -> dense(64) dropout=0.0 lr=0.001
+[seed 15] handmade   test AUC=0.9602  bal.acc@Youden=0.876  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 15] ga_ens     test AUC=0.9695  bal.acc@Youden=0.853  conv3x3(8)+pool -> conv3x3(64) -> conv7x7(64)+pool -> conv5x5(8) -> dense(128) dropout=0.5 lr=0.001 (+4 more)
+[seed 15] random_ens test AUC=0.9681  bal.acc@Youden=0.866  conv3x3(16)+pool -> conv3x3(64)+pool -> conv3x3(64) -> conv7x7(16) -> dense(64) dropout=0.0 lr=0.001 (+4 more)
+[seed 16] genetic algorithm
+  gen  0  best=-0.0791  mean=-0.1217  div=0.67  evals=20
+  gen  1  best=-0.0791  mean=-0.1049  div=0.61  evals=36
+  gen  2  best=-0.0791  mean=-0.1000  div=0.57  evals=54
+  gen  3  best=-0.0791  mean=-0.0988  div=0.56  evals=67
+  gen  4  best=-0.0739  mean=-0.0901  div=0.54  evals=81
+  gen  5  best=-0.0739  mean=-0.0915  div=0.52  evals=94
+  gen  6  best=-0.0739  mean=-0.0920  div=0.45  evals=108
+  gen  7  best=-0.0728  mean=-0.0937  div=0.35  evals=123
+  gen  8  best=-0.0728  mean=-0.0942  div=0.31  evals=136
+  gen  9  best=-0.0728  mean=-0.0942  div=0.23  evals=146
+  gen 10  best=-0.0728  mean=-0.0857  div=0.19  evals=154
+  gen 11  best=-0.0728  mean=-0.0912  div=0.18  evals=165
+  gen 12  best=-0.0728  mean=-0.0876  div=0.19  evals=177
+[seed 16] random search with the same budget (177 trainings)
+  random search: best=-0.0795  evals=177
+[seed 16] ga         test AUC=0.9680  bal.acc@Youden=0.836  conv3x3(32) -> conv5x5(64)+pool -> conv3x3(16)+pool -> conv7x7(64) -> dense(128) dropout=0.4 lr=0.001
+[seed 16] random     test AUC=0.9557  bal.acc@Youden=0.835  conv5x5(64)+pool -> conv7x7(32)+pool -> conv7x7(64) -> conv3x3(64)+pool -> dense(128) dropout=0.0 lr=0.0003
+[seed 16] handmade   test AUC=0.9547  bal.acc@Youden=0.875  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 16] ga_ens     test AUC=0.9686  bal.acc@Youden=0.844  conv3x3(32) -> conv5x5(64)+pool -> conv3x3(16)+pool -> conv7x7(64) -> dense(128) dropout=0.4 lr=0.001 (+4 more)
+[seed 16] random_ens test AUC=0.9640  bal.acc@Youden=0.837  conv5x5(64)+pool -> conv7x7(32)+pool -> conv7x7(64) -> conv3x3(64)+pool -> dense(128) dropout=0.0 lr=0.0003 (+4 more)
+[seed 17] genetic algorithm
+  gen  0  best=-0.1025  mean=-0.1393  div=0.67  evals=20
+  gen  1  best=-0.0911  mean=-0.1307  div=0.61  evals=35
+  gen  2  best=-0.0873  mean=-0.1260  div=0.59  evals=52
+  gen  3  best=-0.0805  mean=-0.1208  div=0.54  evals=67
+  gen  4  best=-0.0805  mean=-0.1204  div=0.45  evals=82
+  gen  5  best=-0.0805  mean=-0.1077  div=0.39  evals=96
+  gen  6  best=-0.0805  mean=-0.1004  div=0.21  evals=105
+  gen  7  best=-0.0805  mean=-0.0965  div=0.18  evals=114
+  gen  8  best=-0.0805  mean=-0.0975  div=0.19  evals=123
+[seed 17] random search with the same budget (123 trainings)
+  random search: best=-0.0760  evals=123
+[seed 17] ga         test AUC=0.9474  bal.acc@Youden=0.842  conv5x5(32) -> conv7x7(8) -> conv5x5(64) -> dense(128) dropout=0.1 lr=0.0001
+[seed 17] random     test AUC=0.9490  bal.acc@Youden=0.845  conv3x3(16) -> conv5x5(32) -> conv7x7(16)+pool -> conv3x3(64)+pool -> dense(32) dropout=0.0 lr=0.001
+[seed 17] handmade   test AUC=0.9530  bal.acc@Youden=0.873  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 17] ga_ens     test AUC=0.9575  bal.acc@Youden=0.884  conv5x5(32) -> conv7x7(8) -> conv5x5(64) -> dense(128) dropout=0.1 lr=0.0001 (+4 more)
+[seed 17] random_ens test AUC=0.9576  bal.acc@Youden=0.846  conv3x3(16) -> conv5x5(32) -> conv7x7(16)+pool -> conv3x3(64)+pool -> dense(32) dropout=0.0 lr=0.001 (+4 more)
+[seed 18] genetic algorithm
+  gen  0  best=-0.0633  mean=-0.1211  div=0.65  evals=20
+  gen  1  best=-0.0633  mean=-0.1241  div=0.60  evals=36
+  gen  2  best=-0.0633  mean=-0.1023  div=0.45  evals=51
+  gen  3  best=-0.0633  mean=-0.0884  div=0.28  evals=63
+  gen  4  best=-0.0633  mean=-0.0866  div=0.29  evals=79
+  gen  5  best=-0.0633  mean=-0.0913  div=0.25  evals=92
+[seed 18] random search with the same budget (92 trainings)
+  random search: best=-0.0732  evals=92
+[seed 18] ga         test AUC=0.9639  bal.acc@Youden=0.861  conv3x3(16)+pool -> conv3x3(64) -> conv7x7(8)+pool -> conv5x5(32)+pool -> dense(128) dropout=0.3 lr=0.001
+[seed 18] random     test AUC=0.9718  bal.acc@Youden=0.823  conv5x5(16) -> conv3x3(64) -> conv7x7(64)+pool -> conv7x7(8)+pool -> dense(64) dropout=0.1 lr=0.001
+[seed 18] handmade   test AUC=0.9553  bal.acc@Youden=0.883  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 18] ga_ens     test AUC=0.9695  bal.acc@Youden=0.868  conv3x3(16)+pool -> conv3x3(64) -> conv7x7(8)+pool -> conv5x5(32)+pool -> dense(128) dropout=0.3 lr=0.001 (+4 more)
+[seed 18] random_ens test AUC=0.9734  bal.acc@Youden=0.806  conv5x5(16) -> conv3x3(64) -> conv7x7(64)+pool -> conv7x7(8)+pool -> dense(64) dropout=0.1 lr=0.001 (+4 more)
+[seed 19] genetic algorithm
+  gen  0  best=-0.1051  mean=-0.1556  div=0.65  evals=20
+  gen  1  best=-0.0939  mean=-0.1486  div=0.57  evals=34
+  gen  2  best=-0.0939  mean=-0.1578  div=0.45  evals=47
+  gen  3  best=-0.0939  mean=-0.1761  div=0.38  evals=64
+  gen  4  best=-0.0916  mean=-0.1286  div=0.37  evals=78
+  gen  5  best=-0.0916  mean=-0.1482  div=0.37  evals=93
+  gen  6  best=-0.0916  mean=-0.1444  div=0.40  evals=107
+  gen  7  best=-0.0916  mean=-0.1609  div=0.39  evals=124
+  gen  8  best=-0.0916  mean=-0.1483  div=0.41  evals=139
+  gen  9  best=-0.0853  mean=-0.1425  div=0.29  evals=152
+  gen 10  best=-0.0853  mean=-0.1560  div=0.27  evals=164
+  gen 11  best=-0.0853  mean=-0.1576  div=0.28  evals=179
+  gen 12  best=-0.0853  mean=-0.1802  div=0.36  evals=195
+  gen 13  best=-0.0853  mean=-0.1842  div=0.39  evals=209
+  gen 14  best=-0.0853  mean=-0.1807  div=0.40  evals=226
+[seed 19] random search with the same budget (226 trainings)
+  random search: best=-0.0908  evals=226
+[seed 19] ga         test AUC=0.9653  bal.acc@Youden=0.854  conv5x5(16)+pool -> conv5x5(16)+pool -> conv3x3(32)+pool -> dense(32) dropout=0.3 lr=0.001
+[seed 19] random     test AUC=0.9513  bal.acc@Youden=0.867  conv3x3(16)+pool -> conv3x3(64) -> dense(64) dropout=0.4 lr=0.003
+[seed 19] handmade   test AUC=0.9607  bal.acc@Youden=0.797  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 19] ga_ens     test AUC=0.9616  bal.acc@Youden=0.887  conv5x5(16)+pool -> conv5x5(16)+pool -> conv3x3(32)+pool -> dense(32) dropout=0.3 lr=0.001 (+4 more)
+[seed 19] random_ens test AUC=0.9673  bal.acc@Youden=0.869  conv3x3(16)+pool -> conv3x3(64) -> dense(64) dropout=0.4 lr=0.003 (+4 more)
+[seed 20] genetic algorithm
+  gen  0  best=-0.0864  mean=-0.1490  div=0.67  evals=20
+  gen  1  best=-0.0799  mean=-0.1127  div=0.63  evals=36
+  gen  2  best=-0.0799  mean=-0.1027  div=0.49  evals=50
+  gen  3  best=-0.0650  mean=-0.0979  div=0.50  evals=68
+  gen  4  best=-0.0650  mean=-0.0958  div=0.45  evals=82
+  gen  5  best=-0.0650  mean=-0.0979  div=0.43  evals=97
+  gen  6  best=-0.0650  mean=-0.0870  div=0.36  evals=110
+  gen  7  best=-0.0650  mean=-0.0848  div=0.30  evals=120
+  gen  8  best=-0.0650  mean=-0.0738  div=0.15  evals=123
+[seed 20] random search with the same budget (123 trainings)
+  random search: best=-0.0670  evals=123
+[seed 20] ga         test AUC=0.9578  bal.acc@Youden=0.839  conv7x7(8) -> conv3x3(16)+pool -> conv7x7(64) -> dense(128) dropout=0.5 lr=0.001
+[seed 20] random     test AUC=0.9546  bal.acc@Youden=0.802  conv3x3(16)+pool -> conv5x5(64) -> conv3x3(32) -> conv5x5(16)+pool -> dense(128) dropout=0.0 lr=0.0003
+[seed 20] handmade   test AUC=0.9556  bal.acc@Youden=0.863  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 20] ga_ens     test AUC=0.9553  bal.acc@Youden=0.848  conv7x7(8) -> conv3x3(16)+pool -> conv7x7(64) -> dense(128) dropout=0.5 lr=0.001 (+4 more)
+[seed 20] random_ens test AUC=0.9578  bal.acc@Youden=0.873  conv3x3(16)+pool -> conv5x5(64) -> conv3x3(32) -> conv5x5(16)+pool -> dense(128) dropout=0.0 lr=0.0003 (+4 more)
+[seed 21] genetic algorithm
+  gen  0  best=-0.0904  mean=-0.1666  div=0.67  evals=20
+  gen  1  best=-0.0801  mean=-0.1216  div=0.56  evals=35
+  gen  2  best=-0.0801  mean=-0.1447  div=0.50  evals=52
+  gen  3  best=-0.0801  mean=-0.1351  div=0.48  evals=65
+  gen  4  best=-0.0801  mean=-0.1124  div=0.52  evals=78
+  gen  5  best=-0.0789  mean=-0.1098  div=0.44  evals=91
+  gen  6  best=-0.0767  mean=-0.0934  div=0.34  evals=104
+  gen  7  best=-0.0767  mean=-0.0893  div=0.33  evals=114
+  gen  8  best=-0.0767  mean=-0.0930  div=0.32  evals=124
+  gen  9  best=-0.0767  mean=-0.1016  div=0.33  evals=134
+  gen 10  best=-0.0751  mean=-0.0916  div=0.34  evals=147
+  gen 11  best=-0.0751  mean=-0.0991  div=0.42  evals=155
+  gen 12  best=-0.0692  mean=-0.0895  div=0.40  evals=166
+  gen 13  best=-0.0692  mean=-0.0886  div=0.21  evals=173
+  gen 14  best=-0.0692  mean=-0.0911  div=0.20  evals=184
+  gen 15  best=-0.0692  mean=-0.0810  div=0.14  evals=188
+[seed 21] random search with the same budget (188 trainings)
+  random search: best=-0.0787  evals=188
+[seed 21] ga         test AUC=0.9326  bal.acc@Youden=0.841  conv5x5(8) -> conv3x3(16)+pool -> conv7x7(32)+pool -> dense(128) dropout=0.0 lr=0.001
+[seed 21] random     test AUC=0.9602  bal.acc@Youden=0.865  conv3x3(32) -> conv5x5(64) -> conv3x3(8)+pool -> conv7x7(32) -> dense(64) dropout=0.1 lr=0.001
+[seed 21] handmade   test AUC=0.9559  bal.acc@Youden=0.816  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 21] ga_ens     test AUC=0.9570  bal.acc@Youden=0.866  conv5x5(8) -> conv3x3(16)+pool -> conv7x7(32)+pool -> dense(128) dropout=0.0 lr=0.001 (+4 more)
+[seed 21] random_ens test AUC=0.9581  bal.acc@Youden=0.870  conv3x3(32) -> conv5x5(64) -> conv3x3(8)+pool -> conv7x7(32) -> dense(64) dropout=0.1 lr=0.001 (+4 more)
+[seed 22] genetic algorithm
+  gen  0  best=-0.0912  mean=-0.1203  div=0.66  evals=20
+  gen  1  best=-0.0853  mean=-0.1116  div=0.64  evals=35
+  gen  2  best=-0.0847  mean=-0.1049  div=0.62  evals=51
+  gen  3  best=-0.0847  mean=-0.0986  div=0.60  evals=67
+  gen  4  best=-0.0763  mean=-0.0959  div=0.49  evals=83
+  gen  5  best=-0.0763  mean=-0.1014  div=0.43  evals=100
+  gen  6  best=-0.0724  mean=-0.0930  div=0.42  evals=111
+  gen  7  best=-0.0724  mean=-0.1029  div=0.41  evals=122
+  gen  8  best=-0.0724  mean=-0.1069  div=0.29  evals=134
+  gen  9  best=-0.0724  mean=-0.1089  div=0.21  evals=148
+  gen 10  best=-0.0724  mean=-0.1156  div=0.28  evals=162
+  gen 11  best=-0.0708  mean=-0.0954  div=0.17  evals=174
+  gen 12  best=-0.0708  mean=-0.1059  div=0.15  evals=182
+  gen 13  best=-0.0708  mean=-0.1087  div=0.18  evals=192
+  gen 14  best=-0.0708  mean=-0.1074  div=0.20  evals=204
+  gen 15  best=-0.0708  mean=-0.1030  div=0.16  evals=214
+[seed 22] random search with the same budget (214 trainings)
+  random search: best=-0.0797  evals=214
+[seed 22] ga         test AUC=0.9689  bal.acc@Youden=0.837  conv5x5(16)+pool -> conv3x3(64) -> conv5x5(64) -> conv7x7(16) -> dense(32) dropout=0.2 lr=0.001
+[seed 22] random     test AUC=0.9591  bal.acc@Youden=0.873  conv5x5(16)+pool -> conv3x3(16)+pool -> conv3x3(64)+pool -> dense(32) dropout=0.1 lr=0.003
+[seed 22] handmade   test AUC=0.9516  bal.acc@Youden=0.805  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 22] ga_ens     test AUC=0.9654  bal.acc@Youden=0.870  conv5x5(16)+pool -> conv3x3(64) -> conv5x5(64) -> conv7x7(16) -> dense(32) dropout=0.2 lr=0.001 (+4 more)
+[seed 22] random_ens test AUC=0.9623  bal.acc@Youden=0.861  conv5x5(16)+pool -> conv3x3(16)+pool -> conv3x3(64)+pool -> dense(32) dropout=0.1 lr=0.003 (+4 more)
+[seed 23] genetic algorithm
+  gen  0  best=-0.0886  mean=-0.1472  div=0.66  evals=20
+  gen  1  best=-0.0791  mean=-0.1120  div=0.58  evals=36
+  gen  2  best=-0.0791  mean=-0.0958  div=0.54  evals=49
+  gen  3  best=-0.0698  mean=-0.0971  div=0.51  evals=65
+  gen  4  best=-0.0698  mean=-0.0969  div=0.43  evals=78
+  gen  5  best=-0.0698  mean=-0.0844  div=0.38  evals=92
+  gen  6  best=-0.0681  mean=-0.0889  div=0.39  evals=108
+  gen  7  best=-0.0681  mean=-0.0889  div=0.36  evals=122
+  gen  8  best=-0.0681  mean=-0.0872  div=0.30  evals=132
+  gen  9  best=-0.0671  mean=-0.0838  div=0.27  evals=144
+  gen 10  best=-0.0671  mean=-0.0826  div=0.23  evals=158
+  gen 11  best=-0.0671  mean=-0.0832  div=0.28  evals=172
+  gen 12  best=-0.0671  mean=-0.0884  div=0.26  evals=186
+  gen 13  best=-0.0671  mean=-0.0881  div=0.22  evals=198
+  gen 14  best=-0.0671  mean=-0.0954  div=0.19  evals=209
+[seed 23] random search with the same budget (209 trainings)
+  random search: best=-0.0685  evals=209
+[seed 23] ga         test AUC=0.9572  bal.acc@Youden=0.812  conv3x3(32)+pool -> conv7x7(64) -> conv7x7(16) -> conv5x5(32) -> dense(128) dropout=0.5 lr=0.0003
+[seed 23] random     test AUC=0.9669  bal.acc@Youden=0.895  conv3x3(64)+pool -> conv5x5(64)+pool -> conv3x3(64) -> conv3x3(64) -> dense(64) dropout=0.3 lr=0.0003
+[seed 23] handmade   test AUC=0.9564  bal.acc@Youden=0.851  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 23] ga_ens     test AUC=0.9666  bal.acc@Youden=0.879  conv3x3(32)+pool -> conv7x7(64) -> conv7x7(16) -> conv5x5(32) -> dense(128) dropout=0.5 lr=0.0003 (+4 more)
+[seed 23] random_ens test AUC=0.9680  bal.acc@Youden=0.862  conv3x3(64)+pool -> conv5x5(64)+pool -> conv3x3(64) -> conv3x3(64) -> dense(64) dropout=0.3 lr=0.0003 (+4 more)
+[seed 24] genetic algorithm
+  gen  0  best=-0.0815  mean=-0.1249  div=0.66  evals=20
+  gen  1  best=-0.0815  mean=-0.1057  div=0.57  evals=33
+  gen  2  best=-0.0815  mean=-0.1056  div=0.46  evals=48
+  gen  3  best=-0.0815  mean=-0.1042  div=0.36  evals=62
+  gen  4  best=-0.0746  mean=-0.1023  div=0.22  evals=75
+  gen  5  best=-0.0702  mean=-0.0910  div=0.20  evals=83
+  gen  6  best=-0.0702  mean=-0.0978  div=0.29  evals=94
+  gen  7  best=-0.0702  mean=-0.0893  div=0.30  evals=107
+  gen  8  best=-0.0702  mean=-0.0995  div=0.36  evals=120
+  gen  9  best=-0.0702  mean=-0.0941  div=0.34  evals=134
+  gen 10  best=-0.0687  mean=-0.0874  div=0.32  evals=146
+  gen 11  best=-0.0687  mean=-0.0828  div=0.36  evals=160
+  gen 12  best=-0.0687  mean=-0.0790  div=0.33  evals=170
+  gen 13  best=-0.0633  mean=-0.0727  div=0.23  evals=179
+  gen 14  best=-0.0633  mean=-0.0781  div=0.28  evals=191
+  gen 15  best=-0.0633  mean=-0.0800  div=0.31  evals=204
+[seed 24] random search with the same budget (204 trainings)
+  random search: best=-0.0779  evals=204
+[seed 24] ga         test AUC=0.9619  bal.acc@Youden=0.853  conv3x3(8)+pool -> conv3x3(32) -> conv3x3(32)+pool -> dense(64) dropout=0.0 lr=0.001
+[seed 24] random     test AUC=0.9605  bal.acc@Youden=0.826  conv3x3(8) -> conv5x5(16)+pool -> conv3x3(16) -> conv5x5(8) -> dense(128) dropout=0.3 lr=0.0003
+[seed 24] handmade   test AUC=0.9559  bal.acc@Youden=0.871  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 24] ga_ens     test AUC=0.9651  bal.acc@Youden=0.868  conv3x3(8)+pool -> conv3x3(32) -> conv3x3(32)+pool -> dense(64) dropout=0.0 lr=0.001 (+4 more)
+[seed 24] random_ens test AUC=0.9608  bal.acc@Youden=0.879  conv3x3(8) -> conv5x5(16)+pool -> conv3x3(16) -> conv5x5(8) -> dense(128) dropout=0.3 lr=0.0003 (+4 more)
+[seed 25] genetic algorithm
+  gen  0  best=-0.0913  mean=-0.1441  div=0.67  evals=20
+  gen  1  best=-0.0818  mean=-0.1400  div=0.62  evals=37
+  gen  2  best=-0.0818  mean=-0.1274  div=0.50  evals=48
+  gen  3  best=-0.0818  mean=-0.1131  div=0.41  evals=61
+  gen  4  best=-0.0680  mean=-0.1140  div=0.21  evals=72
+  gen  5  best=-0.0680  mean=-0.1167  div=0.24  evals=85
+  gen  6  best=-0.0680  mean=-0.0999  div=0.19  evals=92
+  gen  7  best=-0.0680  mean=-0.1065  div=0.19  evals=102
+  gen  8  best=-0.0680  mean=-0.1135  div=0.16  evals=111
+  gen  9  best=-0.0680  mean=-0.1135  div=0.14  evals=121
+[seed 25] random search with the same budget (121 trainings)
+  random search: best=-0.0755  evals=121
+[seed 25] ga         test AUC=0.9667  bal.acc@Youden=0.849  conv3x3(8) -> conv7x7(64) -> conv3x3(64)+pool -> conv7x7(16)+pool -> dense(64) dropout=0.0 lr=0.001
+[seed 25] random     test AUC=0.9600  bal.acc@Youden=0.847  conv7x7(64)+pool -> conv5x5(16)+pool -> conv5x5(32)+pool -> conv5x5(64) -> dense(64) dropout=0.1 lr=0.0003
+[seed 25] handmade   test AUC=0.9610  bal.acc@Youden=0.894  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 25] ga_ens     test AUC=0.9714  bal.acc@Youden=0.831  conv3x3(8) -> conv7x7(64) -> conv3x3(64)+pool -> conv7x7(16)+pool -> dense(64) dropout=0.0 lr=0.001 (+4 more)
+[seed 25] random_ens test AUC=0.9594  bal.acc@Youden=0.863  conv7x7(64)+pool -> conv5x5(16)+pool -> conv5x5(32)+pool -> conv5x5(64) -> dense(64) dropout=0.1 lr=0.0003 (+4 more)
+[seed 26] genetic algorithm
+  gen  0  best=-0.0715  mean=-0.1210  div=0.67  evals=20
+  gen  1  best=-0.0715  mean=-0.1024  div=0.60  evals=35
+  gen  2  best=-0.0660  mean=-0.0923  div=0.51  evals=51
+  gen  3  best=-0.0660  mean=-0.0930  div=0.49  evals=68
+  gen  4  best=-0.0660  mean=-0.0892  div=0.33  evals=82
+  gen  5  best=-0.0660  mean=-0.0825  div=0.24  evals=93
+  gen  6  best=-0.0660  mean=-0.0816  div=0.27  evals=109
+  gen  7  best=-0.0660  mean=-0.0783  div=0.21  evals=119
+[seed 26] random search with the same budget (119 trainings)
+  random search: best=-0.0769  evals=119
+[seed 26] ga         test AUC=0.9503  bal.acc@Youden=0.858  conv3x3(8) -> conv5x5(64)+pool -> conv3x3(16)+pool -> conv5x5(64) -> dense(128) dropout=0.1 lr=0.0003
+[seed 26] random     test AUC=0.9517  bal.acc@Youden=0.841  conv5x5(8)+pool -> conv3x3(16) -> conv5x5(32) -> dense(64) dropout=0.0 lr=0.0003
+[seed 26] handmade   test AUC=0.9544  bal.acc@Youden=0.865  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 26] ga_ens     test AUC=0.9604  bal.acc@Youden=0.874  conv3x3(8) -> conv5x5(64)+pool -> conv3x3(16)+pool -> conv5x5(64) -> dense(128) dropout=0.1 lr=0.0003 (+4 more)
+[seed 26] random_ens test AUC=0.9600  bal.acc@Youden=0.846  conv5x5(8)+pool -> conv3x3(16) -> conv5x5(32) -> dense(64) dropout=0.0 lr=0.0003 (+4 more)
+[seed 27] genetic algorithm
+  gen  0  best=-0.0830  mean=-0.1259  div=0.67  evals=20
+  gen  1  best=-0.0830  mean=-0.1051  div=0.61  evals=36
+  gen  2  best=-0.0813  mean=-0.1009  div=0.55  evals=52
+  gen  3  best=-0.0796  mean=-0.1041  div=0.58  evals=67
+  gen  4  best=-0.0728  mean=-0.0902  div=0.52  evals=82
+  gen  5  best=-0.0612  mean=-0.0995  div=0.48  evals=100
+  gen  6  best=-0.0612  mean=-0.0863  div=0.39  evals=116
+  gen  7  best=-0.0612  mean=-0.0874  div=0.38  evals=129
+  gen  8  best=-0.0612  mean=-0.0888  div=0.37  evals=141
+  gen  9  best=-0.0612  mean=-0.0858  div=0.31  evals=155
+  gen 10  best=-0.0612  mean=-0.0838  div=0.17  evals=165
+[seed 27] random search with the same budget (165 trainings)
+  random search: best=-0.0810  evals=165
+[seed 27] ga         test AUC=0.9665  bal.acc@Youden=0.850  conv3x3(32)+pool -> conv7x7(64)+pool -> conv5x5(64)+pool -> conv3x3(64) -> dense(128) dropout=0.0 lr=0.003
+[seed 27] random     test AUC=0.9650  bal.acc@Youden=0.816  conv3x3(32) -> conv7x7(8) -> conv5x5(16) -> conv5x5(8) -> dense(32) dropout=0.0 lr=0.001
+[seed 27] handmade   test AUC=0.9611  bal.acc@Youden=0.831  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 27] ga_ens     test AUC=0.9669  bal.acc@Youden=0.871  conv3x3(32)+pool -> conv7x7(64)+pool -> conv5x5(64)+pool -> conv3x3(64) -> dense(128) dropout=0.0 lr=0.003 (+4 more)
+[seed 27] random_ens test AUC=0.9635  bal.acc@Youden=0.894  conv3x3(32) -> conv7x7(8) -> conv5x5(16) -> conv5x5(8) -> dense(32) dropout=0.0 lr=0.001 (+4 more)
+[seed 28] genetic algorithm
+  gen  0  best=-0.1451  mean=-0.2090  div=0.65  evals=20
+  gen  1  best=-0.1408  mean=-0.1816  div=0.61  evals=33
+  gen  2  best=-0.1320  mean=-0.1557  div=0.46  evals=45
+  gen  3  best=-0.1234  mean=-0.1538  div=0.39  evals=58
+  gen  4  best=-0.1200  mean=-0.1411  div=0.37  evals=69
+  gen  5  best=-0.1200  mean=-0.1463  div=0.42  evals=84
+  gen  6  best=-0.1200  mean=-0.1404  div=0.37  evals=97
+  gen  7  best=-0.1200  mean=-0.1369  div=0.23  evals=106
+  gen  8  best=-0.1200  mean=-0.1393  div=0.23  evals=112
+  gen  9  best=-0.1200  mean=-0.1280  div=0.18  evals=114
+[seed 28] random search with the same budget (114 trainings)
+  random search: best=-0.0996  evals=114
+[seed 28] ga         test AUC=0.9604  bal.acc@Youden=0.845  conv3x3(8)+pool -> conv5x5(16)+pool -> dense(64) dropout=0.4 lr=0.001
+[seed 28] random     test AUC=0.9563  bal.acc@Youden=0.798  conv5x5(16)+pool -> conv5x5(64) -> dense(32) dropout=0.5 lr=0.001
+[seed 28] handmade   test AUC=0.9470  bal.acc@Youden=0.836  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 28] ga_ens     test AUC=0.9597  bal.acc@Youden=0.856  conv3x3(8)+pool -> conv5x5(16)+pool -> dense(64) dropout=0.4 lr=0.001 (+4 more)
+[seed 28] random_ens test AUC=0.9592  bal.acc@Youden=0.818  conv5x5(16)+pool -> conv5x5(64) -> dense(32) dropout=0.5 lr=0.001 (+4 more)
+[seed 29] genetic algorithm
+  gen  0  best=-0.0826  mean=-0.1331  div=0.68  evals=20
+  gen  1  best=-0.0826  mean=-0.1239  div=0.65  evals=35
+  gen  2  best=-0.0826  mean=-0.1108  div=0.56  evals=49
+  gen  3  best=-0.0806  mean=-0.1073  div=0.56  evals=65
+  gen  4  best=-0.0806  mean=-0.1056  div=0.45  evals=83
+  gen  5  best=-0.0806  mean=-0.1042  div=0.46  evals=98
+  gen  6  best=-0.0795  mean=-0.1072  div=0.40  evals=115
+  gen  7  best=-0.0795  mean=-0.1059  div=0.36  evals=132
+  gen  8  best=-0.0795  mean=-0.1071  div=0.35  evals=149
+  gen  9  best=-0.0795  mean=-0.1002  div=0.28  evals=160
+  gen 10  best=-0.0795  mean=-0.0923  div=0.33  evals=170
+  gen 11  best=-0.0702  mean=-0.0932  div=0.38  evals=183
+  gen 12  best=-0.0702  mean=-0.0931  div=0.40  evals=196
+  gen 13  best=-0.0702  mean=-0.0998  div=0.40  evals=214
+  gen 14  best=-0.0702  mean=-0.0918  div=0.36  evals=227
+  gen 15  best=-0.0702  mean=-0.0961  div=0.40  evals=242
+[seed 29] random search with the same budget (242 trainings)
+  random search: best=-0.0728  evals=242
+[seed 29] ga         test AUC=0.9557  bal.acc@Youden=0.831  conv5x5(64)+pool -> conv3x3(64) -> conv7x7(64)+pool -> conv3x3(32) -> dense(32) dropout=0.5 lr=0.0003
+[seed 29] random     test AUC=0.9535  bal.acc@Youden=0.828  conv5x5(16) -> conv7x7(32)+pool -> conv7x7(64)+pool -> conv5x5(64) -> dense(128) dropout=0.0 lr=0.0003
+[seed 29] handmade   test AUC=0.9572  bal.acc@Youden=0.876  conv3x3(32)+pool -> conv3x3(64)+pool -> dense(64) dropout=0.3 lr=0.001
+[seed 29] ga_ens     test AUC=0.9651  bal.acc@Youden=0.823  conv5x5(64)+pool -> conv3x3(64) -> conv7x7(64)+pool -> conv3x3(32) -> dense(32) dropout=0.5 lr=0.0003 (+4 more)
+[seed 29] random_ens test AUC=0.9646  bal.acc@Youden=0.850  conv5x5(16) -> conv7x7(32)+pool -> conv7x7(64)+pool -> conv5x5(64) -> dense(128) dropout=0.0 lr=0.0003 (+4 more)
+
+Test AUC over seeds (mean +/- std), results_logloss:
+  ga         0.9587 +/- 0.0087  (n=30)
+  random     0.9592 +/- 0.0070  (n=30)
+  handmade   0.9569 +/- 0.0036  (n=30)
+  ga_ens     0.9630 +/- 0.0045  (n=30)
+  random_ens 0.9629 +/- 0.0039  (n=30)
+  ga_vs_random_search_fitness_mannwhitney: p=0.0002  p_holm=0.0011  r=+0.56
+  ga_vs_random_test_auc_mannwhitney: p=0.7958  p_holm=1.0000  r=+0.04
+  ga_vs_handmade_test_auc_wilcoxon: p=0.1642  p_holm=0.4926  r=+0.29
+  ga_ens_vs_ga_test_auc_wilcoxon: p=0.0020  p_holm=0.0081  r=+0.63
+  ga_ens_vs_random_ens_test_auc_mannwhitney: p=0.6735  p_holm=1.0000  r=+0.06
+  ga_ens_vs_handmade_test_auc_wilcoxon: p=0.0000  p_holm=0.0000  r=+0.89
