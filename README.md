@@ -11,6 +11,7 @@ There are **5 experiments × 30 runs**, analysed statistically.
 
 - **Full report:** [REPORT.md](REPORT.md), also as a Word document, [REPORT.docx](REPORT.docx).
 - **Slides:** [PRESENTATION.pptx](PRESENTATION.pptx).
+- **Notebook:** [GA_CNN_Architecture_Search.ipynb](GA_CNN_Architecture_Search.ipynb), with the information, the code and the charts of every part ([open it in Google Colab](https://colab.research.google.com/github/YUStulinu/GA-CNN-Architecture-Search/blob/main/GA_CNN_Architecture_Search.ipynb)).
 
 University project for the course *Neural and Evolutionary Computing Models* (topic 48), Master's programme, University of Craiova.
 
@@ -107,6 +108,7 @@ The data set (~4 MB at 28×28 and ~21 MB at 64×64) is downloaded into `data/` o
 | 8. Grad-CAM | `figures_<tag>/gradcam.png` |
 | 9. Build report | `REPORT.md` → `REPORT.docx` |
 | 10. Build presentation | `PRESENTATION.pptx` |
+| 11. Extra checks | the separate checks quoted in the report and the notebook, ~20 minutes (`analysis/extra_checks.json`) |
 
 **From the terminal**, the whole campaign (5 experiments × 30 seeds, ~2 days on an RTX 2060) runs with one command. It can be stopped and resumed, because finished seeds are skipped:
 
@@ -119,6 +121,7 @@ The analyses, after the campaign:
 ```powershell
 .venv\Scripts\python.exe experiments\compare_experiments.py
 .venv\Scripts\python.exe experiments\runs_analysis.py
+.venv\Scripts\python.exe experiments\extra_checks.py
 .venv\Scripts\python.exe experiments\gradcam.py --tag size
 .venv\Scripts\python.exe experiments\gradcam.py --tag size64
 .venv\Scripts\python.exe experiments\md_to_docx.py REPORT.md REPORT.docx
@@ -164,6 +167,7 @@ Options of `run_all.py`:
 - **`figures*/`**: the figures of one experiment: convergence, GA vs random search, diversity, network size vs performance, test AUC boxplot, ROC and confusion matrix, and Grad-CAM (for `size` and `size64`).
 - **`analysis/comparison.md`**: the comparison tables used in the report.
 - **`analysis/runs_analysis.json`** and **`figures_runs/`**: the number-of-runs analysis.
+- **`analysis/extra_checks.json`**: the winners of exp. 2 scored again, the members of the GA ensembles of exp. 4, and the running mean over random orders of the runs.
 
 The folders map to the experiments as follows: `results` = exp. 1, `results_logloss` = exp. 2, `results_cv` = exp. 3, `results_size` = exp. 4, `results_size64` = exp. 5.
 
@@ -183,11 +187,13 @@ The folders map to the experiments as follows: `results` = exp. 1, `results_logl
 │   ├── make_figures.py        the figures of one experiment
 │   ├── compare_experiments.py comparison between experiments
 │   ├── runs_analysis.py       how many runs are needed
+│   ├── extra_checks.py        separate checks quoted in the report and the notebook
 │   ├── gradcam.py             Grad-CAM maps
 │   ├── md_to_docx.py          the report as a Word document
 │   └── make_slides.py         the slides
 ├── tests/test_core.py
 ├── REPORT.md / REPORT.docx / PRESENTATION.pptx
+├── GA_CNN_Architecture_Search.ipynb
 └── .vscode/          interpreter, run configurations, tests
 ```
 

@@ -4,10 +4,10 @@ torch>=2.4
 medmnist>=3.0
 numpy
 scipy
-pandas     # only for the course notebook, which is not in this repository
+pandas     # only for the notebook
 scikit-learn
 matplotlib
 pytest
 python-docx
 python-pptx
-ipykernel  # only for the course notebook, which is not in this repository
+ipykernel  # only for the notebook

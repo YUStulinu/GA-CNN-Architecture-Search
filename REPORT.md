@@ -183,7 +183,9 @@ The model is retrained with the same seed, and the script checks that it gives e
 **The scripts** are in `experiments/`:
 - `run_all.py` runs one experiment;
 - `run_campaign.ps1` runs the whole campaign;
-- `make_figures.py`, `compare_experiments.py`, `runs_analysis.py` and `gradcam.py` produce the analyses and figures.
+- `make_figures.py`, `compare_experiments.py`, `runs_analysis.py`, `gradcam.py` and `extra_checks.py` produce the analyses and figures.
+
+**The notebook** `GA_CNN_Architecture_Search.ipynb` goes through the project part by part: information, code, charts and interpretation. It runs in Google Colab or VS Code and reads the saved results.
 
 There are 13 unit tests (pytest). Every configuration can be run from VS Code.
 
@@ -398,7 +400,7 @@ The analysis uses the 30 runs of each experiment and answers two questions: how 
 
 With 30 runs, the half-width of the confidence interval is 0.0017–0.0032 AUC for the GA and 0.0011–0.0017 for the GA ensemble.
 
-**Stability of the mean.** The GA's running mean stays within ±0.001 of its final value from run 16–22 in exp. 1, 2, 3 and 5. In exp. 4 it stays there from run 3. For the GA ensemble the threshold is run 3–14. These run numbers depend on the order of the runs: with random orders their median is 13–22 for the GA (13 in exp. 4) and 7–13 for the GA ensemble.
+**Stability of the mean.** The GA's running mean stays within ±0.001 of its final value from run 16–22 in exp. 1, 2, 3 and 5. In exp. 4 it stays there from run 3. For the GA ensemble the threshold is run 3–14. These run numbers depend on the order of the runs: over random orders, their average is 13–21 for the GA (13 in exp. 4) and 8–13 for the GA ensemble.
 
 ![Confidence interval half-width](figures_runs/ci_halfwidth_vs_runs.png)
 
@@ -495,8 +497,8 @@ Run every command from the project folder. They are also available as VS Code co
 2. A single experiment, for example exp. 4: `.venv\Scripts\python.exe experiments\run_all.py --seeds 0 1 2 … 29 --fitness logloss --size-penalty 0.01 --tag size`.
 3. The figures of one experiment: `.venv\Scripts\python.exe experiments\make_figures.py --tag size`.
 4. The comparison between experiments (Tables 1–5, Figure 1): `.venv\Scripts\python.exe experiments\compare_experiments.py`, which writes `analysis\comparison.md`. That file gives the mean minutes per run; the medians and the final diversity of Table 3 come from `results*\seed_N.json`. The Friedman test and the exp. 4 vs exp. 2 tests of section 4.6 use scipy (`friedmanchisquare`, `wilcoxon`) on the same files.
-5. The number-of-runs analysis (section 4.11): `.venv\Scripts\python.exe experiments\runs_analysis.py`, which writes `analysis\runs_analysis.json` and `figures_runs\`. The power with the Holm correction repeats the bootstrap (2000 samples of 30 runs) with all 6 tests of Table 2 and applies `holm` from `src\stats.py` to each sample.
-6. The check of section 4.5 calls `fitness(arch, train, val, 3, seed, 0.0, "logloss")` from `src\train.py` for the winners in `results_logloss\seed_N.json`: first with the seeds N + 1000·k (k = 1–4), then with seed N and 4 new splits, in which 524 training images (same class ratio) change places with the official validation set.
+5. The number-of-runs analysis (section 4.11): `.venv\Scripts\python.exe experiments\runs_analysis.py`, which writes `analysis\runs_analysis.json` and `figures_runs\`. The power with the Holm correction is computed in Part 14 of the notebook: the same bootstrap (2000 samples of 30 runs) with all 6 tests of Table 2, and `holm` from `src\stats.py` applied to each sample.
+6. The checks of section 4.5 and the random orders of section 4.11 (~20 minutes): `.venv\Scripts\python.exe experiments\extra_checks.py`, which writes `analysis\extra_checks.json`. The winners in `results_logloss\seed_N.json` are scored again as in the search: first with the seeds N + 1000·k (k = 1–4), then with seed N and 4 new splits, in which 524 training images (same class ratio) change places with the official validation set.
 7. Grad-CAM: `.venv\Scripts\python.exe experiments\gradcam.py --tag size` (and `--tag size64`).
 8. Unit tests: `.venv\Scripts\python.exe -m pytest tests -q`.
 
