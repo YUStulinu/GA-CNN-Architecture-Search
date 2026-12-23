@@ -1,8 +1,9 @@
 """Build the presentation (English) from the results and figures.
 
     python experiments/make_slides.py
-Writes PRESENTATION.pptx in the project folder. Numbers come from analysis/*.json,
-so run compare_experiments.py and runs_analysis.py first.
+Writes PRESENTATION.pptx in the project folder. The tables, the p and r of slide 6, the AUC values with 4 decimals and the balanced
+accuracies come from analysis/comparison.json, so run compare_experiments.py first. The other numbers in the text (network sizes, run
+times, numbers of runs, ranges of p and r, the SD 0.0045) are typed in from REPORT.md: change them by hand if the results change.
 """
 import json
 from pathlib import Path
@@ -16,7 +17,6 @@ from pptx.util import Inches, Pt
 ROOT = Path(__file__).resolve().parent.parent
 _cmp = json.loads((ROOT / "analysis" / "comparison.json").read_text(encoding="utf-8"))
 CMP, RES = _cmp["experiments"], _cmp["resolution"]
-RUNS = json.loads((ROOT / "analysis" / "runs_analysis.json").read_text(encoding="utf-8"))
 
 NAVY = RGBColor(0x0B, 0x2F, 0x4E)
 TEAL = RGBColor(0x1B, 0x7F, 0x8C)
@@ -33,18 +33,11 @@ prs.slide_width, prs.slide_height = Inches(W), Inches(H)
 BLANK = prs.slide_layouts[6]
 
 
-def box(slide, x, y, w, h, fill=None, line=None, shape=MSO_SHAPE.RECTANGLE):
+def box(slide, x, y, w, h, fill, shape=MSO_SHAPE.RECTANGLE):
     s = slide.shapes.add_shape(shape, Inches(x), Inches(y), Inches(w), Inches(h))
-    if fill is None:
-        s.fill.background()
-    else:
-        s.fill.solid(); s.fill.fore_color.rgb = fill
-    if line is None:
-        s.line.fill.background()
-    else:
-        s.line.color.rgb = line; s.line.width = Pt(1)
+    s.fill.solid(); s.fill.fore_color.rgb = fill
+    s.line.fill.background()
     s.shadow.inherit = False
-    return s
 
 
 def text(slide, x, y, w, h, runs, size=16, color=INK, font=BODY, bold=False, align=PP_ALIGN.LEFT,
@@ -64,21 +57,18 @@ def text(slide, x, y, w, h, runs, size=16, color=INK, font=BODY, bold=False, ali
         for t, o in parts:
             r = p.add_run(); r.text = t
             f = r.font
-            f.name = o.get("font", font); f.size = Pt(o.get("size", size)); f.bold = o.get("bold", bold)
+            f.name = font; f.size = Pt(o.get("size", size)); f.bold = o.get("bold", bold)
             f.italic = o.get("italic", False); f.color.rgb = o.get("color", color)
-    return tb
 
 
-def bullets(slide, x, y, w, h, items, size=16, color=INK):
-    tb = text(slide, x, y, w, h, [[("•  ", {"color": TEAL, "bold": True})] + (
-        [(it, {})] if isinstance(it, str) else it) for it in items], size=size, color=color, spacing=8)
-    return tb
+def bullets(slide, x, y, w, h, items, size=16):
+    text(slide, x, y, w, h, [[("•  ", {"color": TEAL, "bold": True})] + (
+        [(it, {})] if isinstance(it, str) else it) for it in items], size=size, spacing=8)
 
 
-def title(slide, t, sub=None):
+def title(slide, t, sub):
     text(slide, 0.6, 0.35, W - 1.2, 0.8, t, size=32, color=NAVY, font=HEAD, bold=True)
-    if sub:
-        text(slide, 0.6, 1.1, W - 1.2, 0.45, sub, size=16, color=MUTED, font=BODY)
+    text(slide, 0.6, 1.1, W - 1.2, 0.45, sub, size=16, color=MUTED)
 
 
 def footer(slide, n):
@@ -86,11 +76,8 @@ def footer(slide, n):
     text(slide, W - 1.6, H - 0.45, 1.0, 0.3, str(n), size=10, color=MUTED, align=PP_ALIGN.RIGHT)
 
 
-def picture(slide, path, x, y, w=None, h=None):
-    kw = {}
-    if w: kw["width"] = Inches(w)
-    if h: kw["height"] = Inches(h)
-    return slide.shapes.add_picture(str(ROOT / path), Inches(x), Inches(y), **kw)
+def picture(slide, path, x, y, w):
+    slide.shapes.add_picture(str(ROOT / path), Inches(x), Inches(y), width=Inches(w))
 
 
 def stat(slide, x, y, w, value, label, color=CORAL):
@@ -99,7 +86,7 @@ def stat(slide, x, y, w, value, label, color=CORAL):
     text(slide, x + 0.25, y + 0.9, w - 0.5, 0.6, label, size=13, color=INK)
 
 
-def table(slide, x, y, w, rows, col_w, size=12, header_fill=NAVY, bold_cells=()):
+def table(slide, x, y, w, rows, col_w, size, bold_cells=()):
     shape = slide.shapes.add_table(len(rows), len(rows[0]), Inches(x), Inches(y), Inches(w), Inches(0.4 * len(rows)))
     t = shape.table
     for j, cw in enumerate(col_w):
@@ -117,8 +104,7 @@ def table(slide, x, y, w, rows, col_w, size=12, header_fill=NAVY, bold_cells=())
             r.font.bold = i == 0 or (i, j) in bold_cells
             r.font.color.rgb = WHITE if i == 0 else (CORAL if (i, j) in bold_cells else INK)
             c.fill.solid()
-            c.fill.fore_color.rgb = header_fill if i == 0 else (PALE if i % 2 else WHITE)
-    return t
+            c.fill.fore_color.rgb = NAVY if i == 0 else (PALE if i % 2 else WHITE)
 
 
 def new(n=None, dark=False):
@@ -130,8 +116,8 @@ def new(n=None, dark=False):
     return s
 
 
-def m(folder, method, key="auc_mean"):
-    return CMP[folder]["methods"][method][key]
+def m(folder, method):
+    return CMP[folder]["methods"][method]["auc_mean"]
 
 
 def notes(slide, t):
@@ -156,11 +142,11 @@ s = new(2)
 title(s, "Problem and goals", "A network's architecture is usually chosen by trial and error. Can we leave it to evolution?")
 cards = [("Data", "PneumoniaMNIST: 5,856 paediatric chest X-rays, 2 imbalanced classes (74% pneumonia in training)."),
          ("Genetic algorithm", "A 16-gene chromosome: convolutional blocks, filters, filter size, pooling, dropout, dense layer, learning rate."),
-         ("Sound evaluation", "Equal budget with a random search, a hand-made network, the test set used once, 30 runs, statistical tests.")]
+         ("Sound evaluation", "Equal budget with a random search, a hand-made network, the test set used only at the end, 30 runs, statistical tests.")]
 for i, (h, b) in enumerate(cards):
     x = 0.6 + i * 4.1
     box(s, x, 1.9, 3.8, 3.9, fill=PALE)
-    circ = box(s, x + 0.3, 2.2, 0.7, 0.7, fill=TEAL, shape=MSO_SHAPE.OVAL)
+    box(s, x + 0.3, 2.2, 0.7, 0.7, fill=TEAL, shape=MSO_SHAPE.OVAL)
     text(s, x + 0.3, 2.2, 0.7, 0.7, str(i + 1), size=22, color=WHITE, font=HEAD, bold=True,
          align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     text(s, x + 0.3, 3.1, 3.2, 0.5, h, size=20, color=NAVY, font=HEAD, bold=True)
@@ -191,7 +177,7 @@ text(s, 7.6, 3.8, 4.9, 2.6, [[("Example found by the GA (exp. 4)", {"bold": True
                              "conv3×3(8)+pool → conv5×5(32)+pool →",
                              "conv3×3(8) → conv3×3(32)+pool →",
                              "dense(32), dropout 0.1, lr 3e-3",
-                             [("21 thousand parameters, ~10 times fewer than the hand-made network", {"italic": True, "color": MUTED, "size": 14})]],
+                             [("21 thousand parameters, ~11 times fewer than the hand-made network", {"italic": True, "color": MUTED, "size": 14})]],
      size=15, spacing=6)
 
 # 4. GA
@@ -206,22 +192,22 @@ for i, st_ in enumerate(steps):
     text(s, x + 0.25, y + 0.1, 0.6, 1.05, str(i + 1), size=30, color=TEAL, font=HEAD, bold=True, anchor=MSO_ANCHOR.MIDDLE)
     text(s, x + 0.85, y + 0.1, 2.8, 1.05, st_, size=16, anchor=MSO_ANCHOR.MIDDLE)
 bullets(s, 0.6, 5.2, 12, 1.6, [
-    [("Stopping: ", {"bold": True}), ("15 generations or 5 generations without improvement (on average after 11–12 generations)", {})],
-    [("Cache by phenotype: ", {"bold": True}), ("each architecture is trained once; budget = distinct trainings (~165 per search)", {})],
+    [("Stopping: ", {"bold": True}), ("15 generations or 5 generations without improvement (on average after 11–13 generations)", {})],
+    [("Cache by phenotype: ", {"bold": True}), ("each architecture is trained once; budget = distinct trainings (~170 per search)", {})],
     [("Fitness: ", {"bold": True}), ("AUC · −log-loss · −log-loss with 3-fold CV · −log-loss − 0.01·log₁₀(parameters)", {})]], size=15)
 
 # 5. Protocol
 s = new(5)
-title(s, "Experimental protocol", "5 experiments × 30 runs = 150 searches, ~53,000 trained networks")
+title(s, "Experimental protocol", "5 experiments × 30 runs = 150 searches, ~73,000 trained networks")
 flow = ["GA searches\n(N trainings)", "Random search\n(same N)", "Full retraining\n(30 epochs, early stopping)",
-        "Threshold on validation\n(Youden index)", "Test\nused once"]
+        "Threshold on validation\n(Youden index)", "Test\nonly at the end"]
 for i, f in enumerate(flow):
     x = 0.6 + i * 2.5
     box(s, x, 1.85, 2.2, 1.3, fill=NAVY if i in (0, 4) else TEAL)
     text(s, x + 0.1, 1.85, 2.0, 1.3, f.split("\n"), size=14, color=WHITE, bold=True, align=PP_ALIGN.CENTER,
          anchor=MSO_ANCHOR.MIDDLE, spacing=0)
     if i < 4:
-        a = box(s, x + 2.22, 2.35, 0.26, 0.3, fill=CORAL, shape=MSO_SHAPE.RIGHT_ARROW)
+        box(s, x + 2.22, 2.35, 0.26, 0.3, fill=CORAL, shape=MSO_SHAPE.RIGHT_ARROW)
 text(s, 0.6, 3.45, 12, 0.4, [[("5 final models: ", {"bold": True, "color": NAVY}),
                              ("GA · random search · hand-made network · GA ensemble (top 5) · random ensemble (top 5)", {})]], size=15)
 rows = [["Experiment", "Resolution", "Fitness"]] + [[lbl.split(". ")[0], "64×64" if "64" in lbl else "28×28",
@@ -232,7 +218,7 @@ rows = [["Experiment", "Resolution", "Fitness"]] + [[lbl.split(". ")[0], "64×64
 table(s, 0.6, 4.0, 8.0, rows, [1.6, 1.5, 4.9], size=13)
 box(s, 9.0, 4.0, 3.7, 2.45, fill=PALE)
 text(s, 9.25, 4.15, 3.3, 2.2, [[("Statistics", {"bold": True, "color": NAVY, "size": 17})],
-                               "Mann–Whitney (independent)", "Wilcoxon (paired by seed)",
+                               "Mann–Whitney (GA vs random)", "Wilcoxon (paired by seed)",
                                "Holm correction, 6 tests/experiment", "effect size r", "bootstrap CI for AUC"], size=14, spacing=3)
 
 # 6. Search: GA beats random
@@ -253,8 +239,8 @@ title(s, "On test, the differences between architectures are small", "Test AUC, 
 picture(s, "figures_runs/experiments_overview.png", 0.5, 1.65, w=8.6)
 bullets(s, 9.4, 1.9, 3.4, 4.8, [
     "A single GA model does not significantly beat random search on test (difference ≤ 0.004)",
-    "Repeated selection on 524 validation images leads to selection overfitting",
-    [("The GA ensemble ", {"bold": True}), ("is the best in 4 of 5 experiments", {})]], size=15)
+    "The winner's score is too optimistic (selection overfitting), but almost equally for both methods",
+    [("The GA ensemble ", {"bold": True}), ("has the highest mean in 4 of 5 experiments, but does not differ significantly from the random ensemble (Holm p ≥ 0.21)", {})]], size=15)
 
 # 8. Statistical tests table
 s = new(8)
@@ -277,7 +263,7 @@ for i, (f, lbl) in enumerate(EXP, start=1):
     rows.append(row)
 table(s, 0.6, 1.8, 12.1, rows, [2.6, 1.9, 1.9, 1.9, 1.9, 1.9], size=14, bold_cells=bold)
 text(s, 0.6, 5.0, 12.1, 1.5, [[("Reading: ", {"bold": True, "color": NAVY}),
-                              ("the GA optimizes better (column 1). On test, a single GA model beats the hand-made network only with the size penalty; "
+                              ("the GA optimizes better (column 1). On test AUC, a single GA model beats the hand-made network only with the size penalty; "
                                "the GA ensemble beats it everywhere, with a very large effect (r = 0.85–0.98).", {})]], size=16)
 
 # 9. Size penalty
@@ -287,7 +273,7 @@ picture(s, "figures_size/params_vs_auc.png", 0.5, 1.65, w=7.2)
 stat(s, 8.2, 1.75, 4.5, "59 k", "parameters (median), against 266 k without the penalty")
 stat(s, 8.2, 3.45, 4.5, "27 / 30", "runs in which the GA network is smaller than the hand-made network (220 k)", color=TEAL)
 text(s, 8.2, 5.2, 4.5, 1.5, [[("No loss: ", {"bold": True}),
-                             (f"test AUC {m('results_size', 'ga'):.4f}, the smallest variance and the only experiment in which "
+                             (f"test AUC {m('results_size', 'ga'):.4f}, the smallest standard deviation of a single GA model (0.0045) and the only experiment in which "
                               "a single GA model beats the hand-made network (Holm p = 0.002).", {})]], size=14)
 
 # 10. Ensembles + threshold
@@ -295,11 +281,11 @@ s = new(10)
 title(s, "Ensembles and the decision threshold", "Ensemble = mean probability of the best 5 distinct architectures")
 picture(s, "figures_size/test_auc_boxplot.png", 0.5, 1.65, w=7.4)
 e = CMP["results_size"]["methods"]["ga_ens"]
-stat(s, 8.3, 1.75, 4.4, f"{e['auc_mean']:.4f}", "test AUC, GA ensemble of exp. 4 (the best model)")
+stat(s, 8.3, 1.75, 4.4, f"{e['auc_mean']:.4f}", "test AUC, GA ensemble of exp. 4 (the highest mean)")
 stat(s, 8.3, 3.45, 4.4, f"{e['bal_acc_05']:.3f} → {e['bal_acc_youden']:.3f}",
      "balanced accuracy: threshold 0.5 → Youden threshold chosen on validation", color=TEAL)
-text(s, 8.3, 5.2, 4.4, 1.5, "At 0.5, sensitivity is ~0.99 but specificity only ~0.66: the test set has more normal cases "
-                            "than validation. The Youden threshold balances the errors.", size=14)
+text(s, 8.3, 5.2, 4.4, 1.5, "At 0.5, sensitivity is ~0.99 but specificity only ~0.66: the normal X-rays of the test set score higher "
+                            "than those of validation. The Youden threshold balances the errors.", size=14)
 
 # 11. 64x64
 s = new(11)
@@ -313,10 +299,10 @@ for k, lbl in names.items():
                  f"{r['p']:.4f}" if r["p"] < 0.01 else f"{r['p']:.3f}"])
 table(s, 0.6, 1.85, 7.6, rows, [2.4, 1.3, 1.3, 1.3, 1.3], size=14)
 bullets(s, 8.7, 1.9, 4.1, 4.6, [
-    "Every method is slightly weaker; for the ensembles the difference is significant",
-    "3 epochs in the fitness are too few for the larger networks",
+    "Every method is slightly weaker; for the ensembles the difference is significant (after Holm)",
+    "3 epochs in the fitness may be too few for the larger networks",
     "Same number of training images, larger models",
-    [("Cost: ", {"bold": True}), ("~8 times more time per run (42 against 5.4 minutes)", {})]], size=15)
+    [("Cost: ", {"bold": True}), ("~7 times more time per run (42 against ~6 minutes)", {})]], size=15)
 
 # 12. Number of runs
 s = new(12)
@@ -324,11 +310,11 @@ title(s, "How many runs are needed?", "Power estimated by bootstrap (2000 resamp
 picture(s, "figures_runs/power_vs_runs.png", 0.4, 1.6, w=12.5)
 text(s, 0.6, 4.25, 12.1, 2.6, [
     [("Efficient number of runs: ", {"bold": True, "color": NAVY}),
-     ("25 / 23 / 15 / 19 / 26 for exp. 1–5; the 30 runs cover all of them.", {})],
+     ("25 / 23 / 15 / 19 / 26 for exp. 1–5, for the 15 of 25 comparisons that 30 runs can detect without the Holm correction.", {})],
     [("GA ensemble vs hand-made: ", {"bold": True}), ("7–10 runs.  ", {}),
      ("GA vs random in the search: ", {"bold": True}), ("14–25 runs.", {})],
-    [("Differences below 0.004 AUC ", {"bold": True}),
-     ("(GA vs random on test) would need 62–3271 runs: they have no practical importance.", {})]],
+    [("GA vs random on test ", {"bold": True}),
+     ("(at most 0.004 AUC) would need 62–3271 runs.", {})]],
     size=15, spacing=10)
 
 # 13. Grad-CAM
@@ -349,9 +335,9 @@ s = new(dark=True)
 text(s, 0.9, 0.6, 11.5, 0.9, "Conclusions", size=36, color=WHITE, font=HEAD, bold=True)
 concl = ["The GA is a better optimizer than random search at an equal budget (all 5 experiments)",
          "On test, the architecture matters little: every method reaches AUC ≈ 0.96",
-         f"Best model: ensemble of the best 5 GA architectures, AUC {e['auc_mean']:.4f}, balanced accuracy {e['bal_acc_youden']:.3f}",
+         f"Highest mean AUC: the ensemble of the best 5 GA architectures, {e['auc_mean']:.4f} (balanced accuracy {e['bal_acc_youden']:.3f})",
          "The size penalty gives networks ~4.5 times smaller, with no loss of performance",
-         "64×64 brings no gain; the threshold chosen on validation adds 1–4 points of balanced accuracy"]
+         "64×64 brings no gain; the validation threshold adds on average 1–4 points of balanced accuracy (28×28)"]
 for i, c in enumerate(concl):
     y = 1.75 + i * 0.95
     box(s, 0.9, y, 0.55, 0.55, fill=CORAL, shape=MSO_SHAPE.OVAL)

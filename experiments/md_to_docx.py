@@ -1,10 +1,9 @@
 """Convert the report (a simple Markdown subset) to Word.
 
-    python experiments/md_to_docx.py RAPORT.md RAPORT.docx
+    python experiments/md_to_docx.py REPORT.md REPORT.docx
 
 Supported: # / ## / ### headings, paragraphs, **bold**, *italic*, `code`, bullet and
-numbered lists, pipe tables, images on their own line (![caption](path)), "> " notes,
-"---" rules and $$...$$ display formulas (written as plain centred text).
+numbered lists, pipe tables, images on their own line (![caption](path)) and "---" rules.
 """
 import re
 import sys
@@ -104,11 +103,6 @@ def convert(src, dst):
             while i < len(lines) and lines[i].startswith("|"):
                 rows.append(lines[i]); i += 1
             add_table(doc, rows); continue
-        if line.startswith("$$"):
-            formula = line.strip("$ ")
-            par = doc.add_paragraph(); par.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            run = par.add_run(formula); run.italic = True; run.font.name = "Cambria Math"
-            i += 1; continue
         m = re.match(r"!\[(.*)\]\((.+)\)", line)
         if m:
             par = doc.add_paragraph(); par.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -131,10 +125,6 @@ def convert(src, dst):
             i += 1; continue
         if line.strip() == "---":
             add_rule(doc); i += 1; continue
-        if line.startswith("> "):
-            par = doc.add_paragraph(); par.paragraph_format.left_indent = Cm(0.8)
-            add_inline(par, line[2:]); par.runs and setattr(par.runs[0].font, "italic", True)
-            i += 1; continue
         m = re.match(r"^(\s*)([-*]|\d+\.)\s+(.*)", line)
         if m:
             indent, mark, text = m.groups()
@@ -150,7 +140,7 @@ def convert(src, dst):
         # paragraph: join following non-empty, non-special lines
         text = line
         i += 1
-        while i < len(lines) and lines[i].strip() and not re.match(r"^(#|\||!\[|>|---|\$\$|\s*([-*]|\d+\.)\s)", lines[i]):
+        while i < len(lines) and lines[i].strip() and not re.match(r"^(#|\||!\[|---|\s*([-*]|\d+\.)\s)", lines[i]):
             text += " " + lines[i].strip(); i += 1
         par = doc.add_paragraph()
         if text.startswith(("*Figura", "*Tabelul", "*Figure", "*Table")):
@@ -160,7 +150,7 @@ def convert(src, dst):
         else:
             par.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
             add_inline(par, text)
-            par.paragraph_format.keep_with_next = text.endswith(":")  # an intro line stays with its table or list
+            par.paragraph_format.keep_with_next = text.rstrip("*").endswith(":")  # an intro line stays with its table or list
     doc.core_properties.title = re.sub(r"[*_`]", "", next(l[2:] for l in lines if l.startswith("# ")))
     doc.core_properties.author = ""
     doc.save(dst)

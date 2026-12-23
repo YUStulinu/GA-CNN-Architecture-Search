@@ -1,7 +1,7 @@
 # Full experimental campaign: 5 experiments x 30 seeds (seeds 0-29), then the figures.
 # Every step can be stopped and restarted: seeds that are done are skipped.
 # Run from the project folder:  powershell -ExecutionPolicy Bypass -File experiments\run_campaign.ps1
-# Total time on an RTX 2060: about 22 hours.
+# Total time on an RTX 2060: about 2 days.
 
 # Not "Stop": Windows PowerShell would treat any line Python prints on stderr (warnings) as fatal.
 $ErrorActionPreference = "Continue"

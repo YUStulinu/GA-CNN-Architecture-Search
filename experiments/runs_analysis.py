@@ -27,6 +27,7 @@ from scipy import stats as st  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from compare_experiments import COLORS, METHODS, NAMES, half_width, load  # noqa: E402
 from src import stats  # noqa: E402
 
 EXPERIMENTS = {  # folder -> label used in the report
@@ -36,24 +37,8 @@ EXPERIMENTS = {  # folder -> label used in the report
     "results_size": "Exp. 4: log-loss + size",
     "results_size64": "Exp. 5: log-loss + size, 64x64",
 }
-METHODS = ("ga", "random", "handmade", "ga_ens", "random_ens")
-NAMES = {"ga": "GA", "random": "Random search", "handmade": "Hand-made", "ga_ens": "GA ensemble",
-         "random_ens": "Random ensemble"}
-COLORS = {"ga": "#2a6fdb", "random": "#d9822b", "handmade": "#6b6b6b", "ga_ens": "#0b3d91",
-          "random_ens": "#8a4b0f"}
 PRECISION_TARGETS = (0.005, 0.002, 0.001)  # +/- AUC of the 95% CI of the mean
 N_SUB = 2000
-
-
-def load(folder):
-    runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / folder).glob("seed_*.json"))]
-    runs = [r for r in runs if all(m in r["final"] for m in METHODS)]
-    return sorted(runs, key=lambda r: r["seed"])
-
-
-def half_width(v):
-    v = np.asarray(v)
-    return float(st.t.ppf(0.975, len(v) - 1) * v.std(ddof=1) / math.sqrt(len(v)))
 
 
 def runs_for_precision(sd, target):
@@ -141,7 +126,7 @@ def analyse(folder, runs, rng):
 def plot(results, figdir):
     figdir.mkdir(exist_ok=True)
     folders = list(results)
-    # 1. CI half-width vs n, per experiment (GA, GA ensemble, hand-made)
+    # 1. CI half-width vs n, per experiment (GA, random search, GA ensemble, hand-made)
     fig, axes = plt.subplots(1, len(folders), figsize=(4 * len(folders), 3.6), sharey=True, squeeze=False)
     for ax, f in zip(axes[0], folders):
         for m in ("ga", "random", "ga_ens", "handmade"):
@@ -192,7 +177,7 @@ def main():
     out_dir.mkdir(exist_ok=True)
     (out_dir / "runs_analysis.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
     plot(results, ROOT / "figures_runs")
-    for f, r in results.items():
+    for r in results.values():
         print(f"\n== {r['label']} ({r['n_runs']} runs)")
         for m, d in r["methods"].items():
             print(f"  {m:10s} mean={d['mean']:.4f} sd={d['sd']:.4f} +/-{d['ci95_half_width']:.4f}  "

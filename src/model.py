@@ -1,8 +1,9 @@
 """Builds a CNN from an architecture dict produced by genome.decode."""
 import torch.nn as nn
 
-def build_cnn(arch, in_channels=1, img_size=28):
-    layers, c, size = [], in_channels, img_size
+
+def build_cnn(arch, img_size=28):
+    layers, c, size = [], 1, img_size  # c = 1: grayscale input
     for b in arch["blocks"]:
         k = b["kernel"]
         layers += [nn.Conv2d(c, b["filters"], k, padding=k // 2),
@@ -14,7 +15,7 @@ def build_cnn(arch, in_channels=1, img_size=28):
     layers += [nn.Flatten(),
                nn.Linear(c * size * size, arch["dense"]), nn.ReLU(),
                nn.Dropout(arch["dropout"]),
-               nn.Linear(arch["dense"], 1)]  # one logit: P(pneumonia)
+               nn.Linear(arch["dense"], 1)]  # one logit; P(pneumonia) = sigmoid(logit)
     return nn.Sequential(*layers)
 
 

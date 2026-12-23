@@ -29,7 +29,7 @@
             "console": "integratedTerminal"
         },
         {
-            "name": "2c. Exp. 3: log-loss + 3-fold CV (30 seeds, ~8 h)",
+            "name": "2c. Exp. 3: log-loss + 3-fold CV (30 seeds, ~9 h)",
             "type": "debugpy",
             "request": "launch",
             "program": "${workspaceFolder}/experiments/run_all.py",
@@ -47,7 +47,7 @@
             "console": "integratedTerminal"
         },
         {
-            "name": "2e. Exp. 5: as exp. 4 at 64x64 (30 seeds, ~21 h)",
+            "name": "2e. Exp. 5: as exp. 4 at 64x64 (30 seeds, ~31 h)",
             "type": "debugpy",
             "request": "launch",
             "program": "${workspaceFolder}/experiments/run_all.py",
@@ -99,7 +99,7 @@
             "console": "integratedTerminal"
         },
         {
-            "name": "7. Number-of-runs analysis (~30 min)",
+            "name": "7. Number-of-runs analysis (~45 min)",
             "type": "debugpy",
             "request": "launch",
             "program": "${workspaceFolder}/experiments/runs_analysis.py",

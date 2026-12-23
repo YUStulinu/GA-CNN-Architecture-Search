@@ -12,7 +12,7 @@ def describe(values):
 
 
 def mann_whitney(a, b):
-    """Two independent samples (e.g. GA runs vs random-search runs), two-sided.
+    """Two samples compared without pairing (GA runs vs random-search runs), two-sided.
 
     Effect size: rank-biserial correlation r = 2U/(n1*n2) - 1 in [-1, 1]
     (equal to Cliff's delta; > 0 means `a` tends to be larger).

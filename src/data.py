@@ -5,7 +5,6 @@ batch by slicing tensors instead of using a DataLoader.
 """
 from pathlib import Path
 
-import numpy as np
 import torch
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -25,17 +24,3 @@ def load_pneumonia(device, size=28):
     # Normalise with train statistics only, so val/test leak nothing into training.
     mean, std = out["train"][0].mean(), out["train"][0].std()
     return {s: (((x - mean) / std).to(device), y.to(device)) for s, (x, y) in out.items()}
-
-
-def subset(x, y, fraction, seed):
-    """Stratified random subset, used to make fitness evaluation cheaper."""
-    if fraction >= 1.0:
-        return x, y
-    rng = np.random.default_rng(seed)
-    labels = y.cpu().numpy()
-    idx = np.concatenate([
-        rng.choice(np.flatnonzero(labels == c), int(round((labels == c).sum() * fraction)), replace=False)
-        for c in (0, 1)
-    ])
-    idx = torch.tensor(np.sort(idx), device=x.device)
-    return x[idx], y[idx]

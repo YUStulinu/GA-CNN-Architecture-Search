@@ -12,11 +12,10 @@ For each seed:
 Results go to results/seed_<n>.json; the summary over seeds to results/summary.json.
 
 Run from the project folder:
-    python experiments/run_all.py            # full run (10 seeds, takes hours)
-    python experiments/run_all.py --quick    # smoke test, a few minutes
+    python experiments/run_all.py            # exp. 1, seeds 0-9: about 1 hour (everything: run_campaign.ps1)
+    python experiments/run_all.py --quick    # smoke test, about 1 minute
 
-Seeds that are already done are skipped; seeds saved by an older version of this
-script (without ensembles / tuned threshold) only get their final models recomputed.
+Seeds that are already done are skipped.
 """
 import argparse
 import json
@@ -32,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from src import stats  # noqa: E402
-from src.data import load_pneumonia, subset  # noqa: E402
+from src.data import load_pneumonia  # noqa: E402
 from src.ga import CachedEvaluator, random_search, run_ga  # noqa: E402
 from src.genome import HANDMADE, decode, describe  # noqa: E402
 from src.model import count_params  # noqa: E402
@@ -41,40 +40,40 @@ from src.train import (fitness, fitness_cv, metrics, predict_proba, train_model,
 
 RESULTS = ROOT / "results"
 METHODS = ("ga", "random", "handmade", "ga_ens", "random_ens")
-# Settings that define an experiment: adding seeds to a results folder must not change them.
-SEARCH_KEYS = {"size": 28, "pop": 20, "gens": 15, "pc": 0.8, "pm": None, "k": 3, "elite": 2, "stall": 5,
-               "search_epochs": 3, "fit_fraction": 1.0, "size_penalty": 0.0, "fitness": "auc", "cv_folds": 0}
+# Default settings of an experiment. Adding seeds to a results folder must not change them.
+SETTINGS = {"size": 28, "pop": 20, "gens": 15, "pc": 0.8, "pm": None, "k": 3, "elite": 2, "stall": 5,
+            "search_epochs": 3, "size_penalty": 0.0, "fitness": "auc", "cv_folds": 0,
+            "ensemble": 5, "final_epochs": 30, "patience": 5}
 
 
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--seeds", type=int, nargs="+", default=list(range(10)))
-    p.add_argument("--size", type=int, default=28, choices=(28, 64), help="image resolution")
-    p.add_argument("--pop", type=int, default=20, help="population size")
-    p.add_argument("--gens", type=int, default=15, help="max generations")
-    p.add_argument("--pc", type=float, default=0.8, help="crossover probability")
-    p.add_argument("--pm", type=float, default=None, help="per-gene mutation probability (default 1/L)")
-    p.add_argument("--k", type=int, default=3, help="tournament size")
-    p.add_argument("--elite", type=int, default=2)
-    p.add_argument("--stall", type=int, default=5, help="stop after this many generations without improvement")
-    p.add_argument("--search-epochs", type=int, default=3, help="epochs per fitness evaluation")
-    p.add_argument("--fit-fraction", type=float, default=1.0, help="fraction of train set used inside fitness")
-    p.add_argument("--size-penalty", type=float, default=0.0, help="lambda in score - lambda*log10(params)")
-    p.add_argument("--fitness", choices=("auc", "logloss"), default="auc",
-                   help="validation AUC, or minus validation log-loss")
-    p.add_argument("--cv-folds", type=int, default=0,
+    p.add_argument("--size", type=int, choices=(28, 64), help="image resolution")
+    p.add_argument("--pop", type=int, help="population size")
+    p.add_argument("--gens", type=int, help="max generations")
+    p.add_argument("--pc", type=float, help="crossover probability")
+    p.add_argument("--pm", type=float, help="per-gene mutation probability (default 1/L)")
+    p.add_argument("--k", type=int, help="tournament size")
+    p.add_argument("--elite", type=int)
+    p.add_argument("--stall", type=int, help="stop after this many generations without improvement")
+    p.add_argument("--search-epochs", type=int, help="epochs per fitness evaluation")
+    p.add_argument("--size-penalty", type=float, help="lambda in score - lambda*log10(params)")
+    p.add_argument("--fitness", choices=("auc", "logloss"), help="validation AUC, or minus validation log-loss")
+    p.add_argument("--cv-folds", type=int,
                    help="if >1, fitness = mean over stratified k-fold CV on the train set (val left untouched)")
-    p.add_argument("--ensemble", type=int, default=5, help="architectures in the top-K ensembles")
+    p.add_argument("--ensemble", type=int, help="architectures in the top-K ensembles")
     p.add_argument("--tag", default="", help="write to results_<tag>/ instead of results/")
-    p.add_argument("--final-epochs", type=int, default=30)
-    p.add_argument("--patience", type=int, default=5)
+    p.add_argument("--final-epochs", type=int)
+    p.add_argument("--patience", type=int)
     p.add_argument("--quick", action="store_true", help="tiny budget to check that everything runs")
     p.add_argument("--force", action="store_true", help="recompute seeds that already have results")
+    p.set_defaults(**SETTINGS)
     a = p.parse_args()
     if a.quick:
         a.seeds, a.pop, a.gens, a.stall = a.seeds[:2], 6, 2, 99
-        a.search_epochs, a.fit_fraction, a.final_epochs, a.patience = 1, 0.3, 3, 2
-        a.ensemble = 3
+        a.search_epochs, a.final_epochs, a.patience = 1, 3, 2
+        a.ensemble, a.force = 3, True  # a smoke test that skips finished seeds would test nothing
     return a
 
 
@@ -130,13 +129,12 @@ def save(out, probas, y_test):
 def run_seed(seed, data, args, device):
     t0 = time.time()
     train, val = data["train"], data["val"]
-    train_fit = subset(*train, args.fit_fraction, seed)
 
     def fitness_fn(arch):  # same seed for every evaluation inside a run: a fair comparison
         if args.cv_folds > 1:
-            return fitness_cv(arch, train_fit, args.cv_folds, args.search_epochs, seed,
+            return fitness_cv(arch, train, args.cv_folds, args.search_epochs, seed,
                               args.size_penalty, args.fitness)
-        return fitness(arch, train_fit, val, args.search_epochs, seed, args.size_penalty, args.fitness)
+        return fitness(arch, train, val, args.search_epochs, seed, args.size_penalty, args.fitness)
 
     print(f"[seed {seed}] genetic algorithm")
     ga_eval = CachedEvaluator(fitness_fn)
@@ -156,28 +154,8 @@ def run_seed(seed, data, args, device):
     save(out, probas, y_test)
 
 
-def refinalize(out, path, data, args):
-    """Recompute only the final models of a seed saved by the older script version.
-
-    Training is deterministic, so the single models must reproduce the old test AUC.
-    """
-    seed, old = out["seed"], out["final"]
-    t0 = time.time()
-    print(f"[seed {seed}] recomputing final models (ensembles, tuned threshold)")
-    final, probas, y_test = finalize(seed, old["ga"]["arch"], old["random"]["arch"], out["ga_records"],
-                                     out["random_records"], data, args.final_epochs, args.patience, args.ensemble)
-    for m in ("ga", "random", "handmade"):
-        d = abs(final[m]["test"]["auc"] - old[m]["test"]["auc"])
-        if d > 1e-6:
-            print(f"  WARNING: {m} test AUC changed by {d:.2e} on retraining")
-    out["final"] = final
-    out["finalize_seconds"] = time.time() - t0
-    out["args"]["ensemble"] = args.ensemble
-    save(out, probas, y_test)
-
-
 def check_same_experiment(saved_args, args, path):
-    for key, default in SEARCH_KEYS.items():
+    for key, default in SETTINGS.items():
         old, new = saved_args.get(key, default), getattr(args, key)
         if old != new:
             raise SystemExit(f"{path}: saved with {key}={old!r}, this run has {key}={new!r}. "
@@ -186,9 +164,6 @@ def check_same_experiment(saved_args, args, path):
 
 def summarise():
     runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(RESULTS.glob("seed_*.json"))]
-    runs = [r for r in runs if all(m in r["final"] for m in METHODS)]
-    if not runs:
-        return
     auc = {m: [r["final"][m]["test"]["auc"] for r in runs] for m in METHODS}
     search_best = {m: [max(rec["fitness"] for rec in r[f"{m}_records"]) for r in runs] for m in ("ga", "random")}
     tests = {
@@ -237,18 +212,15 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"device: {device}, image size: {args.size}")
     RESULTS.mkdir(exist_ok=True)
+    if not args.quick:  # checked for every finished seed, also when only new seeds are added
+        for path in RESULTS.glob("seed_*.json"):
+            check_same_experiment(json.loads(path.read_text(encoding="utf-8"))["args"], args, path)
     data = load_pneumonia(device, args.size)
     for seed in args.seeds:
-        path = RESULTS / f"seed_{seed}.json"
-        if path.exists() and not args.force:
-            saved = json.loads(path.read_text(encoding="utf-8"))
-            check_same_experiment(saved["args"], args, path)
-            if all(m in saved["final"] for m in METHODS):
-                print(f"[seed {seed}] already done, skipping (use --force to recompute)")
-            else:
-                refinalize(saved, path, data, args)
-            continue
-        run_seed(seed, data, args, device)
+        if (RESULTS / f"seed_{seed}.json").exists() and not args.force:
+            print(f"[seed {seed}] already done, skipping (use --force to recompute)")
+        else:
+            run_seed(seed, data, args, device)
     summarise()
 
 

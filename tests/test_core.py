@@ -115,3 +115,79 @@ def test_bootstrap_ci_contains_point_estimate():
     lo, hi = bootstrap_auc_ci(y, p, n_boot=300)
     from sklearn.metrics import roc_auc_score
     assert lo <= roc_auc_score(y, p) <= hi
+
+
+def test_searches_return_their_best_and_the_ga_stops_on_stagnation():
+    def score(arch):  # any cheap score of the architecture
+        return {"fitness": sum(b["filters"] * b["kernel"] for b in arch["blocks"]) * arch["dropout"] + arch["dense"]}
+
+    ga, rs = CachedEvaluator(score), CachedEvaluator(score)
+    best_ga, history = run_ga(ga, np.random.default_rng(0), log=lambda *_: None)
+    best_rs = random_search(rs, np.random.default_rng(1), ga.n_evals, log=lambda *_: None)
+    for ev, best in ((ga, best_ga), (rs, best_rs)):
+        assert ev(best) == max(r["fitness"] for r in ev.records)
+        assert len({phenotype_key(r["genome"]) for r in ev.records}) == ev.n_evals  # one training per architecture
+    bests = [h["best"] for h in history]
+    assert bests == sorted(bests)  # elitism: the best never gets worse
+    _, history = run_ga(CachedEvaluator(lambda arch: {"fitness": 1.0}), np.random.default_rng(0), stall=3,
+                        log=lambda *_: None)
+    assert len(history) == 4  # generation 0 + 3 generations without improvement
+    no_elite = CachedEvaluator(score)  # without elitism the last population can miss the best (it does for this seed)
+    best, _ = run_ga(no_elite, np.random.default_rng(3), elite=0, log=lambda *_: None)
+    assert no_elite(best) == max(r["fitness"] for r in no_elite.records)
+    child, _ = uniform_crossover(np.zeros(GENOME_LEN), np.ones(GENOME_LEN), np.random.default_rng(0))
+    assert 0 < child.sum() < GENOME_LEN  # genes from both parents
+
+
+def test_fitness_formula_metrics_and_early_stopping(monkeypatch):
+    from sklearn.metrics import roc_auc_score
+    from src.train import _fitness_result, metrics, predict_proba, train_model
+    # score - lambda * log10(parameters); the log-loss enters with a minus sign
+    assert np.isclose(_fitness_result(0.9, 0.2, 1000, 0.01, "auc")["fitness"], 0.9 - 0.03)
+    assert np.isclose(_fitness_result(0.9, 0.2, 1000, 0.01, "logloss")["fitness"], -0.2 - 0.03)
+    m = metrics([0, 0, 0, 1, 1], np.array([0.1, 0.2, 0.5, 0.9, 0.4]))  # a probability of 0.5 counts as pneumonia
+    assert np.isclose(m["sensitivity"], 1 / 2) and np.isclose(m["specificity"], 2 / 3)
+    # the returned AUC belongs to the returned weights: best epoch with patience, last epoch without
+    x, y = torch.randn(96, 1, 28, 28, generator=torch.Generator().manual_seed(0)), torch.arange(96) % 2.0
+    arch = decode(np.zeros(GENOME_LEN, dtype=int))  # the smallest network
+    for patience in (4, None):
+        model, auc = train_model(arch, (x[:64], y[:64]), (x[64:], y[64:]), epochs=4, seed=0, patience=patience)
+        assert roc_auc_score(y[64:], predict_proba(model, x[64:])) == auc
+    aucs = iter([0.6, 0.8, 0.7, 0.8, 0.75, 0.9])  # best at epoch 2, then 3 epochs without improvement
+    monkeypatch.setattr("src.train.roc_auc_score", lambda *_: next(aucs))
+    _, auc = train_model(arch, (x[:64], y[:64]), (x[64:], y[64:]), epochs=6, seed=0, patience=3)
+    assert auc == 0.8 and next(aucs) == 0.9  # stopped after epoch 5: epoch 6 never ran
+
+
+def test_one_run_follows_the_protocol(tmp_path, monkeypatch):
+    """Equal budgets, top-5 distinct ensembles, threshold from validation. Training is replaced by fixed predictions."""
+    import json
+    from zlib import crc32
+    from experiments import run_all
+    from src.genome import describe
+    from src.train import youden_threshold
+
+    def preds(arch):  # row 0: validation, row 1: test
+        return np.random.default_rng(crc32(describe(arch).encode())).random((2, 40))
+
+    y = np.random.default_rng(0).integers(0, 2, (2, 40))
+    data = {"train": (None, None), "val": (0, torch.tensor(y[0])), "test": (1, torch.tensor(y[1]))}
+    monkeypatch.setattr(run_all, "RESULTS", tmp_path)
+    monkeypatch.setattr(run_all, "fitness", lambda arch, *a: {"fitness": preds(arch)[0, 0]})
+    monkeypatch.setattr(run_all, "train_model", lambda arch, *a, **k: (arch, None))
+    monkeypatch.setattr(run_all, "predict_proba", lambda arch, split: preds(arch)[split])
+    monkeypatch.setattr(run_all, "count_params", lambda arch: 1)
+    monkeypatch.setattr(run_all.stats, "bootstrap_auc_ci", lambda *a, **k: (0.0, 1.0))  # slow, tested above
+    monkeypatch.setattr(sys, "argv", ["run_all.py", "--gens", "3"])
+    run_all.run_seed(0, data, run_all.parse_args(), "cpu")
+
+    out = json.loads((tmp_path / "seed_0.json").read_text(encoding="utf-8"))
+    assert len(out["ga_records"]) == len(out["random_records"])
+    for m in ("ga", "random"):
+        top5 = [r["arch"] for r in sorted(out[f"{m}_records"], key=lambda r: -r["fitness"])[:5]]
+        ens = out["final"][f"{m}_ens"]
+        assert out["final"][m]["arch"] == top5[0] and ens["archs"] == top5
+        p_val, p_test = np.mean([preds(a) for a in top5], axis=0)
+        assert np.isclose(ens["threshold"], youden_threshold(y[0], p_val))
+        assert not np.isclose(ens["threshold"], youden_threshold(y[1], p_test))  # test labels play no part
+        assert np.allclose(np.load(tmp_path / "test_proba_seed_0.npz")[f"{m}_ens"], p_test)

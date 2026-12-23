@@ -39,17 +39,21 @@ TESTS = ("ga_vs_random_search_fitness_mannwhitney", "ga_vs_random_test_auc_mannw
 
 def load(folder):
     runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / folder).glob("seed_*.json"))]
-    return sorted((r for r in runs if all(m in r["final"] for m in METHODS)), key=lambda r: r["seed"])
+    return sorted(runs, key=lambda r: r["seed"])
+
+
+def half_width(v):
+    """Half-width of the 95% t confidence interval of the mean."""
+    v = np.asarray(v)
+    return float(st.t.ppf(0.975, len(v) - 1) * v.std(ddof=1) / math.sqrt(len(v)))
 
 
 def ci(v):
-    v = np.asarray(v)
-    h = st.t.ppf(0.975, len(v) - 1) * v.std(ddof=1) / math.sqrt(len(v))
-    return float(v.mean() - h), float(v.mean() + h)
+    return float(np.mean(v) - half_width(v)), float(np.mean(v) + half_width(v))
 
 
 def main():
-    data, table = {}, {}
+    table = {}
     for folder, label in EXPERIMENTS.items():
         runs = load(folder)
         if len(runs) < 2:
@@ -67,9 +71,8 @@ def main():
                 "f1_youden": float(np.mean([r["final"][m]["test_youden"]["f1"] for r in runs])),
                 "params_median": float(np.median([r["final"][m]["params"] for r in runs])),
             }
-        data[folder] = {m: [r["final"][m]["test"]["auc"] for r in runs] for m in METHODS}
         table[folder] = {"label": label, "n_runs": len(runs), "methods": rows,
-                         "tests": {k: summary.get(k) for k in TESTS},
+                         "tests": {k: summary[k] for k in TESTS},
                          "minutes_per_run": float(np.mean([r["seconds"] for r in runs]) / 60),
                          "ga_wins_vs_random": int(sum(r["final"]["ga"]["test"]["auc"] > r["final"]["random"]["test"]["auc"]
                                                       for r in runs)),
@@ -78,7 +81,7 @@ def main():
 
     # Resolution: the same experiment at 28x28 and 64x64 (same seeds -> paired)
     extra = {}
-    if "results_size" in data and "results_size64" in data:
+    if "results_size" in table and "results_size64" in table:
         a, b = load("results_size"), load("results_size64")
         common = sorted({r["seed"] for r in a} & {r["seed"] for r in b})
         pa = {r["seed"]: r for r in a}; pb = {r["seed"]: r for r in b}
@@ -95,36 +98,36 @@ def main():
     md = ["## Test AUC (mean ± SD over runs; 95% CI of the mean)", "",
           "| Experiment | runs | " + " | ".join(NAMES[m] for m in METHODS) + " |",
           "|---|---|" + "---|" * len(METHODS)]
-    for f, t in table.items():
+    for t in table.values():
         cells = [f"{t['methods'][m]['auc_mean']:.4f} ± {t['methods'][m]['auc_sd']:.4f}<br>"
                  f"[{t['methods'][m]['auc_ci95'][0]:.4f}, {t['methods'][m]['auc_ci95'][1]:.4f}]" for m in METHODS]
         md.append(f"| {t['label']} | {t['n_runs']} | " + " | ".join(cells) + " |")
     md += ["", "## Balanced accuracy on test: threshold 0.5 → threshold chosen on validation (Youden)", "",
            "| Experiment | " + " | ".join(NAMES[m] for m in METHODS) + " |", "|---|" + "---|" * len(METHODS)]
-    for f, t in table.items():
+    for t in table.values():
         md.append(f"| {t['label']} | " + " | ".join(
             f"{t['methods'][m]['bal_acc_05']:.3f} → {t['methods'][m]['bal_acc_youden']:.3f}" for m in METHODS) + " |")
     md += ["", "## Sensitivity / specificity on test at the Youden threshold", "",
            "| Experiment | " + " | ".join(NAMES[m] for m in METHODS) + " |", "|---|" + "---|" * len(METHODS)]
-    for f, t in table.items():
+    for t in table.values():
         md.append(f"| {t['label']} | " + " | ".join(
             f"{t['methods'][m]['sens_youden']:.3f} / {t['methods'][m]['spec_youden']:.3f}" for m in METHODS) + " |")
     md += ["", "## Median number of parameters", "",
            "| Experiment | " + " | ".join(NAMES[m] for m in METHODS) + " |", "|---|" + "---|" * len(METHODS)]
-    for f, t in table.items():
+    for t in table.values():
         md.append(f"| {t['label']} | " + " | ".join(f"{t['methods'][m]['params_median'] / 1000:.0f}k"
                                                      for m in METHODS) + " |")
     md += ["", "## Statistical tests (p; Holm-adjusted p; effect size r)", "",
            "| Experiment | " + " | ".join(TESTS) + " |", "|---|" + "---|" * len(TESTS)]
-    for f, t in table.items():
+    for t in table.values():
         cells = []
         for k in TESTS:
-            v = t["tests"].get(k)
-            cells.append("—" if not v else f"{v['p']:.3f}; {v.get('p_holm', float('nan')):.3f}; {v['effect_r']:+.2f}")
+            v = t["tests"][k]
+            cells.append(f"{v['p']:.3f}; {v['p_holm']:.3f}; {v['effect_r']:+.2f}")
         md.append(f"| {t['label']} | " + " | ".join(cells) + " |")
     md += ["", "## Search effort", "", "| Experiment | minutes per run | GA generations | trainings per search | "
            "GA beats random search on test |", "|---|---|---|---|---|"]
-    for f, t in table.items():
+    for t in table.values():
         md.append(f"| {t['label']} | {t['minutes_per_run']:.1f} | {t['generations_mean']:.1f} | "
                   f"{t['trainings_mean']:.0f} | {t['ga_wins_vs_random']}/{t['n_runs']} |")
     if extra:

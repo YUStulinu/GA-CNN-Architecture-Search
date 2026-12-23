@@ -73,7 +73,7 @@ def run_ga(evaluate, rng, pop_size=20, generations=15, pc=0.8, pm=None,
     pm = 1.0 / GENOME_LEN if pm is None else pm
     pop = [random_genome(rng) for _ in range(pop_size)]
     fits = [evaluate(g) for g in pop]
-    history, best_so_far, stalled = [], -np.inf, 0
+    history, best, best_so_far, stalled = [], None, -np.inf, 0
 
     for gen in range(generations + 1):
         best_i = int(np.argmax(fits))
@@ -83,7 +83,7 @@ def run_ga(evaluate, rng, pop_size=20, generations=15, pc=0.8, pm=None,
         log(f"  gen {gen:2d}  best={fits[best_i]:.4f}  mean={np.mean(fits):.4f}  "
             f"div={history[-1]['diversity']:.2f}  evals={evaluate.n_evals}")
         if fits[best_i] > best_so_far + 1e-9:
-            best_so_far, stalled = fits[best_i], 0
+            best, best_so_far, stalled = pop[best_i], fits[best_i], 0
         else:
             stalled += 1
         if gen == generations or stalled >= stall:
@@ -99,8 +99,7 @@ def run_ga(evaluate, rng, pop_size=20, generations=15, pc=0.8, pm=None,
         pop = elites + children[:pop_size - elite]
         fits = [evaluate(g) for g in pop]
 
-    best_i = int(np.argmax(fits))
-    return pop[best_i], history
+    return best, history
 
 
 def random_search(evaluate, rng, n_evals, log=print):

@@ -17,7 +17,6 @@ def set_seed(seed):
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
     torch.manual_seed(seed)
-    np.random.seed(seed % 2**32)
 
 
 @torch.no_grad()
@@ -52,7 +51,7 @@ def train_model(arch, train, val, epochs, seed, batch=128, patience=None):
 
     With `patience`, stop early on validation AUC and restore the best weights
     (course 6); without it, train for exactly `epochs` (short GA evaluation).
-    Returns (model, best validation AUC).
+    Returns (model, validation AUC): of the best epoch with `patience`, of the last epoch without.
     """
     set_seed(seed)
     x, y = train
@@ -91,9 +90,9 @@ def train_model(arch, train, val, epochs, seed, batch=128, patience=None):
 def fitness(arch, train, val, epochs, seed, size_penalty=0.0, metric="auc"):
     """GA fitness after a short training, optionally minus a size penalty.
 
-    metric="auc": validation AUC. It saturates near 1 on PneumoniaMNIST, so many
-    networks tie. metric="logloss": minus the validation log-loss, which also
-    rewards well-calibrated, confident predictions and separates networks better.
+    metric="auc": validation AUC, which is already close to 1 on PneumoniaMNIST.
+    metric="logloss": minus the validation log-loss, which also rewards confident
+    correct predictions. Unlike the training loss, it is not class-weighted.
     """
     model, auc = train_model(arch, train, val, epochs, seed)
     loss = float(log_loss(val[1].cpu().numpy(), predict_proba(model, val[0]), labels=[0, 1]))
@@ -104,7 +103,7 @@ def fitness_cv(arch, train, folds, epochs, seed, size_penalty=0.0, metric="loglo
     """Same fitness, averaged over stratified k-fold CV on the training set only.
 
     The official validation set stays untouched, so selection does not overfit
-    those 524 images; it is used only for early stopping in the final retraining.
+    those 524 images; it is used only in the final retraining (early stopping, threshold).
     """
     x, y = train
     labels = y.cpu().numpy()

@@ -15,10 +15,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from sklearn.metrics import confusion_matrix, roc_curve  # noqa: E402
 
+from compare_experiments import COLORS  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS, FIGURES = ROOT / "results", ROOT / "figures"
-COLORS = {"ga": "#2a6fdb", "random": "#d9822b", "handmade": "#6b6b6b", "ga_ens": "#0b3d91",
-          "random_ens": "#8a4b0f"}
 NAMES = {"ga": "Genetic algorithm", "random": "Random search", "handmade": "Hand-made CNN",
          "ga_ens": "GA ensemble", "random_ens": "Random ensemble"}
 FITNESS_LABEL = {"auc": "validation AUC", "logloss": "minus validation log-loss"}
@@ -41,17 +40,16 @@ def best_so_far(records):
 
 
 def main():
-    global RESULTS, FIGURES
     p = argparse.ArgumentParser()
     p.add_argument("--quick", action="store_true", help="use results_quick/")
     p.add_argument("--tag", default="", help="use results_<tag>/ and write figures_<tag>/")
     a = p.parse_args()
     suffix = "_quick" if a.quick else f"_{a.tag}" if a.tag else ""
-    RESULTS, FIGURES = ROOT / f"results{suffix}", ROOT / f"figures{suffix}"
-    runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(RESULTS.glob("seed_*.json"))]
+    results, figures = ROOT / f"results{suffix}", ROOT / f"figures{suffix}"
+    runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(results.glob("seed_*.json"))]
     if not runs:
         raise SystemExit("No results yet: run experiments/run_all.py first.")
-    FIGURES.mkdir(exist_ok=True)
+    figures.mkdir(exist_ok=True)
 
     # 1. Convergence: best and mean fitness per generation (mean +/- std over seeds)
     fig, ax = plt.subplots(figsize=(7, 4))
@@ -63,7 +61,7 @@ def main():
     ax.set(xlabel="generation", ylabel=f"fitness ({FITNESS_LABEL[runs[0]['args'].get('fitness', 'auc')]})",
            title=f"GA convergence ({len(runs)} seeds)")
     ax.legend()
-    fig.tight_layout(); fig.savefig(FIGURES / "convergence.png", dpi=150); plt.close(fig)
+    fig.tight_layout(); fig.savefig(figures / "convergence.png", dpi=150); plt.close(fig)
 
     # 2. GA vs random search at equal budget
     fig, ax = plt.subplots(figsize=(7, 4))
@@ -73,14 +71,14 @@ def main():
     ax.set(xlabel="number of trained networks", ylabel="best fitness so far",
            title="GA vs random search, same budget")
     ax.legend()
-    fig.tight_layout(); fig.savefig(FIGURES / "ga_vs_random.png", dpi=150); plt.close(fig)
+    fig.tight_layout(); fig.savefig(figures / "ga_vs_random.png", dpi=150); plt.close(fig)
 
     # 3. Population diversity
     fig, ax = plt.subplots(figsize=(7, 3.5))
     div = pad([[h["diversity"] for h in r["history"]] for r in runs])
     band(ax, np.arange(div.shape[1]), div, COLORS["ga"], "diversity")
     ax.set(xlabel="generation", ylabel="mean Hamming distance", title="Population diversity")
-    fig.tight_layout(); fig.savefig(FIGURES / "diversity.png", dpi=150); plt.close(fig)
+    fig.tight_layout(); fig.savefig(figures / "diversity.png", dpi=150); plt.close(fig)
 
     # 4. Size vs performance, with the Pareto front of GA individuals
     fig, ax = plt.subplots(figsize=(7, 4.5))
@@ -97,10 +95,10 @@ def main():
     ax.set(xscale="log", xlabel="number of parameters", ylabel="validation AUC",
            title="Network size vs performance")
     ax.legend()
-    fig.tight_layout(); fig.savefig(FIGURES / "params_vs_auc.png", dpi=150); plt.close(fig)
+    fig.tight_layout(); fig.savefig(figures / "params_vs_auc.png", dpi=150); plt.close(fig)
 
     # 5. Test AUC per method over seeds
-    methods = tuple(m for m in NAMES if all(m in r["final"] for r in runs))
+    methods = tuple(NAMES)
     fig, ax = plt.subplots(figsize=(1.6 * len(methods) + 1.5, 4))
     data = [[r["final"][m]["test"]["auc"] for r in runs] for m in methods]
     ax.boxplot(data, tick_labels=[NAMES[m].replace(" ", "\n", 1) for m in methods])
@@ -108,11 +106,11 @@ def main():
         ax.scatter(np.full(len(d), i) + np.random.default_rng(i).uniform(-0.08, 0.08, len(d)), d,
                    color=COLORS[methods[i - 1]], s=18, zorder=3)
     ax.set(ylabel="test AUC", title=f"Final models on the test set ({len(runs)} seeds)")
-    fig.tight_layout(); fig.savefig(FIGURES / "test_auc_boxplot.png", dpi=150); plt.close(fig)
+    fig.tight_layout(); fig.savefig(figures / "test_auc_boxplot.png", dpi=150); plt.close(fig)
 
     # 6. ROC curves and GA confusion matrix for the first seed
     seed = runs[0]["seed"]
-    probs = np.load(RESULTS / f"test_proba_seed_{seed}.npz")
+    probs = np.load(results / f"test_proba_seed_{seed}.npz")
     y = probs["y_test"]
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
     for m in methods:
@@ -121,7 +119,7 @@ def main():
     ax1.plot([0, 1], [0, 1], "k--", lw=0.8)
     ax1.set(xlabel="1 - specificity", ylabel="sensitivity", title=f"ROC on test (seed {seed})")
     ax1.legend(loc="lower right")
-    thr = runs[0]["final"]["ga"].get("threshold", 0.5)  # chosen on validation (Youden), when available
+    thr = runs[0]["final"]["ga"]["threshold"]  # chosen on validation (Youden)
     cm = confusion_matrix(y, (probs["ga"] >= thr).astype(int))
     ax2.imshow(cm, cmap="Blues")
     for (i, j), v in np.ndenumerate(cm):
@@ -129,9 +127,9 @@ def main():
     ax2.set(xticks=[0, 1], yticks=[0, 1], xticklabels=["normal", "pneumonia"],
             yticklabels=["normal", "pneumonia"], xlabel="predicted", ylabel="true",
             title=f"GA model: confusion matrix (threshold {thr:.2f})")
-    fig.tight_layout(); fig.savefig(FIGURES / "test_roc_confusion.png", dpi=150); plt.close(fig)
+    fig.tight_layout(); fig.savefig(figures / "test_roc_confusion.png", dpi=150); plt.close(fig)
 
-    print(f"Figures written to {FIGURES}")
+    print(f"Figures written to {figures}")
 
 
 if __name__ == "__main__":

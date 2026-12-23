@@ -52,7 +52,7 @@ def main():
     a = p.parse_args()
     folder = ROOT / f"results_{a.tag}"
     runs = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(folder.glob("seed_*.json"))]
-    runs = sorted((r for r in runs if "ga_ens" in r["final"]), key=lambda r: r["final"]["ga"]["test"]["auc"])
+    runs = sorted(runs, key=lambda r: r["final"]["ga"]["test"]["auc"])
     run = runs[len(runs) // 2]
     seed, args, ga = run["seed"], run["args"], run["final"]["ga"]
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

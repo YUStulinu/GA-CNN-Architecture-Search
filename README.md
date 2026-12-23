@@ -27,12 +27,12 @@ Test AUC, mean ± standard deviation:
 | 5. as 4, at 64×64 | 0.9584 ± 0.0065 | 0.9543 ± 0.0097 | 0.9562 ± 0.0038 | 0.9617 ± 0.0030 | 0.9608 ± 0.0052 |
 
 **In short** (the report has the details and the tests):
-- The GA finds significantly better architectures than random search on the search criterion, in every experiment (Holm p ≤ 0.016).
+- The GA reaches a significantly better search fitness than random search, in every experiment (Holm p ≤ 0.016).
 - On test, a single GA model does not differ significantly from random search.
-- The GA ensemble beats the hand-made network everywhere (p < 0.0001).
+- On test AUC, the GA ensemble beats the hand-made network everywhere (p < 0.0001), but does not differ significantly from the random ensemble.
 - The size penalty gives networks ~4.5 times smaller (59 thousand parameters against 266 thousand), with no loss of AUC.
 - 64×64 resolution does not help.
-- The efficient number of runs is 15–26 per experiment, so the 30 runs cover every case.
+- The efficient number of runs is 15–26 per experiment, for the 15 of 25 comparisons that 30 runs can detect without the Holm correction.
 
 ![All experiments](figures_runs/experiments_overview.png)
 
@@ -71,10 +71,10 @@ The loss uses `pos_weight` for the class imbalance. Each distinct architecture i
    - the GA ensemble (top 5);
    - the random ensemble (top 5).
 4. The decision threshold is chosen on validation, with the Youden index.
-5. The test set is used **only once**.
+5. The test set is used **only for the final models**.
 
 **Statistics** (`src/stats.py`):
-- Mann–Whitney for independent samples;
+- Mann–Whitney for GA vs random search (unpaired);
 - paired Wilcoxon (same seed);
 - the Holm correction over the 6 tests of each experiment;
 - effect size (rank-biserial correlation);
@@ -86,7 +86,7 @@ Python 3.12 and PyTorch with CUDA (tested on an RTX 2060 with CUDA 12.6):
 
 ```powershell
 uv venv .venv --python 3.12
-uv pip install --python .venv\Scripts\python.exe torch --index-url https://download.pytorch.org/whl/cu126
+uv pip install --python .venv\Scripts\python.exe torch torchvision --index-url https://download.pytorch.org/whl/cu126
 uv pip install --python .venv\Scripts\python.exe -r requirements.txt
 ```
 
@@ -120,6 +120,7 @@ The analyses, after the campaign:
 .venv\Scripts\python.exe experiments\compare_experiments.py
 .venv\Scripts\python.exe experiments\runs_analysis.py
 .venv\Scripts\python.exe experiments\gradcam.py --tag size
+.venv\Scripts\python.exe experiments\gradcam.py --tag size64
 .venv\Scripts\python.exe experiments\md_to_docx.py REPORT.md REPORT.docx
 .venv\Scripts\python.exe experiments\make_slides.py
 ```
