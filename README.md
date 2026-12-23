@@ -194,3 +194,7 @@ The folders map to the experiments as follows: `results` = exp. 1, `results_logl
 ## Data
 
 PneumoniaMNIST is part of MedMNIST v2 (Yang et al., *Scientific Data* 10, 41, 2023), derived from Kermany et al. (*Cell* 172(5), 2018). It is downloaded by the `medmnist` package and is not included in this repository.
+
+---
+
+[Commit history](https://github.com/YUStulinu/GA-CNN-Architecture-Search/commits/main/) · [Contributors](https://github.com/YUStulinu/GA-CNN-Architecture-Search/graphs/contributors)
