@@ -93,7 +93,7 @@ Each architecture is trained for **3 epochs** (Adam, batch of 128) and evaluated
 | 4 | 28×28 | −log-loss on validation − λ·log₁₀(no. of parameters), with λ = 0.01 |
 | 5 | 64×64 | same as exp. 4 |
 
-Architectures with the same phenotype are not retrained: the result comes from a cache. The search budget is therefore measured in **distinct trainings**. All evaluations in a run use the same seed, and cuDNN runs in deterministic mode. The same seed thus gives exactly the same result, and the GA and random search are compared under the same conditions.
+Architectures with the same phenotype are not retrained: the result comes from a cache. The search budget is therefore measured in **distinct trainings**. All evaluations in a run use the same seed, and cuDNN runs in deterministic mode. On the same computer, the same seed thus gives exactly the same result, and the GA and random search are compared under the same conditions. On another computer the rounding can differ, so the results of a run can change slightly.
 
 ### 3.3 The genetic algorithm
 
@@ -210,7 +210,7 @@ All 150 runs took ~2 days of GPU time in total.
 | 4. −log-loss + size | 0.9607 ± 0.0045<br>[0.9591, 0.9624] | 0.9584 ± 0.0062<br>[0.9560, 0.9607] | 0.9569 ± 0.0036<br>[0.9555, 0.9582] | **0.9652 ± 0.0035**<br>[0.9639, 0.9666] | 0.9640 ± 0.0029<br>[0.9630, 0.9651] |
 | 5. as 4, at 64×64 | 0.9584 ± 0.0065<br>[0.9560, 0.9609] | 0.9543 ± 0.0097<br>[0.9506, 0.9579] | 0.9562 ± 0.0038<br>[0.9548, 0.9576] | 0.9617 ± 0.0030<br>[0.9606, 0.9628] | 0.9608 ± 0.0052<br>[0.9588, 0.9628] |
 
-The hand-made network gives exactly the same values in experiments 1–4. It does not depend on the search, and its training is deterministic for a given seed. The match confirms that the whole training pipeline is reproducible.
+The hand-made network gives exactly the same values in experiments 1–4. It does not depend on the search, and its training is deterministic for a given seed. The match confirms that the whole training pipeline is reproducible on the same computer.
 
 ![All experiments](figures_runs/experiments_overview.png)
 
@@ -383,8 +383,9 @@ In both cases the retrained model gave exactly the same predictions as in the ex
 **At 28×28**, the activation is concentrated in the lower central area: the mediastinum, the heart and the diaphragm.
 - In pneumonia cases, the hot zone covers the lung bases and the mediastinum.
 - In correctly classified normal cases, the activation is weaker (maximum 0.02–0.03 before scaling for the two images shown, against 0.14–0.17 for the two pneumonia images) and moves to the bottom edge of the image, that is, the model finds little evidence of pneumonia.
+- One of the two normal images and all four misclassified images also show strong activations in the upper corners, outside the lungs.
 
-**At 64×64**, the maps are more diffuse and follow the lung fields and the ribs. But there are also activations at the edges and corners of the image.
+**At 64×64**, the maps are more diffuse. Part of the activation follows the lung fields and the ribs, but in all eight images shown the strongest point is in a corner of the image.
 
 The low resolution allows only coarse localization, and the activations at the edges may point to cues unrelated to the disease, for example patient positioning or collimation. Grad-CAM therefore shows where the network looks, but it **does not prove** that it recognizes lung lesions. A model with an AUC of 0.96 can also use such shortcuts.
 

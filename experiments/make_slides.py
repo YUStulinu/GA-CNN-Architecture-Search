@@ -323,9 +323,9 @@ title(s, "Grad-CAM: where the network looks", "GA model of the run with the medi
 picture(s, "figures_size/gradcam.png", 0.5, 1.6, w=9.2)
 picture(s, "figures_size64/gradcam.png", 0.5, 4.2, w=9.2)
 text(s, 10.0, 1.7, 2.8, 5.0, [[("28×28: ", {"bold": True, "color": NAVY}),
-                              ("the activation is concentrated on the mediastinum, heart and diaphragm.", {})],
+                              ("the activation is concentrated on the mediastinum, heart and diaphragm; in some images it also appears in the upper corners.", {})],
                              [("64×64: ", {"bold": True, "color": NAVY}),
-                              ("the maps follow the lung fields more, but there are also activations at the edges.", {})],
+                              ("the maps are more diffuse, and in all 8 images the strongest point is in a corner.", {})],
                              [("Top: 28×28 (exp. 4, seed 5). Bottom: 64×64 (exp. 5, seed 24).", {"color": MUTED})],
                              [("Grad-CAM shows where the network looks; it does not prove that it recognizes lesions.", {"italic": True})]],
      size=15, spacing=12)

@@ -1,6 +1,6 @@
 """Convert the report (a simple Markdown subset) to Word.
 
-    python experiments/md_to_docx.py REPORT.md REPORT.docx
+    python experiments/md_to_docx.py REPORT.md REPORT.docx [language of the text, en-GB if left out]
 
 Supported: # / ## / ### headings, paragraphs, **bold**, *italic*, `code`, bullet and
 numbered lists, pipe tables, images on their own line (![caption](path)) and "---" rules.
@@ -73,9 +73,10 @@ def add_rule(doc):
     bdr.append(bottom); p_pr.append(bdr)
 
 
-def convert(src, dst):
+def convert(src, dst, lang="en-GB"):
     base = src.parent
     doc = Document()
+    doc.styles.element.find(".//" + qn("w:lang")).set(qn("w:val"), lang)  # the language Word checks the spelling in
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Cm(21), Cm(29.7)
     for side in ("left_margin", "right_margin", "top_margin", "bottom_margin"):
@@ -157,5 +158,5 @@ def convert(src, dst):
 
 
 if __name__ == "__main__":
-    convert(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve())
+    convert(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), *sys.argv[3:4])
     print("written", sys.argv[2])
