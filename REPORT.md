@@ -15,7 +15,7 @@ The GA is compared with three baselines:
 - a **hand-designed network**;
 - **ensembles** of the best 5 architectures found by each search method.
 
-We ran **5 experiments × 30 independent runs** (150 complete searches, ~73,000 trained networks in total, counting the 3 folds of exp. 3 separately): four fitness variants at 28×28 pixels and one variant at 64×64 pixels. The results are tested statistically with Mann–Whitney, Wilcoxon, the Holm correction and effect sizes. Separately, we analysed how many runs each case actually needs.
+We ran **5 experiments × 30 independent runs** (150 runs, each with one GA search and one random search; ~73,000 trained networks in total, counting the 3 folds of exp. 3 separately): four fitness variants at 28×28 pixels and one variant at 64×64 pixels. The results are tested statistically with Mann–Whitney, Wilcoxon, the Holm correction and effect sizes. Separately, we analysed how many runs each case actually needs.
 
 **Main results:**
 1. **The GA is a better optimizer than random search.** In all 5 experiments it reaches a significantly better value of the search criterion (Holm-adjusted p between 0.001 and 0.016, effect r = 0.43–0.56).
@@ -381,11 +381,11 @@ Computing took ~7 times longer per run. The practical conclusion: for this probl
 In both cases the retrained model gave exactly the same predictions as in the experiment.
 
 **At 28×28**, the activation is concentrated in the lower central area: the mediastinum, the heart and the diaphragm.
-- In pneumonia cases, the hot zone covers the lung bases and the mediastinum.
+- In the two pneumonia images, the hot zone lies over the lower mediastinum, part of the heart and the diaphragm, and reaches the lung bases only partly.
 - In correctly classified normal cases, the activation is weaker (maximum 0.02–0.03 before scaling for the two images shown, against 0.14–0.17 for the two pneumonia images) and moves to the bottom edge of the image, that is, the model finds little evidence of pneumonia.
 - One of the two normal images and all four misclassified images also show strong activations in the upper corners, outside the lungs.
 
-**At 64×64**, the maps are more diffuse. Part of the activation follows the lung fields and the ribs, but in all eight images shown the strongest point is in a corner of the image.
+**At 64×64**, the maps are more diffuse. Part of the activation follows the lung fields and the ribs, but in all eight images shown the strongest point is in a corner of the image or next to it.
 
 The low resolution allows only coarse localization, and the activations at the edges may point to cues unrelated to the disease, for example patient positioning or collimation. Grad-CAM therefore shows where the network looks, but it **does not prove** that it recognizes lung lesions. A model with an AUC of 0.96 can also use such shortcuts.
 
@@ -422,7 +422,7 @@ With 30 runs, the half-width of the confidence interval is 0.0017–0.0032 AUC f
 
 ![Power as a function of the number of runs](figures_runs/power_vs_runs.png)
 
-*Figure 12. Power estimated by bootstrap (2000 resamples with replacement for each n), for every comparison and experiment.*
+*Figure 12. Power estimated by bootstrap (2000 resamples with replacement for each n), for the five comparisons of Table 6, in every experiment.*
 
 The bootstrap and the formula agree within a few runs. For very large effects the formula is too optimistic: with fewer than 6 pairs, the Wilcoxon test cannot reach p < 0.05.
 

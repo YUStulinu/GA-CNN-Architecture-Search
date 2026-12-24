@@ -198,7 +198,7 @@ bullets(s, 0.6, 5.2, 12, 1.6, [
 
 # 5. Protocol
 s = new(5)
-title(s, "Experimental protocol", "5 experiments × 30 runs = 150 searches, ~73,000 trained networks")
+title(s, "Experimental protocol", "5 experiments × 30 runs = 150 runs (300 searches), ~73,000 trained networks")
 flow = ["GA searches\n(N trainings)", "Random search\n(same N)", "Full retraining\n(30 epochs, early stopping)",
         "Threshold on validation\n(Youden index)", "Test\nonly at the end"]
 for i, f in enumerate(flow):
@@ -225,6 +225,7 @@ text(s, 9.25, 4.15, 3.3, 2.2, [[("Statistics", {"bold": True, "color": NAVY, "si
 s = new(6)
 title(s, "In the search, the GA beats random search", "Same number of trained networks; significant in all 5 experiments")
 picture(s, "figures_size/ga_vs_random.png", 0.5, 1.7, w=7.4)
+text(s, 0.6, 5.98, 7.4, 0.3, "Chart: exp. 4, mean ± 1 standard deviation, 30 runs", size=12, color=MUTED)
 ps = [CMP[f]["tests"]["ga_vs_random_search_fitness_mannwhitney"] for f, _ in EXP]
 stat(s, 8.4, 1.8, 4.3, f"p Holm ≤ {max(p['p_holm'] for p in ps):.3f}",
      "Mann–Whitney on search fitness, in every experiment")
@@ -280,12 +281,13 @@ text(s, 8.2, 5.2, 4.5, 1.5, [[("No loss: ", {"bold": True}),
 s = new(10)
 title(s, "Ensembles and the decision threshold", "Ensemble = mean probability of the best 5 distinct architectures")
 picture(s, "figures_size/test_auc_boxplot.png", 0.5, 1.65, w=7.4)
+text(s, 0.6, 4.82, 7.4, 0.3, "Chart: exp. 4, 30 runs", size=12, color=MUTED)
 e = CMP["results_size"]["methods"]["ga_ens"]
 stat(s, 8.3, 1.75, 4.4, f"{e['auc_mean']:.4f}", "test AUC, GA ensemble of exp. 4 (the highest mean)")
 stat(s, 8.3, 3.45, 4.4, f"{e['bal_acc_05']:.3f} → {e['bal_acc_youden']:.3f}",
      "balanced accuracy: threshold 0.5 → Youden threshold chosen on validation", color=TEAL)
 text(s, 8.3, 5.2, 4.4, 1.5, "At 0.5, sensitivity is ~0.99 but specificity only ~0.66: the normal X-rays of the test set score higher "
-                            "than those of validation. The Youden threshold balances the errors.", size=14)
+                            "than those of validation. The Youden threshold raises specificity to ~0.74, and sensitivity drops only to ~0.98.", size=14)
 
 # 11. 64x64
 s = new(11)
@@ -325,7 +327,7 @@ picture(s, "figures_size64/gradcam.png", 0.5, 4.2, w=9.2)
 text(s, 10.0, 1.7, 2.8, 5.0, [[("28×28: ", {"bold": True, "color": NAVY}),
                               ("the activation is concentrated on the mediastinum, heart and diaphragm; in some images it also appears in the upper corners.", {})],
                              [("64×64: ", {"bold": True, "color": NAVY}),
-                              ("the maps are more diffuse, and in all 8 images the strongest point is in a corner.", {})],
+                              ("the maps are more diffuse, and in all 8 images the strongest point is in a corner or next to it.", {})],
                              [("Top: 28×28 (exp. 4, seed 5). Bottom: 64×64 (exp. 5, seed 24).", {"color": MUTED})],
                              [("Grad-CAM shows where the network looks; it does not prove that it recognizes lesions.", {"italic": True})]],
      size=15, spacing=12)
