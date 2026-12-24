@@ -270,7 +270,7 @@ Generations, trainings and diversity are means; minutes and parameters are media
 
 With AUC as fitness, almost every architecture reaches AUC ≈ 0.99 on validation, and the differences between architectures are of the order of 0.001. The best of the first 20 architectures is already at ~0.996, so little room is left for the search, and exp. 1 has the smallest effect in the search (r = 0.43).
 
-Log-loss (exp. 2–5) also accounts for the confidence of the predictions and is further from its maximum; there the effect is r = 0.52–0.56.
+Log-loss (exp. 2–5) also accounts for the confidence of the predictions and is further from its ideal value (0); there the effect is r = 0.52–0.56.
 
 ### 4.5 Selection overfitting
 
@@ -436,7 +436,7 @@ The bootstrap and the formula agree within a few runs. For very large effects th
 
 **The comparisons beyond 30 runs.** The comparisons marked "> 30" have effects of at most 0.004 AUC, below the standard deviation of a single GA or random-search model between runs (0.0045–0.0097). For the GA vs random search on test, the formula asks for 62–3271 runs. Such a small difference can become statistically "significant", but its practical importance is small. The same holds for the significant gain of a single GA model over the hand-made network in exp. 4, which is only 0.0039 AUC. Three of the others are close to the limit: GA vs hand-made network in exp. 1 and 3 (37 and 42 runs) and GA ensemble vs GA in exp. 3 (39 runs).
 
-**Conclusion.** Without the Holm correction, the 30 runs are enough for 15 of the 25 comparisons, with a margin of 4–15 runs; the other 10 would need more (Table 6). With the Holm correction used in Table 2, 11 of the 25 still reach 80% power with 30 runs; the search comparison of exp. 1 and the GA ensemble vs the GA in exp. 1, 2 and 5 fall to about 0.7–0.8. Exp. 4 has the best cost-to-information ratio: 19 runs of ~6 minutes each.
+**Conclusion.** Without the Holm correction, the 30 runs are enough for 15 of the 25 comparisons, with a margin of 4–15 runs over the efficient number of the experiment; the other 10 would need more (Table 6). With the Holm correction used in Table 2, 11 of the 25 still reach 80% power with 30 runs; the search comparison of exp. 1 and the GA ensemble vs the GA in exp. 1, 2 and 5 fall to about 0.7–0.8. Exp. 4 has the best cost-to-information ratio: 19 runs of ~6 minutes each.
 
 ## 5. Discussion
 
