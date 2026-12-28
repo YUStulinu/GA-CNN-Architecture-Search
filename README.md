@@ -204,3 +204,7 @@ PneumoniaMNIST is part of MedMNIST v2 (Yang et al., *Scientific Data* 10, 41, 20
 ---
 
 [Commit history](https://github.com/YUStulinu/GA-CNN-Architecture-Search/commits/main/) · [Contributors](https://github.com/YUStulinu/GA-CNN-Architecture-Search/graphs/contributors)
+
+## License
+
+The code is MIT ([LICENSE](LICENSE)). Libraries, data, pictures and other files made by others keep their own licenses.
